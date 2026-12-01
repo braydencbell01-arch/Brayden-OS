@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-01T06:07:24Z",
+  "syncedAt": "2026-12-01T06:23:08Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 93,
+  "count": 91,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -958,19 +958,6 @@
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
-      "itemId": "2RWY7RMMXDYB74UTLWNHMY5U",
-      "variationId": "TTRHDIN2UASUHIZ3GSWTWKH4",
-      "title": "adidas Argentina Home Fan Jersey Youth Medium Light Blue World Cup 2026",
-      "sku": "ebay:800890127447",
-      "paymentLinkId": "YLKB2EQTDH57XNT7",
-      "url": "https://square.link/u/83FdQabP",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/mKR3ZXJuJexKCxa3y8a3EQgIwTDZY",
-      "discountPaymentLinkId": "TDE3SRAS3FP63KXR",
-      "discountUrl": "https://square.link/u/cVOmVCNE",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/WQe0Wd6yeRSHfo2npMkBqq3qryUZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
       "itemId": "IUFHNVKRXQMRSQA33FF74BBW",
       "variationId": "RK7ORUW64CSIABFETHVDXW2C",
       "title": "adidas Argentina Home Fan Jersey Youth Large Light Blue World Cup 2026",
@@ -1033,19 +1020,6 @@
       "discountPaymentLinkId": "O7GMGJDAODGBZUQQ",
       "discountUrl": "https://square.link/u/alhb7KV3",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/uKxkr5J0bQh1bU9UQZ3y52QlVbNZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "CBCMVDKQ2C6ZPO5QHCNA2MA2",
-      "variationId": "UMKRYQ7VZBVJA7VGLGXMJEV2",
-      "title": "adidas Belgium Home Fan Jersey Youth Large Red World Cup 2026",
-      "sku": "ebay:800890275676",
-      "paymentLinkId": "DFXF36P6227WYQF2",
-      "url": "https://square.link/u/Bj1Uqf68",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/MD6AsRXEMoIrVgMUeQ8NY7fYt9aZY",
-      "discountPaymentLinkId": "N55CR4W7ELAODZH4",
-      "discountUrl": "https://square.link/u/DfgduN7t",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/gZOnYjhfkd7snc6lCGUpmBToyD6YY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
