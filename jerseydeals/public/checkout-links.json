@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-02T02:21:21Z",
+  "syncedAt": "2026-12-02T03:19:04Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 91,
+  "count": 90,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -1020,19 +1020,6 @@
       "discountPaymentLinkId": "O7GMGJDAODGBZUQQ",
       "discountUrl": "https://square.link/u/alhb7KV3",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/uKxkr5J0bQh1bU9UQZ3y52QlVbNZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "7ONLSK2NVIIEGXLVKKW6MLHD",
-      "variationId": "22Z5X6LW6SEIQCGCGRYL2GNG",
-      "title": "adidas Belgium Home Fan Jersey Youth Medium Red World Cup 2026",
-      "sku": "ebay:800890279343",
-      "paymentLinkId": "CY6NKPMKGXEP6LSZ",
-      "url": "https://square.link/u/8ZV9TeqM",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/GKr6sk4f3iQsEPIw6oq7uegjg86YY",
-      "discountPaymentLinkId": "U5O2TM57N7OGNWVT",
-      "discountUrl": "https://square.link/u/jtnp4NMX",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/gFuSXbiK1wiZMgJ0n03VdXQeoHAZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {

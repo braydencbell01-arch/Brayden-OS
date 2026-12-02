@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-02T02:21:21Z",
+  "syncedAt": "2026-12-02T03:21:02Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 91,
+  "count": 90,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -865,38 +865,6 @@
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/J4ijiU2R",
       "checkoutUrlDiscounted": "https://square.link/u/alhb7KV3",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "22Z5X6LW6SEIQCGCGRYL2GNG",
-      "itemId": "7ONLSK2NVIIEGXLVKKW6MLHD",
-      "sku": "ebay:800890279343",
-      "title": "adidas Belgium Home Fan Jersey Youth Medium Red World Cup 2026",
-      "price": 34.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/adidas-belgium-home-fan-jersey-youth-medium-red-world-cup-2026/7ONLSK2NVIIEGXLVKKW6MLHD",
-      "image": "https://i.ebayimg.com/images/g/miYAAeSw7ltq76TS/s-l1600.jpg",
-      "images": [
-        "https://i.ebayimg.com/images/g/miYAAeSw7ltq76TS/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/f2MAAeSwXhlq76TI/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/ey8AAeSwARRq76TI/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/Os8AAeSwNTdq76TI/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/NU4AAeSwXxVq76TJ/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/CXsAAeSw1xpq76TJ/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/VPIAAeSwJAZq76TJ/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Youth",
-      "note": "Youth M",
-      "size": "Youth M",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/8ZV9TeqM",
-      "checkoutUrlDiscounted": "https://square.link/u/jtnp4NMX",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2953,5 +2921,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-01T06:25:02Z"
+  "ebayDetailsSyncedAt": "2026-12-02T03:21:02Z"
 }

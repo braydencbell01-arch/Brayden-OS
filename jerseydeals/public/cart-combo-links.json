@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-01T06:23:04Z",
+  "syncedAt": "2026-12-02T03:18:59Z",
   "source": "square-cart-combo-links",
   "locationId": "L6ZVPG4Q71605",
   "shippingPercent": 10,
   "itemCount": 40,
-  "pairCount": 3269,
-  "pairFirst10Count": 3269,
-  "pairFreeShipCount": 3269,
-  "pairFirst10FreeShipCount": 3269,
+  "pairCount": 3276,
+  "pairFirst10Count": 3276,
+  "pairFreeShipCount": 3276,
+  "pairFirst10FreeShipCount": 3276,
   "pairs": {
     "GKCKDASTXCN4AG4LUMQHNL4X|NK4QWAQHIVIST5HLZRY7DWRH": {
       "url": "https://square.link/u/eP02l5Or",
@@ -35372,6 +35372,83 @@
       "first10": false,
       "freeShipping": false,
       "updatedAt": "2026-12-01T06:23:03Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|5L5ODNTM2TKV5PNVWNUQS53G": {
+      "url": "https://square.link/u/C1wS4O4y",
+      "paymentLinkId": "4XRGWAFBK73JHAMI",
+      "ids": [
+        "5L5ODNTM2TKV5PNVWNUQS53G",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:46Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|KJWF6TL4O5PW3N7PJ6YE6PEE": {
+      "url": "https://square.link/u/6Od0Qp5K",
+      "paymentLinkId": "YXECSIMPE5MDALIY",
+      "ids": [
+        "KJWF6TL4O5PW3N7PJ6YE6PEE",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:48Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|I4OSDTR72MKB33QBTTDT3H7U": {
+      "url": "https://square.link/u/bABtS7TU",
+      "paymentLinkId": "O5JC27TMXFAPQK52",
+      "ids": [
+        "I4OSDTR72MKB33QBTTDT3H7U",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:50Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|C2JYX5BPWR3ZYESUVFXRBJ2Y": {
+      "url": "https://square.link/u/pqyZ15Wj",
+      "paymentLinkId": "B7Q5EA6M6S5TPKQ5",
+      "ids": [
+        "C2JYX5BPWR3ZYESUVFXRBJ2Y",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:52Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|OIQNH4ZDMTSG5IXVRCLN4QEX": {
+      "url": "https://square.link/u/P09KqUyZ",
+      "paymentLinkId": "7EKNNDLKUJIKWXIY",
+      "ids": [
+        "OIQNH4ZDMTSG5IXVRCLN4QEX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:54Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|RZMXD4SNXECK4WJAB6MYRGJ6": {
+      "url": "https://square.link/u/OAht1evW",
+      "paymentLinkId": "M4ZOAFBE6O7TTDMS",
+      "ids": [
+        "RZMXD4SNXECK4WJAB6MYRGJ6",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:56Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|K3VLAZAF3EUIO6MU25RNX7NX": {
+      "url": "https://square.link/u/ZAti4yZp",
+      "paymentLinkId": "WK7BF2WJAASYXJPQ",
+      "ids": [
+        "K3VLAZAF3EUIO6MU25RNX7NX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:58Z"
     }
   },
   "pairsFirst10": {
@@ -70738,6 +70815,83 @@
       "first10": true,
       "freeShipping": false,
       "updatedAt": "2026-12-01T06:23:03Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|5L5ODNTM2TKV5PNVWNUQS53G": {
+      "url": "https://square.link/u/O74jTHSp",
+      "paymentLinkId": "A3ASON3JYRVEGIGQ",
+      "ids": [
+        "5L5ODNTM2TKV5PNVWNUQS53G",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:46Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|KJWF6TL4O5PW3N7PJ6YE6PEE": {
+      "url": "https://square.link/u/JbcQI34J",
+      "paymentLinkId": "3BR3Z7YC5LUIY3ZE",
+      "ids": [
+        "KJWF6TL4O5PW3N7PJ6YE6PEE",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:48Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|I4OSDTR72MKB33QBTTDT3H7U": {
+      "url": "https://square.link/u/niM3Djqp",
+      "paymentLinkId": "ONE4CWRABNEJBBOT",
+      "ids": [
+        "I4OSDTR72MKB33QBTTDT3H7U",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:50Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|C2JYX5BPWR3ZYESUVFXRBJ2Y": {
+      "url": "https://square.link/u/xtQ4ELJa",
+      "paymentLinkId": "LV4MTG5HJOJ3HS4Z",
+      "ids": [
+        "C2JYX5BPWR3ZYESUVFXRBJ2Y",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:52Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|OIQNH4ZDMTSG5IXVRCLN4QEX": {
+      "url": "https://square.link/u/utDXLy03",
+      "paymentLinkId": "R5EIECZZRICNR7EG",
+      "ids": [
+        "OIQNH4ZDMTSG5IXVRCLN4QEX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:54Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|RZMXD4SNXECK4WJAB6MYRGJ6": {
+      "url": "https://square.link/u/UPuXClnQ",
+      "paymentLinkId": "Q5Z53X7ANEHCYJRX",
+      "ids": [
+        "RZMXD4SNXECK4WJAB6MYRGJ6",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:56Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|K3VLAZAF3EUIO6MU25RNX7NX": {
+      "url": "https://square.link/u/vMqzkgZF",
+      "paymentLinkId": "ESPXPMAHRJCPUMGL",
+      "ids": [
+        "K3VLAZAF3EUIO6MU25RNX7NX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": false,
+      "updatedAt": "2026-12-02T03:18:58Z"
     }
   },
   "pairsFreeShip": {
@@ -106699,6 +106853,83 @@
       "first10": false,
       "freeShipping": true,
       "updatedAt": "2026-12-01T06:23:03Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|5L5ODNTM2TKV5PNVWNUQS53G": {
+      "url": "https://square.link/u/z6NZD1Tt",
+      "paymentLinkId": "YZCCBPV52A55NOYY",
+      "ids": [
+        "5L5ODNTM2TKV5PNVWNUQS53G",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:47Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|KJWF6TL4O5PW3N7PJ6YE6PEE": {
+      "url": "https://square.link/u/8Flvj19U",
+      "paymentLinkId": "Z2KUQ4POR6OCKAI5",
+      "ids": [
+        "KJWF6TL4O5PW3N7PJ6YE6PEE",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:49Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|I4OSDTR72MKB33QBTTDT3H7U": {
+      "url": "https://square.link/u/iKyecDzm",
+      "paymentLinkId": "H37G3BI5SCKT47K3",
+      "ids": [
+        "I4OSDTR72MKB33QBTTDT3H7U",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:51Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|C2JYX5BPWR3ZYESUVFXRBJ2Y": {
+      "url": "https://square.link/u/aDt92C7Y",
+      "paymentLinkId": "4BA7XVTBDCOIUVFP",
+      "ids": [
+        "C2JYX5BPWR3ZYESUVFXRBJ2Y",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:53Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|OIQNH4ZDMTSG5IXVRCLN4QEX": {
+      "url": "https://square.link/u/kDhZBPbG",
+      "paymentLinkId": "SCOG5HVMT33IWHGR",
+      "ids": [
+        "OIQNH4ZDMTSG5IXVRCLN4QEX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:55Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|RZMXD4SNXECK4WJAB6MYRGJ6": {
+      "url": "https://square.link/u/6QOtCCjZ",
+      "paymentLinkId": "Z2GL3ARNN336MVDI",
+      "ids": [
+        "RZMXD4SNXECK4WJAB6MYRGJ6",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:57Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|K3VLAZAF3EUIO6MU25RNX7NX": {
+      "url": "https://square.link/u/tQ1Fm97h",
+      "paymentLinkId": "KHZN24GJHPEYM76F",
+      "ids": [
+        "K3VLAZAF3EUIO6MU25RNX7NX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": false,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:59Z"
     }
   },
   "pairsFirst10FreeShip": {
@@ -142660,6 +142891,83 @@
       "first10": true,
       "freeShipping": true,
       "updatedAt": "2026-12-01T06:23:04Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|5L5ODNTM2TKV5PNVWNUQS53G": {
+      "url": "https://square.link/u/ARC3IkMM",
+      "paymentLinkId": "SBJVGTTNDXOHISAD",
+      "ids": [
+        "5L5ODNTM2TKV5PNVWNUQS53G",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:47Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|KJWF6TL4O5PW3N7PJ6YE6PEE": {
+      "url": "https://square.link/u/8zkCcYex",
+      "paymentLinkId": "DTEXKPAEGXUO6DKF",
+      "ids": [
+        "KJWF6TL4O5PW3N7PJ6YE6PEE",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:49Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|I4OSDTR72MKB33QBTTDT3H7U": {
+      "url": "https://square.link/u/2YWwE3Xh",
+      "paymentLinkId": "KU7ESTMEUIXXOU56",
+      "ids": [
+        "I4OSDTR72MKB33QBTTDT3H7U",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:51Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|C2JYX5BPWR3ZYESUVFXRBJ2Y": {
+      "url": "https://square.link/u/iTJoWir1",
+      "paymentLinkId": "I2FOVX726BJOGBXE",
+      "ids": [
+        "C2JYX5BPWR3ZYESUVFXRBJ2Y",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:53Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|OIQNH4ZDMTSG5IXVRCLN4QEX": {
+      "url": "https://square.link/u/7jxavQwE",
+      "paymentLinkId": "NFILMGHEP72CDPIF",
+      "ids": [
+        "OIQNH4ZDMTSG5IXVRCLN4QEX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:55Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|RZMXD4SNXECK4WJAB6MYRGJ6": {
+      "url": "https://square.link/u/a3wJntj0",
+      "paymentLinkId": "YGLHDFFEKV4T7Q3W",
+      "ids": [
+        "RZMXD4SNXECK4WJAB6MYRGJ6",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:57Z"
+    },
+    "2RVWXG22PFOZTNPNTIPDUKQG|K3VLAZAF3EUIO6MU25RNX7NX": {
+      "url": "https://square.link/u/6npI3xhg",
+      "paymentLinkId": "6X6ASEVCROZTJGU3",
+      "ids": [
+        "K3VLAZAF3EUIO6MU25RNX7NX",
+        "2RVWXG22PFOZTNPNTIPDUKQG"
+      ],
+      "first10": true,
+      "freeShipping": true,
+      "updatedAt": "2026-12-02T03:18:59Z"
     }
   }
 }
