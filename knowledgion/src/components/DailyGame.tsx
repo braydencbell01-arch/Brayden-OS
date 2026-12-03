@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { loadPlayerId, loadPlayerToken } from "@/lib/player";
 import { RarityBadge } from "./RarityBadge";
 
 type Question = { id: string; prompt: string };
@@ -55,7 +56,10 @@ export function DailyGame({
       const res = await fetch("/api/daily", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ playerName }),
+        body: JSON.stringify({
+          playerId: loadPlayerId(),
+          token: loadPlayerToken(),
+        }),
       });
       const data = (await res.json()) as {
         sessionId?: string;

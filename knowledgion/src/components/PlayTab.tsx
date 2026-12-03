@@ -8,6 +8,7 @@ import {
   recordPersonalGame,
   requirePlayerName,
   savePlayerName,
+  syncPlayerName,
 } from "@/lib/player";
 import { DailyGame, DailyResults } from "./DailyGame";
 import { LeaderboardList, type LeaderboardEntry } from "./LeaderboardList";
@@ -21,6 +22,7 @@ export function PlayTab() {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [played, setPlayed] = useState(false);
   const [nameError, setNameError] = useState<string | null>(null);
+  const [savingName, setSavingName] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
   const [finalRounds, setFinalRounds] = useState<
     Array<{
@@ -46,6 +48,20 @@ export function PlayTab() {
     setPlayed(hasPlayedDay(today));
     void refreshBoard(today);
   }, []);
+
+  async function commitName(next: string) {
+    setSavingName(true);
+    setNameError(null);
+    const result = await syncPlayerName(next);
+    setSavingName(false);
+    if (!result.ok) {
+      setNameError(result.error);
+      return null;
+    }
+    setName(result.name);
+    void refreshBoard(day);
+    return result.name;
+  }
 
   if (mode === "playing") {
     return (
@@ -114,10 +130,14 @@ export function PlayTab() {
           value={name}
           maxLength={18}
           placeholder="Your name"
+          disabled={savingName}
           onChange={(e) => {
             setName(e.target.value);
             savePlayerName(e.target.value);
             setNameError(null);
+          }}
+          onBlur={() => {
+            if (requirePlayerName(name)) void commitName(name);
           }}
         />
         {nameError ? <p className="text-sm text-red">{nameError}</p> : null}
@@ -126,16 +146,12 @@ export function PlayTab() {
       <button
         type="button"
         className="kg-btn w-full py-5 text-base sm:text-lg animate-pulseGlow"
-        disabled={played}
-        onClick={() => {
-          const resolved = requirePlayerName(name);
-          if (!resolved) {
-            setNameError("Enter a name to play.");
-            return;
-          }
+        disabled={played || savingName}
+        onClick={async () => {
+          const confirmed = await commitName(name);
+          if (!confirmed) return;
           if (played) return;
-          savePlayerName(resolved);
-          setDisplayName(resolved);
+          setDisplayName(confirmed);
           setMode("playing");
         }}
       >

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /** Start a verified daily game session and return today's questions. */
 export async function POST(request: Request) {
-  const gate = limited(request, "daily-start", 8, 10 * 60_000);
+  const gate = await limited(request, "daily-start", 8, 10 * 60_000);
   if (!gate.ok) {
     return NextResponse.json(
       { error: "Too many games started. Try again shortly." },
@@ -15,8 +15,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => ({}))) as { playerName?: string };
-  const created = await createDailySession(body.playerName || "");
+  const body = (await request.json().catch(() => ({}))) as {
+    playerId?: string;
+    token?: string;
+  };
+
+  const created = await createDailySession({
+    playerId: body.playerId,
+    token: body.token,
+  });
+
   if (!created.ok) {
     if (created.error === "already_played") {
       return NextResponse.json(
@@ -24,7 +32,13 @@ export async function POST(request: Request) {
         { status: 409 },
       );
     }
-    return NextResponse.json({ error: "Enter a name to play." }, { status: 400 });
+    if (created.error === "invalid_player" || created.error === "auth_required") {
+      return NextResponse.json(
+        { error: "Claim a name before playing today." },
+        { status: 401 },
+      );
+    }
+    return NextResponse.json({ error: "Could not start game." }, { status: 400 });
   }
 
   return NextResponse.json({
