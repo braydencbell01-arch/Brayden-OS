@@ -17,14 +17,12 @@ export async function POST(request: Request) {
     name?: string;
     playerId?: string;
     token?: string;
-    priorName?: string;
   };
 
   const result = await claimOrRenameName({
     name: body.name || "",
     playerId: body.playerId,
     token: body.token,
-    priorName: body.priorName,
   });
 
   if (!result.ok) {

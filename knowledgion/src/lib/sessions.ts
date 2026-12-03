@@ -15,7 +15,18 @@ export type GameSession = {
   status: string;
 };
 
-export async function hasPlayedToday(playerName: string, day = dayKey()) {
+export async function hasPlayedToday(
+  playerName: string,
+  day = dayKey(),
+  playerId?: string | null,
+) {
+  if (playerId) {
+    const byId = await sql<{ id: number }>(
+      `select id from daily_scores where day_key = $1 and player_id = $2 limit 1`,
+      [day, playerId],
+    );
+    if (byId.length > 0) return true;
+  }
   const rows = await sql<{ id: number }>(
     `select id from daily_scores where day_key = $1 and player_name = $2 limit 1`,
     [day, playerName],
@@ -51,7 +62,7 @@ export async function createDailySession(input: {
 
   const name = player.name;
   const day = dayKey();
-  if (await hasPlayedToday(name, day)) {
+  if (await hasPlayedToday(name, day, player.id)) {
     return { ok: false, error: "already_played" };
   }
 

@@ -87,26 +87,18 @@ export function requirePlayerName(raw: string): string | null {
   return trimmed || null;
 }
 
-/**
- * Claim or rename on the server. Updates leaderboards when renaming.
- * Returns the confirmed display name or an error message.
- */
-export async function syncPlayerName(
-  raw: string,
-): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
-  const name = requirePlayerName(raw);
-  if (!name) return { ok: false, error: "Enter a name." };
-
-  const priorName = loadPriorName();
+async function postNameClaim(input: {
+  name: string;
+  playerId?: string;
+  token?: string;
+}): Promise<
+  | { ok: true; playerId: string; token: string; name: string }
+  | { ok: false; status: number; error: string }
+> {
   const res = await fetch("/api/name", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name,
-      playerId: loadPlayerId() || undefined,
-      token: loadPlayerToken() || undefined,
-      priorName: priorName && priorName !== name ? priorName : undefined,
-    }),
+    body: JSON.stringify(input),
   });
 
   let data: {
@@ -118,17 +110,56 @@ export async function syncPlayerName(
   try {
     data = (await res.json()) as typeof data;
   } catch {
-    return { ok: false, error: "Could not save name. Try again." };
+    return { ok: false, status: res.status, error: "Could not save name. Try again." };
   }
 
   if (!res.ok || !data.playerId || !data.token || !data.name) {
     return {
       ok: false,
+      status: res.status,
       error: data.error || "Could not save name.",
     };
   }
-  savePlayerIdentity(data.playerId, data.token, data.name);
-  return { ok: true, name: data.name };
+  return {
+    ok: true,
+    playerId: data.playerId,
+    token: data.token,
+    name: data.name,
+  };
+}
+
+/**
+ * Claim or rename on the server. Updates leaderboards when renaming.
+ * If localStorage still has an old name but no player id (pre-auth drafts),
+ * claim that prior name first so orphan scores bind, then rename.
+ */
+export async function syncPlayerName(
+  raw: string,
+): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
+  const name = requirePlayerName(raw);
+  if (!name) return { ok: false, error: "Enter a name." };
+
+  let playerId = loadPlayerId() || undefined;
+  let token = loadPlayerToken() || undefined;
+  const prior = loadPriorName();
+
+  // Recover orphan scores: claim the previous local name, then rename.
+  if (!playerId && prior && prior !== name) {
+    const adopt = await postNameClaim({ name: prior });
+    if (adopt.ok) {
+      savePlayerIdentity(adopt.playerId, adopt.token, adopt.name);
+      playerId = adopt.playerId;
+      token = adopt.token;
+    }
+    // If prior is taken, fall through and claim the new name fresh.
+  }
+
+  const result = await postNameClaim({ name, playerId, token });
+  if (!result.ok) {
+    return { ok: false, error: result.error };
+  }
+  savePlayerIdentity(result.playerId, result.token, result.name);
+  return { ok: true, name: result.name };
 }
 
 export function loadPersonalStats(): PersonalStats {
