@@ -7,7 +7,13 @@ import { PlayTab } from "./PlayTab";
 import { StatsTab } from "./StatsTab";
 
 export function AppShell() {
-  const [tab, setTab] = useState<TabId>("play");
+  // Open Party immediately for QR/invite links so join state is not lost on remount.
+  const [tab, setTab] = useState<TabId>(() => {
+    if (typeof window === "undefined") return "play";
+    return new URLSearchParams(window.location.search).get("party")
+      ? "party"
+      : "play";
+  });
 
   useEffect(() => {
     if (typeof window === "undefined") return;

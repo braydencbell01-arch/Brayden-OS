@@ -1,7 +1,7 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   loadPlayerName,
   recordPersonalGame,
@@ -32,6 +32,37 @@ type PartyState = {
 
 type View = "menu" | "room";
 
+type PartySession = {
+  code: string;
+  playerToken: string;
+  isHost: boolean;
+  name: string;
+};
+
+const PARTY_SESSION_KEY = "ballknowledgion-party-session";
+
+function loadPartySession(): PartySession | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(PARTY_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PartySession;
+    if (!parsed?.code || !parsed?.playerToken) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function savePartySession(session: PartySession | null) {
+  if (typeof window === "undefined") return;
+  if (!session) {
+    sessionStorage.removeItem(PARTY_SESSION_KEY);
+    return;
+  }
+  sessionStorage.setItem(PARTY_SESSION_KEY, JSON.stringify(session));
+}
+
 export function PartyTab() {
   const [view, setView] = useState<View>("menu");
   const [name, setName] = useState("");
@@ -44,6 +75,9 @@ export function PartyTab() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [recordedFinal, setRecordedFinal] = useState(false);
+  const autoJoinAttempted = useRef(false);
+  const codeRef = useRef("");
+  const tokenRef = useRef("");
 
   useEffect(() => {
     setName(loadPlayerName());
@@ -58,19 +92,81 @@ export function PartyTab() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const code = params.get("party");
-    if (code) {
-      setJoinCode(code.toUpperCase());
-    }
+    if (code) setJoinCode(code.toUpperCase());
   }, []);
 
-  // Auto-join when arriving via QR / invite link once name is ready
+  useEffect(() => {
+    codeRef.current = party?.code || "";
+    tokenRef.current = playerToken;
+  }, [party?.code, playerToken]);
+
+  function enterRoom(next: {
+    party: PartyState;
+    playerToken: string;
+    isHost: boolean;
+    name: string;
+  }) {
+    setParty(next.party);
+    setPlayerToken(next.playerToken);
+    setIsHost(next.isHost);
+    setName(next.name);
+    savePlayerName(next.name);
+    setRecordedFinal(false);
+    setView("room");
+    savePartySession({
+      code: next.party.code,
+      playerToken: next.playerToken,
+      isHost: next.isHost,
+      name: next.name,
+    });
+  }
+
+  /** Party only needs a local display name — never block on /api/name rate limits. */
+  function partyDisplayName(): string | null {
+    const playerName = requirePlayerName(name || loadPlayerName());
+    if (!playerName) {
+      setError("Enter a name");
+      return null;
+    }
+    savePlayerName(playerName);
+    void syncPlayerName(playerName);
+    return playerName;
+  }
+
+  // Restore an in-progress party after refresh / tab remount.
+  useEffect(() => {
+    const session = loadPartySession();
+    if (!session || view !== "menu") return;
+    let cancelled = false;
+    void (async () => {
+      const res = await fetch(`/api/party?code=${session.code}`);
+      if (!res.ok || cancelled) return;
+      const state = (await res.json()) as PartyState;
+      if (cancelled) return;
+      enterRoom({
+        party: state,
+        playerToken: session.playerToken,
+        isHost: session.isHost,
+        name: session.name || loadPlayerName(),
+      });
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Auto-join via QR / invite link once a name is available.
   useEffect(() => {
     if (typeof window === "undefined" || view !== "menu") return;
+    if (autoJoinAttempted.current) return;
     const params = new URLSearchParams(window.location.search);
     const code = params.get("party");
     if (!code) return;
     const playerName = requirePlayerName(loadPlayerName() || name);
     if (!playerName) return;
+
+    autoJoinAttempted.current = true;
     void (async () => {
       const res = await fetch("/api/party", {
         method: "POST",
@@ -81,30 +177,36 @@ export function PartyTab() {
           playerName,
         }),
       });
-      const data = (await res.json()) as { playerToken?: string };
-      if (!res.ok || !data.playerToken) return;
-      setName(playerName);
-      savePlayerName(playerName);
-      setPlayerToken(data.playerToken);
-      setIsHost(false);
-      setRecordedFinal(false);
+      const data = (await res.json()) as { playerToken?: string; error?: string };
+      if (!res.ok || !data.playerToken) {
+        setError(data.error || "Could not join party from invite link");
+        autoJoinAttempted.current = false;
+        return;
+      }
       const stateRes = await fetch(`/api/party?code=${code.toUpperCase()}`);
       if (!stateRes.ok) return;
-      setParty((await stateRes.json()) as PartyState);
-      setView("room");
+      const state = (await stateRes.json()) as PartyState;
+      enterRoom({
+        party: state,
+        playerToken: data.playerToken,
+        isHost: false,
+        name: playerName,
+      });
       window.history.replaceState({}, "", "/");
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [name, view]);
 
+  // Keep lobby/game in sync — faster while waiting to start so QR guests jump in.
   useEffect(() => {
     if (view !== "room" || !party?.code || !playerToken) return;
     let alive = true;
-    const code = party.code;
-    const token = playerToken;
 
     async function poll() {
       if (!alive) return;
+      const code = codeRef.current;
+      const token = tokenRef.current;
+      if (!code || !token) return;
       try {
         await fetch("/api/party", {
           method: "POST",
@@ -125,21 +227,23 @@ export function PartyTab() {
     }
 
     void poll();
-    const id = setInterval(poll, 1000);
+    const inLobby = party.status === "lobby";
+    const id = setInterval(poll, inLobby ? 500 : 1000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void poll();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       alive = false;
       clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [view, party?.code, playerToken]);
+  }, [view, party?.code, party?.status, playerToken]);
 
   async function createParty() {
     setError(null);
-    const synced = await syncPlayerName(name);
-    if (!synced.ok) {
-      setError(synced.error);
-      return;
-    }
-    const playerName = synced.name;
+    const playerName = partyDisplayName();
+    if (!playerName) return;
     setName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
@@ -155,12 +259,17 @@ export function PartyTab() {
       setError(data.error || "Could not create party");
       return;
     }
-    setPlayerToken(data.playerToken);
-    setIsHost(true);
-    setRecordedFinal(false);
     const stateRes = await fetch(`/api/party?code=${data.code}`);
-    setParty((await stateRes.json()) as PartyState);
-    setView("room");
+    if (!stateRes.ok) {
+      setError("Party created but could not load lobby");
+      return;
+    }
+    enterRoom({
+      party: (await stateRes.json()) as PartyState,
+      playerToken: data.playerToken,
+      isHost: true,
+      name: playerName,
+    });
   }
 
   async function joinParty(codeOverride?: string) {
@@ -170,12 +279,8 @@ export function PartyTab() {
       setError("Enter a party code");
       return;
     }
-    const synced = await syncPlayerName(name);
-    if (!synced.ok) {
-      setError(synced.error);
-      return;
-    }
-    const playerName = synced.name;
+    const playerName = partyDisplayName();
+    if (!playerName) return;
     setName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
@@ -191,12 +296,17 @@ export function PartyTab() {
       );
       return;
     }
-    setPlayerToken(data.playerToken);
-    setIsHost(false);
-    setRecordedFinal(false);
     const stateRes = await fetch(`/api/party?code=${code}`);
-    setParty((await stateRes.json()) as PartyState);
-    setView("room");
+    if (!stateRes.ok) {
+      setError("Joined but could not load lobby");
+      return;
+    }
+    enterRoom({
+      party: (await stateRes.json()) as PartyState,
+      playerToken: data.playerToken,
+      isHost: false,
+      name: playerName,
+    });
   }
 
   async function playAgain() {
@@ -220,7 +330,8 @@ export function PartyTab() {
 
   async function startGame() {
     if (!party || !playerToken) return;
-    await fetch("/api/party", {
+    setError(null);
+    const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -229,6 +340,17 @@ export function PartyTab() {
         playerToken,
       }),
     });
+    const data = (await res.json()) as { ok?: boolean; party?: PartyState; error?: string };
+    if (!res.ok) {
+      setError(data.error || "Could not start party");
+      return;
+    }
+    if (data.party) {
+      setParty(data.party);
+      return;
+    }
+    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
   async function submitAnswer(e: React.FormEvent) {
@@ -248,20 +370,18 @@ export function PartyTab() {
     });
     const data = (await res.json()) as { correct?: boolean; error?: string };
     setBusy(false);
-    if (data.error === "Already answered" || res.status === 409) {
-      setFeedback("You already locked in this round.");
-      return;
-    }
     if (res.status === 401) {
       setFeedback("Session expired — rejoin the party.");
       return;
     }
-    if (!data.correct) {
-      setFeedback("Incorrect answer — keep guessing!");
+    if (!res.ok && data.error) {
+      setFeedback(data.error);
       return;
     }
-    setGuess("");
-    setFeedback("Locked in!");
+    setFeedback(data.correct ? null : "Not in the answer list — try another.");
+    if (data.correct) setGuess("");
+    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
   function inviteSms() {
@@ -269,18 +389,17 @@ export function PartyTab() {
     const text = encodeURIComponent(
       `Join my Ballknowledgion party! Code: ${party.code}${joinUrl ? ` ${joinUrl}` : ""}`,
     );
-    window.open(`sms:?&body=${text}`, "_blank");
+    window.location.href = `sms:?&body=${text}`;
   }
 
   useEffect(() => {
     if (!party || recordedFinal) return;
     if (party.status !== "finished" && party.phase !== "final") return;
-    const me = requirePlayerName(name) || name.trim();
+    const me = name;
     const mine = party.members.find((m) => m.name === me);
-    if (!mine) return;
     recordPersonalGame({
       dayKey: new Date().toISOString().slice(0, 10),
-      score: mine.score,
+      score: mine?.score ?? 0,
       puskas: 0,
       misses: 0,
       party: true,
@@ -293,6 +412,10 @@ export function PartyTab() {
       ? Math.max(0, Math.ceil((new Date(party.phaseEndsAt).getTime() - Date.now()) / 1000))
       : 0;
     const podium = [...party.members].slice(0, 3);
+    const inGame =
+      party.status === "playing" ||
+      party.status === "finished" ||
+      party.phase === "final";
 
     return (
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-4 pb-28 pt-5 animate-slideUp">
@@ -305,6 +428,7 @@ export function PartyTab() {
               setParty(null);
               setPlayerToken("");
               setIsHost(false);
+              savePartySession(null);
             }}
           >
             Leave
@@ -312,6 +436,8 @@ export function PartyTab() {
           <p className="font-mono text-lg tracking-[0.3em] text-amber">{party.code}</p>
           <span className="text-xs uppercase text-cream/50">{party.phase}</span>
         </div>
+
+        {error ? <p className="text-center text-sm text-red">{error}</p> : null}
 
         {party.status === "lobby" ? (
           <>
@@ -393,85 +519,71 @@ export function PartyTab() {
         ) : null}
 
         {party.status === "playing" && party.phase === "answers" ? (
-          <section className="kg-panel animate-pop p-3">
-            <h3 className="mb-2 text-center text-xs uppercase tracking-widest text-amber">
+          <section className="kg-panel space-y-3 p-4">
+            <h3 className="text-xs uppercase tracking-widest text-cream/50">
               Round answers
             </h3>
-            <ul className="divide-y divide-[var(--kg-line)]">
+            <ul className="space-y-2">
               {party.roundAnswers.map((a) => (
                 <li
-                  key={a.name}
-                  className="flex items-center justify-between gap-2 px-1 py-2"
+                  key={`${a.name}-${a.answer}`}
+                  className="flex items-center justify-between gap-2 border border-[var(--kg-line)] px-2 py-2"
                 >
-                  <div className="min-w-0">
-                    <p className="truncate font-bold uppercase">{a.name}</p>
-                    <p className="truncate text-sm text-cream/70">
-                      {a.answer || "Miss"}
-                    </p>
+                  <div>
+                    <p className="text-xs uppercase text-cream/50">{a.name}</p>
+                    <p className="uppercase">{a.answer || "—"}</p>
                   </div>
-                  <RarityBadge label={a.rarity} points={a.points} />
+                  <div className="text-right">
+                    <RarityBadge label={a.rarity} points={a.points} />
+                  </div>
                 </li>
               ))}
             </ul>
+            <p className="text-center text-xs text-cream/45">{secondsLeft}s</p>
           </section>
         ) : null}
 
         {party.status === "playing" && party.phase === "standings" ? (
-          <section className="kg-panel animate-pop p-3">
-            <h3 className="mb-2 text-center text-xs uppercase tracking-widest text-amber">
-              Live standings
+          <section className="kg-panel space-y-3 p-4">
+            <h3 className="text-xs uppercase tracking-widest text-cream/50">
+              Standings
             </h3>
-            <ol className="space-y-1">
+            <ul className="space-y-1">
               {party.members.map((m, i) => (
-                <li
-                  key={m.name}
-                  className="flex items-center justify-between border border-[var(--kg-line)] px-2 py-2"
-                >
+                <li key={m.name} className="flex justify-between px-1 py-1">
                   <span>
-                    {i + 1}. {m.name}
+                    <span className="mr-2 font-mono text-amber">{i + 1}.</span>
+                    {m.name}
                   </span>
-                  <span className="font-mono text-amber">{m.score}</span>
+                  <span className="font-mono">{m.score}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <p className="text-center text-xs text-cream/45">{secondsLeft}s</p>
           </section>
         ) : null}
 
         {party.status === "finished" || party.phase === "final" ? (
-          <section className="kg-panel animate-pop space-y-4 p-5 text-center">
-            <h2 className="kg-title text-3xl text-amber">Podium</h2>
-            <div className="flex items-end justify-center gap-3 pt-4">
-              {[1, 0, 2].map((slot) => {
-                const player = podium[slot];
-                const height = slot === 0 ? "h-28" : slot === 1 ? "h-20" : "h-16";
-                const place = slot + 1;
-                return (
-                  <div key={slot} className="flex w-24 flex-col items-center">
-                    <p className="mb-2 truncate text-xs font-bold uppercase">
-                      {player?.name ?? "—"}
-                    </p>
-                    <div
-                      className={`${height} flex w-full items-start justify-center border-2 border-black bg-gradient-to-b from-amber to-orange pt-2 font-bold text-ink`}
-                    >
-                      {place}
-                    </div>
-                    <p className="mt-1 font-mono text-sm text-cream">
-                      {player?.score?.toLocaleString() ?? "0"}
-                    </p>
-                  </div>
-                );
-              })}
+          <section className="kg-panel space-y-4 p-4 text-center">
+            <p className="text-xs uppercase tracking-[0.2em] text-cream/50">Final</p>
+            <div className="space-y-2">
+              {podium.map((m, i) => (
+                <p key={m.name} className="kg-title text-xl text-cream">
+                  {i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} {m.name}{" "}
+                  <span className="font-mono text-amber">{m.score}</span>
+                </p>
+              ))}
             </div>
-            <ol className="space-y-1 text-left">
+            <ul className="space-y-1 text-left">
               {party.members.map((m, i) => (
-                <li key={m.name} className="flex justify-between px-1 py-1">
+                <li key={m.name} className="flex justify-between px-1 py-1 text-sm">
                   <span>
                     {i + 1}. {m.name}
                   </span>
-                  <span className="font-mono text-amber">{m.score}</span>
+                  <span className="font-mono">{m.score}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
             {isHost ? (
               <button type="button" className="kg-btn w-full" onClick={playAgain}>
                 Play again
@@ -482,6 +594,14 @@ export function PartyTab() {
               </p>
             )}
           </section>
+        ) : null}
+
+        {inGame &&
+        party.status === "playing" &&
+        party.phase !== "question" &&
+        party.phase !== "answers" &&
+        party.phase !== "standings" ? (
+          <p className="text-center text-sm text-cream/60">Loading round…</p>
         ) : null}
       </div>
     );
