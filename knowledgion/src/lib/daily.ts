@@ -1,6 +1,6 @@
 import { QUESTIONS, type Question } from "../data/questions";
 
-/** UTC calendar day key YYYY-MM-DD */
+/** UTC calendar day key YYYY-MM-DD — shared by every player (Wordle-style). */
 export function dayKey(date = new Date()): string {
   return date.toISOString().slice(0, 10);
 }
@@ -23,8 +23,7 @@ function mulberry32(seed: number) {
   };
 }
 
-/** Deterministic 10-question set for a day (and optional party seed). */
-export function pickDailyQuestions(seedKey: string, count = 10): Question[] {
+function shufflePick(seedKey: string, count: number): Question[] {
   const rand = mulberry32(hashString(seedKey));
   const pool = [...QUESTIONS];
   for (let i = pool.length - 1; i > 0; i -= 1) {
@@ -32,11 +31,26 @@ export function pickDailyQuestions(seedKey: string, count = 10): Question[] {
     [pool[i], pool[j]] = [pool[j]!, pool[i]!];
   }
   const picked = pool.slice(0, Math.min(count, pool.length));
-  // If we ever have fewer than 10 unique, recycle with offset
   while (picked.length < count) {
     picked.push(pool[picked.length % pool.length]!);
   }
   return picked;
+}
+
+/** Same 10 questions for every player on a given UTC day. */
+export function pickDailyQuestions(count = 10): Question[] {
+  return shufflePick(`ballknowledgion:daily:${dayKey()}`, count);
+}
+
+/** Fresh random set for each party lobby / rematch. */
+export function pickPartyQuestions(count = 10): Question[] {
+  const entropy = `${Date.now()}:${Math.random()}:${Math.random()}`;
+  return shufflePick(`ballknowledgion:party:${entropy}`, count);
+}
+
+/** @deprecated use pickDailyQuestions() or pickPartyQuestions() */
+export function pickQuestionsBySeed(seedKey: string, count = 10): Question[] {
+  return shufflePick(seedKey, count);
 }
 
 export function partyCode(): string {

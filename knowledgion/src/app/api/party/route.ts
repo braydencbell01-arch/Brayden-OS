@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getQuestion } from "@/data/questions";
-import { dayKey, partyCode, pickDailyQuestions } from "@/lib/daily";
+import { partyCode, pickPartyQuestions } from "@/lib/daily";
 import { sql } from "@/lib/db";
 import { limited } from "@/lib/rateLimit";
 import { recordAnswerStat, scoreGuess } from "@/lib/scoring";
@@ -122,7 +122,7 @@ export async function POST(request: Request) {
       );
     }
     const code = partyCode();
-    const questions = pickDailyQuestions(`party:${code}:${dayKey()}`);
+    const questions = pickPartyQuestions();
     const ids = JSON.stringify(questions.map((q) => q.id));
     const playerToken = mintToken();
     const tokenHash = hashToken(playerToken);
@@ -360,9 +360,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Only host can restart" }, { status: 403 });
     }
 
-    const questions = pickDailyQuestions(
-      `party:${code}:${dayKey()}:${Date.now()}`,
-    );
+    const questions = pickPartyQuestions();
     await sql(`delete from party_answers where party_code = $1`, [code]);
     await sql(`update party_members set score = 0 where party_code = $1`, [code]);
     await sql(

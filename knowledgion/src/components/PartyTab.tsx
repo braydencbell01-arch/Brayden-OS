@@ -7,6 +7,7 @@ import {
   recordPersonalGame,
   requirePlayerName,
   savePlayerName,
+  syncPlayerName,
 } from "@/lib/player";
 import { RarityBadge } from "./RarityBadge";
 
@@ -133,12 +134,13 @@ export function PartyTab() {
 
   async function createParty() {
     setError(null);
-    const playerName = requirePlayerName(name);
-    if (!playerName) {
-      setError("Enter a name to create a party.");
+    const synced = await syncPlayerName(name);
+    if (!synced.ok) {
+      setError(synced.error);
       return;
     }
-    savePlayerName(playerName);
+    const playerName = synced.name;
+    setName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -168,12 +170,13 @@ export function PartyTab() {
       setError("Enter a party code");
       return;
     }
-    const playerName = requirePlayerName(name);
-    if (!playerName) {
-      setError("Enter a name to join.");
+    const synced = await syncPlayerName(name);
+    if (!synced.ok) {
+      setError(synced.error);
       return;
     }
-    savePlayerName(playerName);
+    const playerName = synced.name;
+    setName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

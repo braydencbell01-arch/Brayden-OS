@@ -1,5 +1,7 @@
 const NAME_KEY = "ballknowledgion-player-name";
 const LEGACY_NAME_KEY = "knowledgion-player-name";
+const ID_KEY = "ballknowledgion-player-id";
+const TOKEN_KEY = "ballknowledgion-player-token";
 const STATS_KEY = "ballknowledgion-personal-stats";
 const LEGACY_STATS_KEY = "knowledgion-personal-stats";
 const PLAYED_KEY = "ballknowledgion-played-days";
@@ -40,6 +42,16 @@ export function loadPlayerName(): string {
   return localStorage.getItem(NAME_KEY) || "";
 }
 
+export function loadPlayerId(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem(ID_KEY) || "";
+}
+
+export function loadPlayerToken(): string {
+  if (typeof window === "undefined") return "";
+  return localStorage.getItem(TOKEN_KEY) || "";
+}
+
 export function savePlayerName(name: string) {
   const trimmed = name.trim().slice(0, 18);
   if (!trimmed) {
@@ -49,10 +61,51 @@ export function savePlayerName(name: string) {
   localStorage.setItem(NAME_KEY, trimmed);
 }
 
+function savePlayerIdentity(playerId: string, token: string, name: string) {
+  localStorage.setItem(ID_KEY, playerId);
+  localStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(NAME_KEY, name);
+}
+
 /** Require a real name for daily play — no silent guest assignment. */
 export function requirePlayerName(raw: string): string | null {
   const trimmed = raw.trim().slice(0, 18);
   return trimmed || null;
+}
+
+/**
+ * Claim or rename on the server. Updates leaderboards when renaming.
+ * Returns the confirmed display name or an error message.
+ */
+export async function syncPlayerName(
+  raw: string,
+): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
+  const name = requirePlayerName(raw);
+  if (!name) return { ok: false, error: "Enter a name." };
+
+  const res = await fetch("/api/name", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name,
+      playerId: loadPlayerId() || undefined,
+      token: loadPlayerToken() || undefined,
+    }),
+  });
+  const data = (await res.json()) as {
+    playerId?: string;
+    token?: string;
+    name?: string;
+    error?: string;
+  };
+  if (!res.ok || !data.playerId || !data.token || !data.name) {
+    return {
+      ok: false,
+      error: data.error || "Could not save name.",
+    };
+  }
+  savePlayerIdentity(data.playerId, data.token, data.name);
+  return { ok: true, name: data.name };
 }
 
 export function loadPersonalStats(): PersonalStats {
@@ -111,16 +164,11 @@ export function hasPlayedDay(day: string): boolean {
   return loadPlayedDays().includes(day);
 }
 
-/**
- * Ball-knowledge level 0–100% from prior daily + party play.
- * Weights average score, Puskas rate, and miss rate.
- */
 export function ballKnowledgeLevel(stats: PersonalStats): number {
   const contests = stats.gamesPlayed + stats.partyGames;
   if (contests <= 0) return 0;
 
   const avg = stats.totalScore / contests;
-  // Strong daily ~4500–6500 feels elite; soft-cap around there.
   const scorePart = Math.min(68, (avg / 6200) * 68);
   const rounds = Math.max(1, contests * 10);
   const puskasRate = stats.totalPuskas / rounds;

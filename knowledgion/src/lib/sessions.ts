@@ -34,7 +34,7 @@ export async function createDailySession(
     return { ok: false, error: "already_played" };
   }
 
-  const picked = pickDailyQuestions(`daily:${day}`);
+  const picked = pickDailyQuestions();
   const id = mintId("gs");
   const token = mintToken();
 
