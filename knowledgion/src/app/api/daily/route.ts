@@ -17,6 +17,16 @@ export async function POST(request: Request) {
 
   const body = (await request.json().catch(() => ({}))) as { playerName?: string };
   const created = await createDailySession(body.playerName || "");
+  if (!created.ok) {
+    if (created.error === "already_played") {
+      return NextResponse.json(
+        { error: "You already played today's Ballknowledgion." },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json({ error: "Enter a name to play." }, { status: 400 });
+  }
+
   return NextResponse.json({
     sessionId: created.session.id,
     token: created.token,

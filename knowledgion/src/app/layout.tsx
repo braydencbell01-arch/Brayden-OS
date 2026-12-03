@@ -15,8 +15,8 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Knowledgion",
-  description: "Daily soccer knowledge game — rarer answers score higher.",
+  title: "Ballknowledgion",
+  description: "Daily soccer ball knowledge game — rarer answers score higher.",
   icons: { icon: "/logo.jpg" },
 };
 

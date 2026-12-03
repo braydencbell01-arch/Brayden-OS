@@ -12,14 +12,31 @@ export type GameSession = {
   status: string;
 };
 
+export async function hasPlayedToday(playerName: string, day = dayKey()) {
+  const rows = await sql<{ id: number }>(
+    `select id from daily_scores where day_key = $1 and player_name = $2 limit 1`,
+    [day, playerName],
+  );
+  return rows.length > 0;
+}
+
 export async function createDailySession(
   playerName: string,
-): Promise<{ session: GameSession; token: string; questions: Array<{ id: string; prompt: string }> }> {
+): Promise<
+  | { ok: true; session: GameSession; token: string; questions: Array<{ id: string; prompt: string }> }
+  | { ok: false; error: "name_required" | "already_played" }
+> {
+  const name = playerName.trim().slice(0, 18);
+  if (!name) return { ok: false, error: "name_required" };
+
   const day = dayKey();
+  if (await hasPlayedToday(name, day)) {
+    return { ok: false, error: "already_played" };
+  }
+
   const picked = pickDailyQuestions(`daily:${day}`);
   const id = mintId("gs");
   const token = mintToken();
-  const name = playerName.trim().slice(0, 18) || "guest-99";
 
   await sql(
     `insert into game_sessions (id, token_hash, day_key, player_name, owner_sub, question_ids, status)
@@ -28,6 +45,7 @@ export async function createDailySession(
   );
 
   return {
+    ok: true,
     session: {
       id,
       tokenHash: hashToken(token),

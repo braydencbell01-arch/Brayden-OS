@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { RARITY_TIERS } from "@/lib/rarity";
 import {
-  effectivePlayerName,
   hasPlayedDay,
   loadPlayerName,
   recordPersonalGame,
+  requirePlayerName,
   savePlayerName,
 } from "@/lib/player";
 import { DailyGame, DailyResults } from "./DailyGame";
@@ -21,6 +20,7 @@ export function PlayTab() {
   const [mode, setMode] = useState<Mode>("home");
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [played, setPlayed] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [finalScore, setFinalScore] = useState(0);
   const [finalRounds, setFinalRounds] = useState<
     Array<{
@@ -89,15 +89,15 @@ export function PlayTab() {
         <div className="relative mb-4 h-44 w-44 overflow-hidden border-4 border-black shadow-[8px_8px_0_#000] animate-pop sm:h-52 sm:w-52">
           <Image
             src="/logo.jpg"
-            alt="Knowledgion — stacked retro sports logo"
+            alt="Ballknowledgion logo"
             fill
             className="object-cover"
             priority
           />
           <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,0,0,0.12)_3px)] opacity-40" />
         </div>
-        <h1 className="kg-title text-[1.65rem] leading-tight text-amber sm:text-4xl md:text-5xl">
-          Knowledgion
+        <h1 className="kg-title text-[1.35rem] leading-tight text-amber sm:text-3xl md:text-4xl">
+          Ballknowledgion
         </h1>
         <p className="mt-3 max-w-sm text-sm text-cream/70">
           Today&apos;s featured soccer knowledge game. Ten rounds. Rarer answers score
@@ -113,56 +113,40 @@ export function PlayTab() {
           className="kg-input"
           value={name}
           maxLength={18}
-          placeholder="guest-01"
+          placeholder="Your name"
           onChange={(e) => {
             setName(e.target.value);
             savePlayerName(e.target.value);
+            setNameError(null);
           }}
         />
-        <p className="text-xs text-cream/45">
-          Leave blank and we&apos;ll assign a guest-## name for the board.
-        </p>
+        {nameError ? <p className="text-sm text-red">{nameError}</p> : null}
       </section>
 
       <button
         type="button"
         className="kg-btn w-full py-5 text-base sm:text-lg animate-pulseGlow"
+        disabled={played}
         onClick={() => {
-          const resolved = effectivePlayerName(name);
-          setDisplayName(resolved);
-          if (!name.trim()) {
-            setName(resolved);
-            savePlayerName(resolved);
+          const resolved = requirePlayerName(name);
+          if (!resolved) {
+            setNameError("Enter a name to play.");
+            return;
           }
+          if (played) return;
+          savePlayerName(resolved);
+          setDisplayName(resolved);
           setMode("playing");
         }}
       >
-        Play today&apos;s Knowledgion
+        {played ? "Already played today" : "Play today\u2019s Ballknowledgion"}
       </button>
 
       {played ? (
         <p className="text-center text-xs uppercase tracking-widest text-teal-lit">
-          Score logged today — rematch anytime.
+          Come back tomorrow for a new game.
         </p>
       ) : null}
-
-      <section className="kg-panel overflow-hidden p-3">
-        <p className="mb-2 text-center text-[0.65rem] uppercase tracking-[0.2em] text-cream/50">
-          Rarity ladder
-        </p>
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {[...RARITY_TIERS].reverse().map((tier) => (
-            <span
-              key={tier.id}
-              className="border border-black bg-black/40 px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-cream/85"
-              title={`${tier.points} pts`}
-            >
-              {tier.label}{" "}
-              <span className="text-amber">{tier.points}</span>
-            </span>
-          ))}
-        </div>
-      </section>
 
       <section className="kg-panel overflow-hidden">
         <div className="border-b-2 border-[var(--kg-line)] bg-black/30 px-3 py-2">

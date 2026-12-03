@@ -1,6 +1,6 @@
-# Knowledgion
+# Ballknowledgion
 
-Retro soccer-knowledge game inspired by Krillion. One featured 10-question daily game, rarity scoring from tap-in to Puskas, party lobbies (code / text / QR), and daily + all-time leaderboards.
+Retro soccer ball-knowledge game inspired by Krillion. One featured 10-question daily game, rarity scoring from tap-in to Puskas, party lobbies (code / text / QR), and daily + all-time leaderboards.
 
 ```bash
 npm install

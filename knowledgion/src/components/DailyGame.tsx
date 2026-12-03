@@ -47,6 +47,8 @@ export function DailyGame({
   const endedRef = useRef(false);
   const lockingMiss = useRef(false);
 
+  const [startError, setStartError] = useState<string | null>(null);
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -56,20 +58,25 @@ export function DailyGame({
         body: JSON.stringify({ playerName }),
       });
       const data = (await res.json()) as {
-        sessionId: string;
-        token: string;
-        dayKey: string;
-        playerName: string;
-        questions: Question[];
+        sessionId?: string;
+        token?: string;
+        dayKey?: string;
+        playerName?: string;
+        questions?: Question[];
+        error?: string;
       };
-      if (!cancelled) {
-        setSessionId(data.sessionId);
-        setToken(data.token);
-        setDay(data.dayKey);
-        setResolvedName(data.playerName);
-        setQuestions(data.questions);
+      if (cancelled) return;
+      if (!res.ok || !data.sessionId || !data.token || !data.questions) {
+        setStartError(data.error || "Could not start today's game.");
         setLoading(false);
+        return;
       }
+      setSessionId(data.sessionId);
+      setToken(data.token);
+      setDay(data.dayKey || "");
+      setResolvedName(data.playerName || playerName);
+      setQuestions(data.questions);
+      setLoading(false);
     })();
     return () => {
       cancelled = true;
@@ -211,7 +218,18 @@ export function DailyGame({
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-cream/70">
-        Loading today&apos;s Knowledgion…
+        Loading today&apos;s Ballknowledgion…
+      </div>
+    );
+  }
+
+  if (startError) {
+    return (
+      <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-4 px-4 pb-8 pt-10 text-center">
+        <p className="text-cream/80">{startError}</p>
+        <button type="button" className="kg-btn" onClick={onExit}>
+          Back to Play
+        </button>
       </div>
     );
   }

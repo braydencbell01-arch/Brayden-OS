@@ -3,8 +3,9 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useMemo, useState } from "react";
 import {
-  effectivePlayerName,
   loadPlayerName,
+  recordPersonalGame,
+  requirePlayerName,
   savePlayerName,
 } from "@/lib/player";
 import { RarityBadge } from "./RarityBadge";
@@ -41,6 +42,7 @@ export function PartyTab() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [recordedFinal, setRecordedFinal] = useState(false);
 
   useEffect(() => {
     setName(loadPlayerName());
@@ -66,7 +68,8 @@ export function PartyTab() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("party");
     if (!code) return;
-    const playerName = effectivePlayerName(loadPlayerName() || name);
+    const playerName = requirePlayerName(loadPlayerName() || name);
+    if (!playerName) return;
     void (async () => {
       const res = await fetch("/api/party", {
         method: "POST",
@@ -79,12 +82,11 @@ export function PartyTab() {
       });
       const data = (await res.json()) as { playerToken?: string };
       if (!res.ok || !data.playerToken) return;
-      if (!name.trim()) {
-        setName(playerName);
-        savePlayerName(playerName);
-      }
+      setName(playerName);
+      savePlayerName(playerName);
       setPlayerToken(data.playerToken);
       setIsHost(false);
+      setRecordedFinal(false);
       const stateRes = await fetch(`/api/party?code=${code.toUpperCase()}`);
       if (!stateRes.ok) return;
       setParty((await stateRes.json()) as PartyState);
@@ -131,11 +133,12 @@ export function PartyTab() {
 
   async function createParty() {
     setError(null);
-    const playerName = effectivePlayerName(name);
-    if (!name.trim()) {
-      setName(playerName);
-      savePlayerName(playerName);
+    const playerName = requirePlayerName(name);
+    if (!playerName) {
+      setError("Enter a name to create a party.");
+      return;
     }
+    savePlayerName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -152,6 +155,7 @@ export function PartyTab() {
     }
     setPlayerToken(data.playerToken);
     setIsHost(true);
+    setRecordedFinal(false);
     const stateRes = await fetch(`/api/party?code=${data.code}`);
     setParty((await stateRes.json()) as PartyState);
     setView("room");
@@ -164,11 +168,12 @@ export function PartyTab() {
       setError("Enter a party code");
       return;
     }
-    const playerName = effectivePlayerName(name);
-    if (!name.trim()) {
-      setName(playerName);
-      savePlayerName(playerName);
+    const playerName = requirePlayerName(name);
+    if (!playerName) {
+      setError("Enter a name to join.");
+      return;
     }
+    savePlayerName(playerName);
     const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -185,9 +190,29 @@ export function PartyTab() {
     }
     setPlayerToken(data.playerToken);
     setIsHost(false);
+    setRecordedFinal(false);
     const stateRes = await fetch(`/api/party?code=${code}`);
     setParty((await stateRes.json()) as PartyState);
     setView("room");
+  }
+
+  async function playAgain() {
+    if (!party || !playerToken || !isHost) return;
+    const res = await fetch("/api/party", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "playAgain",
+        code: party.code,
+        playerToken,
+      }),
+    });
+    if (!res.ok) return;
+    setGuess("");
+    setFeedback(null);
+    setRecordedFinal(false);
+    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
   async function startGame() {
@@ -239,10 +264,26 @@ export function PartyTab() {
   function inviteSms() {
     if (!party) return;
     const text = encodeURIComponent(
-      `Join my Knowledgion party! Code: ${party.code}${joinUrl ? ` ${joinUrl}` : ""}`,
+      `Join my Ballknowledgion party! Code: ${party.code}${joinUrl ? ` ${joinUrl}` : ""}`,
     );
     window.open(`sms:?&body=${text}`, "_blank");
   }
+
+  useEffect(() => {
+    if (!party || recordedFinal) return;
+    if (party.status !== "finished" && party.phase !== "final") return;
+    const me = requirePlayerName(name) || name.trim();
+    const mine = party.members.find((m) => m.name === me);
+    if (!mine) return;
+    recordPersonalGame({
+      dayKey: new Date().toISOString().slice(0, 10),
+      score: mine.score,
+      puskas: 0,
+      misses: 0,
+      party: true,
+    });
+    setRecordedFinal(true);
+  }, [party, recordedFinal, name]);
 
   if (view === "room" && party) {
     const secondsLeft = party.phaseEndsAt
@@ -428,6 +469,15 @@ export function PartyTab() {
                 </li>
               ))}
             </ol>
+            {isHost ? (
+              <button type="button" className="kg-btn w-full" onClick={playAgain}>
+                Play again
+              </button>
+            ) : (
+              <p className="text-sm text-cream/60">
+                Waiting for {party.hostName} to start another game…
+              </p>
+            )}
           </section>
         ) : null}
       </div>
@@ -438,9 +488,6 @@ export function PartyTab() {
     <div className="mx-auto flex w-full max-w-lg flex-col gap-5 px-4 pb-28 pt-6">
       <header>
         <h1 className="kg-title text-3xl text-amber">Party</h1>
-        <p className="mt-1 text-sm text-cream/60">
-          Create a lobby, share a code, text invite, or QR — then battle for Puskas.
-        </p>
       </header>
 
       <section className="kg-panel space-y-3 p-4">
@@ -451,7 +498,7 @@ export function PartyTab() {
           className="kg-input"
           value={name}
           maxLength={18}
-          placeholder="guest-01"
+          placeholder="Your name"
           onChange={(e) => {
             setName(e.target.value);
             savePlayerName(e.target.value);

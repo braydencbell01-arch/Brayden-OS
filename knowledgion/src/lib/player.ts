@@ -1,9 +1,13 @@
-const NAME_KEY = "knowledgion-player-name";
-const STATS_KEY = "knowledgion-personal-stats";
-const PLAYED_KEY = "knowledgion-played-days";
+const NAME_KEY = "ballknowledgion-player-name";
+const LEGACY_NAME_KEY = "knowledgion-player-name";
+const STATS_KEY = "ballknowledgion-personal-stats";
+const LEGACY_STATS_KEY = "knowledgion-personal-stats";
+const PLAYED_KEY = "ballknowledgion-played-days";
+const LEGACY_PLAYED_KEY = "knowledgion-played-days";
 
 export type PersonalStats = {
   gamesPlayed: number;
+  partyGames: number;
   totalScore: number;
   bestScore: number;
   totalPuskas: number;
@@ -14,6 +18,7 @@ export type PersonalStats = {
 
 const EMPTY_STATS: PersonalStats = {
   gamesPlayed: 0,
+  partyGames: 0,
   totalScore: 0,
   bestScore: 0,
   totalPuskas: 0,
@@ -22,13 +27,16 @@ const EMPTY_STATS: PersonalStats = {
   lastDay: null,
 };
 
-export function randomGuestName(): string {
-  const n = Math.floor(Math.random() * 99) + 1;
-  return `guest-${String(n).padStart(2, "0")}`;
+function migrateKey(from: string, to: string) {
+  if (typeof window === "undefined") return;
+  if (!localStorage.getItem(to) && localStorage.getItem(from)) {
+    localStorage.setItem(to, localStorage.getItem(from)!);
+  }
 }
 
 export function loadPlayerName(): string {
   if (typeof window === "undefined") return "";
+  migrateKey(LEGACY_NAME_KEY, NAME_KEY);
   return localStorage.getItem(NAME_KEY) || "";
 }
 
@@ -41,13 +49,15 @@ export function savePlayerName(name: string) {
   localStorage.setItem(NAME_KEY, trimmed);
 }
 
-export function effectivePlayerName(raw: string): string {
-  const trimmed = raw.trim();
-  return trimmed || randomGuestName();
+/** Require a real name for daily play — no silent guest assignment. */
+export function requirePlayerName(raw: string): string | null {
+  const trimmed = raw.trim().slice(0, 18);
+  return trimmed || null;
 }
 
 export function loadPersonalStats(): PersonalStats {
   if (typeof window === "undefined") return EMPTY_STATS;
+  migrateKey(LEGACY_STATS_KEY, STATS_KEY);
   try {
     const raw = localStorage.getItem(STATS_KEY);
     if (!raw) return EMPTY_STATS;
@@ -62,10 +72,12 @@ export function recordPersonalGame(input: {
   score: number;
   puskas: number;
   misses: number;
+  party?: boolean;
 }) {
   const current = loadPersonalStats();
   const next: PersonalStats = {
-    gamesPlayed: current.gamesPlayed + 1,
+    gamesPlayed: current.gamesPlayed + (input.party ? 0 : 1),
+    partyGames: current.partyGames + (input.party ? 1 : 0),
     totalScore: current.totalScore + input.score,
     bestScore: Math.max(current.bestScore, input.score),
     totalPuskas: current.totalPuskas + input.puskas,
@@ -74,16 +86,19 @@ export function recordPersonalGame(input: {
     lastDay: input.dayKey,
   };
   localStorage.setItem(STATS_KEY, JSON.stringify(next));
-  const played = loadPlayedDays();
-  if (!played.includes(input.dayKey)) {
-    played.push(input.dayKey);
-    localStorage.setItem(PLAYED_KEY, JSON.stringify(played));
+  if (!input.party) {
+    const played = loadPlayedDays();
+    if (!played.includes(input.dayKey)) {
+      played.push(input.dayKey);
+      localStorage.setItem(PLAYED_KEY, JSON.stringify(played));
+    }
   }
   return next;
 }
 
 export function loadPlayedDays(): string[] {
   if (typeof window === "undefined") return [];
+  migrateKey(LEGACY_PLAYED_KEY, PLAYED_KEY);
   try {
     const raw = localStorage.getItem(PLAYED_KEY);
     return raw ? (JSON.parse(raw) as string[]) : [];
@@ -94,4 +109,27 @@ export function loadPlayedDays(): string[] {
 
 export function hasPlayedDay(day: string): boolean {
   return loadPlayedDays().includes(day);
+}
+
+/**
+ * Ball-knowledge level 0–100% from prior daily + party play.
+ * Weights average score, Puskas rate, and miss rate.
+ */
+export function ballKnowledgeLevel(stats: PersonalStats): number {
+  const contests = stats.gamesPlayed + stats.partyGames;
+  if (contests <= 0) return 0;
+
+  const avg = stats.totalScore / contests;
+  // Strong daily ~4500–6500 feels elite; soft-cap around there.
+  const scorePart = Math.min(68, (avg / 6200) * 68);
+  const rounds = Math.max(1, contests * 10);
+  const puskasRate = stats.totalPuskas / rounds;
+  const puskasPart = Math.min(22, puskasRate * 180);
+  const missRate = stats.totalMisses / rounds;
+  const missPart = Math.max(0, 10 * (1 - missRate * 1.4));
+  const experience = Math.min(5, contests * 0.35);
+
+  return Math.round(
+    Math.min(100, Math.max(0, scorePart + puskasPart + missPart + experience)),
+  );
 }

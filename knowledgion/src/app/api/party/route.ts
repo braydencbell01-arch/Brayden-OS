@@ -349,5 +349,34 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  if (action === "playAgain") {
+    const code = (body.code || "").toUpperCase();
+    const party = await getParty(code);
+    if (!party) return NextResponse.json({ error: "Party not found" }, { status: 404 });
+    if (party.status !== "finished" && party.phase !== "final") {
+      return NextResponse.json({ error: "Game still in progress" }, { status: 409 });
+    }
+    if (!body.playerToken || hashToken(body.playerToken) !== party.host_token_hash) {
+      return NextResponse.json({ error: "Only host can restart" }, { status: 403 });
+    }
+
+    const questions = pickDailyQuestions(
+      `party:${code}:${dayKey()}:${Date.now()}`,
+    );
+    await sql(`delete from party_answers where party_code = $1`, [code]);
+    await sql(`update party_members set score = 0 where party_code = $1`, [code]);
+    await sql(
+      `update parties
+       set status = 'lobby',
+           phase = 'lobby',
+           current_round = 0,
+           phase_ends_at = null,
+           question_ids = $2
+       where code = $1`,
+      [code, JSON.stringify(questions.map((q) => q.id))],
+    );
+    return NextResponse.json({ ok: true });
+  }
+
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });
 }
