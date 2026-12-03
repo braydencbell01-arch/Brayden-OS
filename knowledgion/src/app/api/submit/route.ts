@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * session rounds — client-supplied scores are ignored.
  */
 export async function POST(request: Request) {
-  const gate = limited(request, "daily-submit", 12, 60 * 60_000);
+  const gate = await limited(request, "daily-submit", 12, 60 * 60_000);
   if (!gate.ok) {
     return NextResponse.json(
       { error: "Too many score submissions. Try again later." },
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   }
 
   const session = await loadSession(body.sessionId, body.token);
-  if (!session) {
+  if (!session || !session.playerId) {
     return NextResponse.json({ error: "Invalid session" }, { status: 401 });
   }
   if (session.status === "submitted") {

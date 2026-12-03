@@ -1,5 +1,7 @@
+import { getQuestion } from "../data/questions";
 import { dayKey, pickDailyQuestions } from "./daily";
 import { sql } from "./db";
+import { findPlayerByCredentials } from "./names";
 import { hashToken, mintId, mintToken } from "./tokens";
 
 export type GameSession = {
@@ -7,6 +9,7 @@ export type GameSession = {
   tokenHash: string;
   dayKey: string;
   playerName: string;
+  playerId: string | null;
   ownerSub: string | null;
   questionIds: string[];
   status: string;
@@ -20,18 +23,77 @@ export async function hasPlayedToday(playerName: string, day = dayKey()) {
   return rows.length > 0;
 }
 
-export async function createDailySession(
-  playerName: string,
-): Promise<
-  | { ok: true; session: GameSession; token: string; questions: Array<{ id: string; prompt: string }> }
-  | { ok: false; error: "name_required" | "already_played" }
+/**
+ * Start today's daily game. Requires a registered players id + token from
+ * POST /api/name. The leaderboard name always comes from that player row.
+ */
+export async function createDailySession(input: {
+  playerId?: string;
+  token?: string;
+}): Promise<
+  | {
+      ok: true;
+      session: GameSession;
+      token: string;
+      questions: Array<{ id: string; prompt: string }>;
+    }
+  | {
+      ok: false;
+      error: "auth_required" | "invalid_player" | "already_played";
+    }
 > {
-  const name = playerName.trim().slice(0, 18);
-  if (!name) return { ok: false, error: "name_required" };
+  if (!input.playerId || !input.token) {
+    return { ok: false, error: "auth_required" };
+  }
 
+  const player = await findPlayerByCredentials(input.playerId, input.token);
+  if (!player) return { ok: false, error: "invalid_player" };
+
+  const name = player.name;
   const day = dayKey();
   if (await hasPlayedToday(name, day)) {
     return { ok: false, error: "already_played" };
+  }
+
+  const existing = await sql<{ id: string; question_ids: string }>(
+    `select id, question_ids from game_sessions
+     where player_id = $1 and day_key = $2 and status = 'active'
+     order by created_at desc
+     limit 1`,
+    [player.id, day],
+  );
+
+  if (existing[0]) {
+    const roundCount = await sessionRoundCount(existing[0].id);
+    if (roundCount > 0) {
+      // Already progressed today — do not let another client reset or spoof.
+      return { ok: false, error: "already_played" };
+    }
+    const resumeToken = mintToken();
+    await sql(`update game_sessions set token_hash = $2, player_name = $3 where id = $1`, [
+      existing[0].id,
+      hashToken(resumeToken),
+      name,
+    ]);
+    const questionIds = JSON.parse(existing[0].question_ids) as string[];
+    return {
+      ok: true,
+      session: {
+        id: existing[0].id,
+        tokenHash: hashToken(resumeToken),
+        dayKey: day,
+        playerName: name,
+        playerId: player.id,
+        ownerSub: null,
+        questionIds,
+        status: "active",
+      },
+      token: resumeToken,
+      questions: questionIds.map((id) => ({
+        id,
+        prompt: getQuestion(id)?.prompt || id,
+      })),
+    };
   }
 
   const picked = pickDailyQuestions();
@@ -39,9 +101,18 @@ export async function createDailySession(
   const token = mintToken();
 
   await sql(
-    `insert into game_sessions (id, token_hash, day_key, player_name, owner_sub, question_ids, status)
-     values ($1, $2, $3, $4, $5, $6, 'active')`,
-    [id, hashToken(token), day, name, null, JSON.stringify(picked.map((q) => q.id))],
+    `insert into game_sessions
+       (id, token_hash, day_key, player_name, player_id, owner_sub, question_ids, status)
+     values ($1, $2, $3, $4, $5, $6, $7, 'active')`,
+    [
+      id,
+      hashToken(token),
+      day,
+      name,
+      player.id,
+      null,
+      JSON.stringify(picked.map((q) => q.id)),
+    ],
   );
 
   return {
@@ -51,6 +122,7 @@ export async function createDailySession(
       tokenHash: hashToken(token),
       dayKey: day,
       playerName: name,
+      playerId: player.id,
       ownerSub: null,
       questionIds: picked.map((q) => q.id),
       status: "active",
@@ -69,6 +141,7 @@ export async function loadSession(
     token_hash: string;
     day_key: string;
     player_name: string;
+    player_id: string | null;
     owner_sub: string | null;
     question_ids: string;
     status: string;
@@ -76,11 +149,14 @@ export async function loadSession(
   const row = rows[0];
   if (!row) return null;
   if (row.token_hash !== hashToken(token)) return null;
+  // Sessions created before player auth are not trusted for leaderboard writes.
+  if (!row.player_id) return null;
   return {
     id: row.id,
     tokenHash: row.token_hash,
     dayKey: row.day_key,
     playerName: row.player_name,
+    playerId: row.player_id,
     ownerSub: row.owner_sub,
     questionIds: JSON.parse(row.question_ids) as string[],
     status: row.status,

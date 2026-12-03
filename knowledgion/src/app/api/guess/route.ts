@@ -7,7 +7,7 @@ import { scoreGuess } from "@/lib/scoring";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const gate = limited(request, "guess", 120, 60_000);
+  const gate = await limited(request, "guess", 120, 60_000);
   if (!gate.ok) {
     return NextResponse.json(
       { error: "Too many guesses. Slow down." },

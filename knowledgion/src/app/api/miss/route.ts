@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /** Record a timed-out miss for the current session round. */
 export async function POST(request: Request) {
-  const gate = limited(request, "miss", 40, 60_000);
+  const gate = await limited(request, "miss", 40, 60_000);
   if (!gate.ok) {
     return NextResponse.json(
       { error: "Too many requests." },

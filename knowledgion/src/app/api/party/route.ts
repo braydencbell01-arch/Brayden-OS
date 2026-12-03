@@ -114,7 +114,7 @@ export async function POST(request: Request) {
   const name = (body.playerName || "").trim().slice(0, 18) || "guest-99";
 
   if (action === "create") {
-    const gate = limited(request, "party-create", 6, 60 * 60_000);
+    const gate = await limited(request, "party-create", 6, 60 * 60_000);
     if (!gate.ok) {
       return NextResponse.json(
         { error: "Too many parties created. Try again later." },
@@ -144,7 +144,7 @@ export async function POST(request: Request) {
   }
 
   if (action === "join") {
-    const gate = limited(request, "party-join", 30, 60 * 60_000);
+    const gate = await limited(request, "party-join", 30, 60 * 60_000);
     if (!gate.ok) {
       return NextResponse.json(
         { error: "Too many join attempts. Try again later." },
@@ -218,7 +218,7 @@ export async function POST(request: Request) {
   }
 
   if (action === "answer") {
-    const gate = limited(request, "party-answer", 120, 60_000);
+    const gate = await limited(request, "party-answer", 120, 60_000);
     if (!gate.ok) {
       return NextResponse.json(
         { error: "Too many answers. Slow down." },
