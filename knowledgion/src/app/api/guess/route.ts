@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { limited } from "@/lib/rateLimit";
 import { loadSession, sessionRoundCount } from "@/lib/sessions";
 import { scoreGuess } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  const gate = limited(request, "guess", 120, 60_000);
+  if (!gate.ok) {
+    return NextResponse.json(
+      { error: "Too many guesses. Slow down." },
+      { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+    );
+  }
+
   const body = (await request.json()) as {
     sessionId?: string;
     token?: string;

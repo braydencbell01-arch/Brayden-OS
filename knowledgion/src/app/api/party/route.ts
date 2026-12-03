@@ -2,10 +2,13 @@ import { NextResponse } from "next/server";
 import { getQuestion } from "@/data/questions";
 import { dayKey, partyCode, pickDailyQuestions } from "@/lib/daily";
 import { sql } from "@/lib/db";
+import { limited } from "@/lib/rateLimit";
 import { recordAnswerStat, scoreGuess } from "@/lib/scoring";
 import { hashToken, mintToken } from "@/lib/tokens";
 
 export const dynamic = "force-dynamic";
+
+const MAX_PARTY_MEMBERS = 12;
 
 async function getParty(code: string) {
   const parties = await sql<{
@@ -111,6 +114,13 @@ export async function POST(request: Request) {
   const name = (body.playerName || "").trim().slice(0, 18) || "guest-99";
 
   if (action === "create") {
+    const gate = limited(request, "party-create", 6, 60 * 60_000);
+    if (!gate.ok) {
+      return NextResponse.json(
+        { error: "Too many parties created. Try again later." },
+        { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+      );
+    }
     const code = partyCode();
     const questions = pickDailyQuestions(`party:${code}:${dayKey()}`);
     const ids = JSON.stringify(questions.map((q) => q.id));
@@ -134,6 +144,14 @@ export async function POST(request: Request) {
   }
 
   if (action === "join") {
+    const gate = limited(request, "party-join", 30, 60 * 60_000);
+    if (!gate.ok) {
+      return NextResponse.json(
+        { error: "Too many join attempts. Try again later." },
+        { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+      );
+    }
+
     const code = (body.code || "").toUpperCase();
     const party = await getParty(code);
     if (!party) return NextResponse.json({ error: "Party not found" }, { status: 404 });
@@ -141,33 +159,45 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Game already started" }, { status: 409 });
     }
 
-    const existing = await sql<{ player_token_hash: string | null }>(
-      `select player_token_hash from party_members
+    const existing = await sql<{
+      player_name: string;
+      player_token_hash: string | null;
+    }>(
+      `select player_name, player_token_hash from party_members
        where party_code = $1 and player_name = $2`,
       [code, name],
     );
-    if (existing[0]?.player_token_hash && body.playerToken) {
-      const member = await memberFromToken(code, body.playerToken);
-      if (member && member.player_name === name) {
-        return NextResponse.json({ ok: true, code, playerToken: body.playerToken });
+
+    // Rejoin only with the existing member token — never mint over someone else's seat.
+    if (existing.length) {
+      if (!body.playerToken) {
+        return NextResponse.json(
+          { error: "Name already taken in this party" },
+          { status: 409 },
+        );
       }
+      const member = await memberFromToken(code, body.playerToken);
+      if (!member || member.player_name !== name) {
+        return NextResponse.json(
+          { error: "Name already taken in this party" },
+          { status: 403 },
+        );
+      }
+      return NextResponse.json({ ok: true, code, playerToken: body.playerToken });
+    }
+
+    const members = await getMembers(code);
+    if (members.length >= MAX_PARTY_MEMBERS) {
+      return NextResponse.json({ error: "Party is full" }, { status: 409 });
     }
 
     const playerToken = mintToken();
     const tokenHash = hashToken(playerToken);
-    if (existing.length) {
-      await sql(
-        `update party_members set player_token_hash = $3
-         where party_code = $1 and player_name = $2`,
-        [code, name, tokenHash],
-      );
-    } else {
-      await sql(
-        `insert into party_members (party_code, player_name, score, player_token_hash)
-         values ($1, $2, 0, $3)`,
-        [code, name, tokenHash],
-      );
-    }
+    await sql(
+      `insert into party_members (party_code, player_name, score, player_token_hash)
+       values ($1, $2, 0, $3)`,
+      [code, name, tokenHash],
+    );
     return NextResponse.json({ ok: true, code, playerToken });
   }
 
@@ -188,6 +218,13 @@ export async function POST(request: Request) {
   }
 
   if (action === "answer") {
+    const gate = limited(request, "party-answer", 120, 60_000);
+    if (!gate.ok) {
+      return NextResponse.json(
+        { error: "Too many answers. Slow down." },
+        { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+      );
+    }
     const code = (body.code || "").toUpperCase();
     const party = await getParty(code);
     if (!party || party.status !== "playing" || party.phase !== "question") {

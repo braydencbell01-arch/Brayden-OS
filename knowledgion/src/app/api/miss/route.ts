@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
+import { limited } from "@/lib/rateLimit";
 import { loadSession, sessionRoundCount } from "@/lib/sessions";
 
 export const dynamic = "force-dynamic";
 
 /** Record a timed-out miss for the current session round. */
 export async function POST(request: Request) {
+  const gate = limited(request, "miss", 40, 60_000);
+  if (!gate.ok) {
+    return NextResponse.json(
+      { error: "Too many requests." },
+      { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+    );
+  }
+
   const body = (await request.json()) as { sessionId?: string; token?: string };
   if (!body.sessionId || !body.token) {
     return NextResponse.json({ error: "Missing session credentials" }, { status: 400 });

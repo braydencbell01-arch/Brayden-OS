@@ -176,7 +176,11 @@ export function PartyTab() {
     });
     const data = (await res.json()) as { playerToken?: string; error?: string };
     if (!res.ok || !data.playerToken) {
-      setError(data.error || "Could not join");
+      setError(
+        data.error === "Name already taken in this party"
+          ? "That name is taken — pick another."
+          : data.error || "Could not join",
+      );
       return;
     }
     setPlayerToken(data.playerToken);

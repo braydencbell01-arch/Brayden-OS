@@ -1,10 +1,20 @@
 import { NextResponse } from "next/server";
+import { dayKey } from "@/lib/daily";
+import { limited } from "@/lib/rateLimit";
 import { createDailySession } from "@/lib/sessions";
 
 export const dynamic = "force-dynamic";
 
 /** Start a verified daily game session and return today's questions. */
 export async function POST(request: Request) {
+  const gate = limited(request, "daily-start", 8, 10 * 60_000);
+  if (!gate.ok) {
+    return NextResponse.json(
+      { error: "Too many games started. Try again shortly." },
+      { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+    );
+  }
+
   const body = (await request.json().catch(() => ({}))) as { playerName?: string };
   const created = await createDailySession(body.playerName || "");
   return NextResponse.json({
@@ -16,13 +26,7 @@ export async function POST(request: Request) {
   });
 }
 
-/** Read-only day key + prompts without opening a scoring session. */
+/** Day metadata only — questions require starting a session via POST. */
 export async function GET() {
-  const { dayKey, pickDailyQuestions } = await import("@/lib/daily");
-  const day = dayKey();
-  const questions = pickDailyQuestions(`daily:${day}`).map((q) => ({
-    id: q.id,
-    prompt: q.prompt,
-  }));
-  return NextResponse.json({ dayKey: day, questions });
+  return NextResponse.json({ dayKey: dayKey() });
 }
