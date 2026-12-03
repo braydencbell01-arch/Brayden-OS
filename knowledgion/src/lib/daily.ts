@@ -24,25 +24,49 @@ function mulberry32(seed: number) {
   };
 }
 
+function promptKey(prompt: string): string {
+  return prompt.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/** Unique questions only — never repeats the same id or same prompt wording. */
+function uniqueQuestions(list: Question[]): Question[] {
+  const seenIds = new Set<string>();
+  const seenPrompts = new Set<string>();
+  const out: Question[] = [];
+  for (const q of list) {
+    const key = promptKey(q.prompt);
+    if (seenIds.has(q.id) || seenPrompts.has(key)) continue;
+    seenIds.add(q.id);
+    seenPrompts.add(key);
+    out.push(q);
+  }
+  return out;
+}
+
 function shufflePick(
   seedKey: string,
   count: number,
   excludeIds: Set<string> = new Set(),
 ): Question[] {
   const rand = mulberry32(hashString(seedKey));
-  const preferred = QUESTIONS.filter((q) => !excludeIds.has(q.id));
-  const fallback = QUESTIONS.filter((q) => excludeIds.has(q.id));
-  const pool = preferred.length >= count ? [...preferred] : [...preferred, ...fallback];
+  const preferred = uniqueQuestions(
+    QUESTIONS.filter((q) => !excludeIds.has(q.id)),
+  );
+  // Prefer fresh questions; only fall back to recently seen ids if the bank is short.
+  const fallback = uniqueQuestions(
+    QUESTIONS.filter((q) => excludeIds.has(q.id)),
+  ).filter((q) => !preferred.some((p) => promptKey(p.prompt) === promptKey(q.prompt)));
+
+  const pool =
+    preferred.length >= count ? [...preferred] : [...preferred, ...fallback];
 
   for (let i = pool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(rand() * (i + 1));
     [pool[i], pool[j]] = [pool[j]!, pool[i]!];
   }
-  const picked = pool.slice(0, Math.min(count, pool.length));
-  while (picked.length < count && QUESTIONS.length > 0) {
-    picked.push(QUESTIONS[picked.length % QUESTIONS.length]!);
-  }
-  return picked;
+
+  // Never pad with repeats — a game gets distinct questions only.
+  return uniqueQuestions(pool).slice(0, Math.min(count, pool.length));
 }
 
 /** Same 10 questions for every player on a given UTC day. */

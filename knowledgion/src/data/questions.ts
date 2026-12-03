@@ -142,11 +142,26 @@ const CORE_QUESTIONS: Question[] = [
   },
 ];
 
+function promptKey(prompt: string): string {
+  return prompt.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
 function mergeQuestions(core: Question[], extra: Question[]): Question[] {
   const byId = new Map<string, Question>();
   for (const q of extra) byId.set(q.id, q);
   for (const q of core) byId.set(q.id, q); // core wins on id collision
-  return [...byId.values()].filter((q) => q.answers.length >= MIN_ANSWER_COUNT);
+
+  // One entry per prompt wording so a game never reuses the same question text.
+  const byPrompt = new Map<string, Question>();
+  for (const q of byId.values()) {
+    if (q.answers.length < MIN_ANSWER_COUNT) continue;
+    const key = promptKey(q.prompt);
+    const existing = byPrompt.get(key);
+    if (!existing || q.answers.length > existing.answers.length) {
+      byPrompt.set(key, q);
+    }
+  }
+  return [...byPrompt.values()];
 }
 
 export const QUESTIONS: Question[] = mergeQuestions(CORE_QUESTIONS, EXTRA_QUESTIONS);

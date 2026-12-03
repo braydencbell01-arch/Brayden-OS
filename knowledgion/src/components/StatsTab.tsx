@@ -49,7 +49,7 @@ export function StatsTab() {
         <Stat label="Average" value={avg.toLocaleString()} />
         <Stat label="Puskas" value={String(personal?.totalPuskas ?? 0)} />
         <Stat label="Misses" value={String(personal?.totalMisses ?? 0)} />
-        <Stat label="Level" value={`${level}%`} />
+        <Stat label="Ball knowledge" value={`${level}%`} />
       </section>
 
       <section className="kg-panel overflow-hidden">
@@ -84,7 +84,7 @@ function Stat({
 }) {
   return (
     <div className="border border-[var(--kg-line)] bg-black/20 px-3 py-2">
-      <p className="text-[0.65rem] uppercase tracking-[0.18em] text-cream/45">
+      <p className="text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
         {label}
       </p>
       <p className="font-mono text-xl text-cream">{value}</p>
