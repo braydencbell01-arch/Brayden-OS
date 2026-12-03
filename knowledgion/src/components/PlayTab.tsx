@@ -53,28 +53,20 @@ export function PlayTab() {
         dayKey={day}
         playerName={displayName}
         onExit={() => setMode("home")}
-        onFinished={async (score, rounds) => {
+        onFinished={(score, rounds, meta) => {
           setFinalScore(score);
           setFinalRounds(rounds);
+          setDisplayName(meta.playerName);
+          setDay(meta.dayKey);
           recordPersonalGame({
-            dayKey: day,
+            dayKey: meta.dayKey,
             score,
             puskas: rounds.filter((r) => r.rarity === "PUSKAS").length,
             misses: rounds.filter((r) => r.points === 0).length,
           });
-          await fetch("/api/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              playerName: displayName,
-              score,
-              rounds,
-              day,
-            }),
-          });
           setPlayed(true);
           setMode("results");
-          void refreshBoard(day);
+          void refreshBoard(meta.dayKey);
         }}
       />
     );

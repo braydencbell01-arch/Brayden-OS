@@ -35,6 +35,8 @@ export function PartyTab() {
   const [name, setName] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [party, setParty] = useState<PartyState | null>(null);
+  const [playerToken, setPlayerToken] = useState("");
+  const [isHost, setIsHost] = useState(false);
   const [guess, setGuess] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -75,11 +77,14 @@ export function PartyTab() {
           playerName,
         }),
       });
-      if (!res.ok) return;
+      const data = (await res.json()) as { playerToken?: string };
+      if (!res.ok || !data.playerToken) return;
       if (!name.trim()) {
         setName(playerName);
         savePlayerName(playerName);
       }
+      setPlayerToken(data.playerToken);
+      setIsHost(false);
       const stateRes = await fetch(`/api/party?code=${code.toUpperCase()}`);
       if (!stateRes.ok) return;
       setParty((await stateRes.json()) as PartyState);
@@ -90,18 +95,24 @@ export function PartyTab() {
   }, []);
 
   useEffect(() => {
-    if (view !== "room" || !party?.code) return;
+    if (view !== "room" || !party?.code || !playerToken) return;
     let alive = true;
+    const code = party.code;
+    const token = playerToken;
 
     async function poll() {
-      if (!alive || !party) return;
+      if (!alive) return;
       try {
         await fetch("/api/party", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "tick", code: party.code }),
+          body: JSON.stringify({
+            action: "tick",
+            code,
+            playerToken: token,
+          }),
         });
-        const res = await fetch(`/api/party?code=${party.code}`);
+        const res = await fetch(`/api/party?code=${code}`);
         if (!res.ok) return;
         const data = (await res.json()) as PartyState;
         if (alive) setParty(data);
@@ -116,7 +127,7 @@ export function PartyTab() {
       alive = false;
       clearInterval(id);
     };
-  }, [view, party?.code]);
+  }, [view, party?.code, playerToken]);
 
   async function createParty() {
     setError(null);
@@ -130,11 +141,17 @@ export function PartyTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "create", playerName }),
     });
-    const data = (await res.json()) as { code?: string; error?: string };
-    if (!res.ok || !data.code) {
+    const data = (await res.json()) as {
+      code?: string;
+      playerToken?: string;
+      error?: string;
+    };
+    if (!res.ok || !data.code || !data.playerToken) {
       setError(data.error || "Could not create party");
       return;
     }
+    setPlayerToken(data.playerToken);
+    setIsHost(true);
     const stateRes = await fetch(`/api/party?code=${data.code}`);
     setParty((await stateRes.json()) as PartyState);
     setView("room");
@@ -157,50 +174,54 @@ export function PartyTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "join", code, playerName }),
     });
-    const data = (await res.json()) as { error?: string };
-    if (!res.ok) {
+    const data = (await res.json()) as { playerToken?: string; error?: string };
+    if (!res.ok || !data.playerToken) {
       setError(data.error || "Could not join");
       return;
     }
+    setPlayerToken(data.playerToken);
+    setIsHost(false);
     const stateRes = await fetch(`/api/party?code=${code}`);
     setParty((await stateRes.json()) as PartyState);
     setView("room");
   }
 
   async function startGame() {
-    if (!party) return;
-    const playerName = effectivePlayerName(name);
+    if (!party || !playerToken) return;
     await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "start",
         code: party.code,
-        playerName,
+        playerToken,
       }),
     });
   }
 
   async function submitAnswer(e: React.FormEvent) {
     e.preventDefault();
-    if (!party || !guess.trim() || busy) return;
+    if (!party || !guess.trim() || busy || !playerToken) return;
     setBusy(true);
     setFeedback(null);
-    const playerName = effectivePlayerName(name);
     const res = await fetch("/api/party", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "answer",
         code: party.code,
-        playerName,
+        playerToken,
         guess,
       }),
     });
     const data = (await res.json()) as { correct?: boolean; error?: string };
     setBusy(false);
-    if (data.error === "Already answered") {
+    if (data.error === "Already answered" || res.status === 409) {
       setFeedback("You already locked in this round.");
+      return;
+    }
+    if (res.status === 401) {
+      setFeedback("Session expired — rejoin the party.");
       return;
     }
     if (!data.correct) {
@@ -223,8 +244,6 @@ export function PartyTab() {
     const secondsLeft = party.phaseEndsAt
       ? Math.max(0, Math.ceil((new Date(party.phaseEndsAt).getTime() - Date.now()) / 1000))
       : 0;
-    const me = effectivePlayerName(name);
-    const isHost = party.hostName === me;
     const podium = [...party.members].slice(0, 3);
 
     return (
@@ -236,6 +255,8 @@ export function PartyTab() {
             onClick={() => {
               setView("menu");
               setParty(null);
+              setPlayerToken("");
+              setIsHost(false);
             }}
           >
             Leave

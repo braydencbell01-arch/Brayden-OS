@@ -21,7 +21,6 @@ type Scored = {
 };
 
 export function DailyGame({
-  dayKey,
   playerName,
   onExit,
   onFinished,
@@ -29,9 +28,13 @@ export function DailyGame({
   dayKey: string;
   playerName: string;
   onExit: () => void;
-  onFinished: (score: number, rounds: RoundResult[]) => void;
+  onFinished: (score: number, rounds: RoundResult[], meta: { dayKey: string; playerName: string }) => void;
 }) {
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [sessionId, setSessionId] = useState("");
+  const [token, setToken] = useState("");
+  const [day, setDay] = useState("");
+  const [resolvedName, setResolvedName] = useState(playerName);
   const [index, setIndex] = useState(0);
   const [guess, setGuess] = useState("");
   const [seconds, setSeconds] = useState(30);
@@ -42,13 +45,28 @@ export function DailyGame({
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const endedRef = useRef(false);
+  const lockingMiss = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const res = await fetch("/api/daily");
-      const data = (await res.json()) as { questions: Question[] };
+      const res = await fetch("/api/daily", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ playerName }),
+      });
+      const data = (await res.json()) as {
+        sessionId: string;
+        token: string;
+        dayKey: string;
+        playerName: string;
+        questions: Question[];
+      };
       if (!cancelled) {
+        setSessionId(data.sessionId);
+        setToken(data.token);
+        setDay(data.dayKey);
+        setResolvedName(data.playerName);
         setQuestions(data.questions);
         setLoading(false);
       }
@@ -56,15 +74,44 @@ export function DailyGame({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [playerName]);
+
+  const finishGame = useCallback(
+    async (nextRounds: RoundResult[], nextTotal: number) => {
+      if (endedRef.current) return;
+      endedRef.current = true;
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, token }),
+      });
+      const data = (await res.json()) as {
+        score?: number;
+        rounds?: RoundResult[];
+        playerName?: string;
+        dayKey?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        // Fall back to local totals only for UI; board write failed server-side.
+        onFinished(nextTotal, nextRounds, {
+          dayKey: day,
+          playerName: resolvedName,
+        });
+        return;
+      }
+      onFinished(data.score ?? nextTotal, data.rounds ?? nextRounds, {
+        dayKey: data.dayKey ?? day,
+        playerName: data.playerName ?? resolvedName,
+      });
+    },
+    [day, onFinished, resolvedName, sessionId, token],
+  );
 
   const advance = useCallback(
     (nextRounds: RoundResult[], nextTotal: number) => {
       if (index + 1 >= questions.length) {
-        if (!endedRef.current) {
-          endedRef.current = true;
-          onFinished(nextTotal, nextRounds);
-        }
+        void finishGame(nextRounds, nextTotal);
         return;
       }
       setIndex((i) => i + 1);
@@ -73,12 +120,25 @@ export function DailyGame({
       setReveal(null);
       setSeconds(30);
       setBusy(false);
+      lockingMiss.current = false;
     },
-    [index, onFinished, questions.length],
+    [finishGame, index, questions.length],
   );
 
-  const applyMiss = useCallback(() => {
-    if (reveal || busy || endedRef.current) return;
+  const applyMiss = useCallback(async () => {
+    if (reveal || busy || endedRef.current || lockingMiss.current) return;
+    lockingMiss.current = true;
+    setBusy(true);
+    const res = await fetch("/api/miss", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, token }),
+    });
+    if (!res.ok) {
+      lockingMiss.current = false;
+      setBusy(false);
+      return;
+    }
     const miss: RoundResult = {
       questionId: questions[index]!.id,
       answer: "",
@@ -95,33 +155,38 @@ export function DailyGame({
       points: 0,
     });
     setTimeout(() => advance(nextRounds, nextTotal), 1200);
-  }, [advance, busy, index, questions, reveal, rounds, total]);
+  }, [advance, busy, index, questions, reveal, rounds, sessionId, token, total]);
 
   useEffect(() => {
-    if (loading || reveal || !questions.length) return;
+    if (loading || reveal || !questions.length || !sessionId) return;
     if (seconds <= 0) {
-      applyMiss();
+      void applyMiss();
       return;
     }
     const t = setTimeout(() => setSeconds((s) => s - 1), 1000);
     return () => clearTimeout(t);
-  }, [applyMiss, loading, questions.length, reveal, seconds]);
+  }, [applyMiss, loading, questions.length, reveal, seconds, sessionId]);
 
   async function submitGuess(e: React.FormEvent) {
     e.preventDefault();
     if (!guess.trim() || busy || reveal) return;
     setBusy(true);
     setFeedback(null);
-    const q = questions[index]!;
     const res = await fetch("/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: q.id, guess }),
+      body: JSON.stringify({ sessionId, token, guess }),
     });
     const data = (await res.json()) as {
       correct: boolean;
       scored?: Scored;
+      error?: string;
     };
+    if (!res.ok) {
+      setFeedback(data.error || "Could not score guess");
+      setBusy(false);
+      return;
+    }
     if (!data.correct || !data.scored) {
       setFeedback("Incorrect answer — keep guessing!");
       setBusy(false);
@@ -129,7 +194,7 @@ export function DailyGame({
     }
     const scored = data.scored;
     const row: RoundResult = {
-      questionId: q.id,
+      questionId: questions[index]!.id,
       answerKey: scored.key,
       answer: scored.answer,
       rarity: scored.rarityLabel,
@@ -161,7 +226,7 @@ export function DailyGame({
           Exit
         </button>
         <p className="text-xs uppercase tracking-[0.2em] text-cream/50">
-          {playerName} · {dayKey}
+          {resolvedName} · {day}
         </p>
         <p className="font-mono text-amber">{total.toLocaleString()} pts</p>
       </div>
