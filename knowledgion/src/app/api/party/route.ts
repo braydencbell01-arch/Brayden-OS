@@ -17,11 +17,24 @@ async function getParty(code: string) {
     host_token_hash: string | null;
     status: string;
     question_ids: string;
+    recent_question_ids: string | null;
     current_round: number;
     phase: string;
     phase_ends_at: string | null;
   }>(`select * from parties where code = $1`, [code.toUpperCase()]);
   return parties[0] ?? null;
+}
+
+function parseIdList(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === "string")
+      : [];
+  } catch {
+    return [];
+  }
 }
 
 async function getMembers(code: string) {
@@ -360,8 +373,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Only host can restart" }, { status: 403 });
     }
 
-    const previousIds = JSON.parse(party.question_ids) as string[];
-    const questions = pickPartyQuestions(10, previousIds);
+    const previousIds = parseIdList(party.question_ids);
+    const recentIds = parseIdList(party.recent_question_ids);
+    // Keep a rolling window of ~6 games so rematches stay fresh.
+    const excludeIds = [...new Set([...recentIds, ...previousIds])].slice(-60);
+    const questions = pickPartyQuestions(10, excludeIds);
+    const nextRecent = [...excludeIds, ...questions.map((q) => q.id)].slice(-60);
     await sql(`delete from party_answers where party_code = $1`, [code]);
     await sql(`update party_members set score = 0 where party_code = $1`, [code]);
     await sql(
@@ -370,9 +387,14 @@ export async function POST(request: Request) {
            phase = 'lobby',
            current_round = 0,
            phase_ends_at = null,
-           question_ids = $2
+           question_ids = $2,
+           recent_question_ids = $3
        where code = $1`,
-      [code, JSON.stringify(questions.map((q) => q.id))],
+      [
+        code,
+        JSON.stringify(questions.map((q) => q.id)),
+        JSON.stringify(nextRecent),
+      ],
     );
     return NextResponse.json({ ok: true });
   }
