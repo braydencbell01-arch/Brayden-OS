@@ -164,11 +164,16 @@ export function hasPlayedDay(day: string): boolean {
   return loadPlayedDays().includes(day);
 }
 
+/**
+ * Ball-knowledge level 0–100% from prior daily + party play.
+ * Weights average score, Puskas rate, and miss rate.
+ */
 export function ballKnowledgeLevel(stats: PersonalStats): number {
   const contests = stats.gamesPlayed + stats.partyGames;
   if (contests <= 0) return 0;
 
   const avg = stats.totalScore / contests;
+  // Strong daily ~4500–6500 feels elite; soft-cap around there.
   const scorePart = Math.min(68, (avg / 6200) * 68);
   const rounds = Math.max(1, contests * 10);
   const puskasRate = stats.totalPuskas / rounds;
