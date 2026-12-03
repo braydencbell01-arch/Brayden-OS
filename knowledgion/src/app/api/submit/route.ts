@@ -55,23 +55,55 @@ export async function POST(request: Request) {
     }
   }
 
-  // One board row per player per day; keep the better score.
+  // Bind score to player_id so renames always update this row.
+  // Clear any legacy same-day name-only duplicate first.
   await sql(
-    `insert into daily_scores (day_key, player_name, score, answers_json)
-     values ($1, $2, $3, $4)
-     on conflict (day_key, player_name)
-     do update set
-       score = greatest(daily_scores.score, excluded.score),
-       answers_json = case
-         when excluded.score >= daily_scores.score then excluded.answers_json
-         else daily_scores.answers_json
-       end,
-       created_at = case
-         when excluded.score >= daily_scores.score then now()
-         else daily_scores.created_at
-       end`,
-    [session.dayKey, session.playerName, score, JSON.stringify(payload)],
+    `delete from daily_scores
+     where day_key = $1 and player_name = $2
+       and (player_id is null or player_id <> $3)`,
+    [session.dayKey, session.playerName, session.playerId],
   );
+
+  const existing = await sql<{ id: number }>(
+    `select id from daily_scores where day_key = $1 and player_id = $2 limit 1`,
+    [session.dayKey, session.playerId],
+  );
+
+  if (existing[0]) {
+    await sql(
+      `update daily_scores
+       set player_name = $2,
+           score = greatest(score, $3),
+           answers_json = case when $3 >= score then $4 else answers_json end,
+           created_at = case when $3 >= score then now() else created_at end
+       where id = $1`,
+      [existing[0].id, session.playerName, score, JSON.stringify(payload)],
+    );
+  } else {
+    await sql(
+      `insert into daily_scores (day_key, player_name, player_id, score, answers_json)
+       values ($1, $2, $3, $4, $5)
+       on conflict (day_key, player_name)
+       do update set
+         player_id = excluded.player_id,
+         score = greatest(daily_scores.score, excluded.score),
+         answers_json = case
+           when excluded.score >= daily_scores.score then excluded.answers_json
+           else daily_scores.answers_json
+         end,
+         created_at = case
+           when excluded.score >= daily_scores.score then now()
+           else daily_scores.created_at
+         end`,
+      [
+        session.dayKey,
+        session.playerName,
+        session.playerId,
+        score,
+        JSON.stringify(payload),
+      ],
+    );
+  }
 
   await sql(`update game_sessions set status = 'submitted' where id = $1`, [
     session.id,

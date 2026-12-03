@@ -1,5 +1,6 @@
 const NAME_KEY = "ballknowledgion-player-name";
 const LEGACY_NAME_KEY = "knowledgion-player-name";
+const PRIOR_NAME_KEY = "ballknowledgion-prior-name";
 const ID_KEY = "ballknowledgion-player-id";
 const TOKEN_KEY = "ballknowledgion-player-token";
 const STATS_KEY = "ballknowledgion-personal-stats";
@@ -39,7 +40,18 @@ function migrateKey(from: string, to: string) {
 export function loadPlayerName(): string {
   if (typeof window === "undefined") return "";
   migrateKey(LEGACY_NAME_KEY, NAME_KEY);
-  return localStorage.getItem(NAME_KEY) || "";
+  const name = localStorage.getItem(NAME_KEY) || "";
+  // Freeze the first known name as prior so later draft edits can still adopt LB rows.
+  if (name && !localStorage.getItem(PRIOR_NAME_KEY)) {
+    localStorage.setItem(PRIOR_NAME_KEY, name);
+  }
+  return name;
+}
+
+export function loadPriorName(): string {
+  if (typeof window === "undefined") return "";
+  loadPlayerName();
+  return localStorage.getItem(PRIOR_NAME_KEY) || "";
 }
 
 export function loadPlayerId(): string {
@@ -52,6 +64,7 @@ export function loadPlayerToken(): string {
   return localStorage.getItem(TOKEN_KEY) || "";
 }
 
+/** Draft-only local save — does not overwrite the last synced/prior name. */
 export function savePlayerName(name: string) {
   const trimmed = name.trim().slice(0, 18);
   if (!trimmed) {
@@ -65,6 +78,7 @@ function savePlayerIdentity(playerId: string, token: string, name: string) {
   localStorage.setItem(ID_KEY, playerId);
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(NAME_KEY, name);
+  localStorage.setItem(PRIOR_NAME_KEY, name);
 }
 
 /** Require a real name for daily play — no silent guest assignment. */
@@ -83,6 +97,7 @@ export async function syncPlayerName(
   const name = requirePlayerName(raw);
   if (!name) return { ok: false, error: "Enter a name." };
 
+  const priorName = loadPriorName();
   const res = await fetch("/api/name", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -90,14 +105,22 @@ export async function syncPlayerName(
       name,
       playerId: loadPlayerId() || undefined,
       token: loadPlayerToken() || undefined,
+      priorName: priorName && priorName !== name ? priorName : undefined,
     }),
   });
-  const data = (await res.json()) as {
+
+  let data: {
     playerId?: string;
     token?: string;
     name?: string;
     error?: string;
-  };
+  } = {};
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    return { ok: false, error: "Could not save name. Try again." };
+  }
+
   if (!res.ok || !data.playerId || !data.token || !data.name) {
     return {
       ok: false,

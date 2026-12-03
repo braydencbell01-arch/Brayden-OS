@@ -360,7 +360,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Only host can restart" }, { status: 403 });
     }
 
-    const questions = pickPartyQuestions();
+    const previousIds = JSON.parse(party.question_ids) as string[];
+    const questions = pickPartyQuestions(10, previousIds);
     await sql(`delete from party_answers where party_code = $1`, [code]);
     await sql(`update party_members set score = 0 where party_code = $1`, [code]);
     await sql(

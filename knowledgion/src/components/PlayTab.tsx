@@ -7,7 +7,6 @@ import {
   loadPlayerName,
   recordPersonalGame,
   requirePlayerName,
-  savePlayerName,
   syncPlayerName,
 } from "@/lib/player";
 import { DailyGame, DailyResults } from "./DailyGame";
@@ -133,7 +132,6 @@ export function PlayTab() {
           disabled={savingName}
           onChange={(e) => {
             setName(e.target.value);
-            savePlayerName(e.target.value);
             setNameError(null);
           }}
           onBlur={() => {
@@ -141,6 +139,9 @@ export function PlayTab() {
           }}
         />
         {nameError ? <p className="text-sm text-red">{nameError}</p> : null}
+        <p className="text-xs text-cream/45">
+          Saving a new name updates the leaderboard for your scores.
+        </p>
       </section>
 
       <button
