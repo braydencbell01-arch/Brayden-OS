@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadPersonalStats, type PersonalStats } from "@/lib/player";
+import {
+  ballKnowledgeLevel,
+  loadPersonalStats,
+  type PersonalStats,
+} from "@/lib/player";
 import { LeaderboardList, type LeaderboardEntry } from "./LeaderboardList";
 
 export function StatsTab() {
@@ -26,18 +30,17 @@ export function StatsTab() {
     })();
   }, []);
 
+  const contests = (personal?.gamesPlayed ?? 0) + (personal?.partyGames ?? 0);
   const avg =
-    personal && personal.gamesPlayed
-      ? Math.round(personal.totalScore / personal.gamesPlayed)
+    personal && contests
+      ? Math.round(personal.totalScore / contests)
       : 0;
+  const level = personal ? ballKnowledgeLevel(personal) : 0;
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-col gap-5 px-4 pb-28 pt-6">
       <header>
         <h1 className="kg-title text-3xl text-amber">Stats</h1>
-        <p className="mt-1 text-sm text-cream/60">
-          Your record, today&apos;s board, and all-time worldies.
-        </p>
       </header>
 
       <section className="kg-panel grid grid-cols-2 gap-3 p-4">
@@ -46,11 +49,7 @@ export function StatsTab() {
         <Stat label="Average" value={avg.toLocaleString()} />
         <Stat label="Puskas" value={String(personal?.totalPuskas ?? 0)} />
         <Stat label="Misses" value={String(personal?.totalMisses ?? 0)} />
-        <Stat
-          label="Last"
-          value={(personal?.lastScore ?? 0).toLocaleString()}
-          hint={personal?.lastDay ?? undefined}
-        />
+        <Stat label="Level" value={`${level}%`} />
       </section>
 
       <section className="kg-panel overflow-hidden">
@@ -79,11 +78,9 @@ export function StatsTab() {
 function Stat({
   label,
   value,
-  hint,
 }: {
   label: string;
   value: string;
-  hint?: string;
 }) {
   return (
     <div className="border border-[var(--kg-line)] bg-black/20 px-3 py-2">
@@ -91,7 +88,6 @@ function Stat({
         {label}
       </p>
       <p className="font-mono text-xl text-cream">{value}</p>
-      {hint ? <p className="text-[0.65rem] text-cream/40">{hint}</p> : null}
     </div>
   );
 }

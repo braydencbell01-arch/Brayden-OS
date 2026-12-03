@@ -2,13 +2,13 @@
 
 const COLORS: Record<string, string> = {
   "TAP-IN": "bg-[#6b7280] text-white",
-  MID: "bg-[#4b5563] text-white",
-  DECENT: "bg-[#1f7a6c] text-white",
-  FINESSE: "bg-[#2563eb] text-white",
+  HEADER: "bg-[#4b5563] text-white",
+  "FINESSE SHOT": "bg-[#2563eb] text-white",
   "TOP-BINS": "bg-[#7c3aed] text-white",
   BANGER: "bg-[#c026d3] text-white",
   SCREAMER: "bg-[#db2777] text-white",
   BELTER: "bg-[#ea580c] text-white",
+  ROCKET: "bg-[#dc2626] text-white",
   WORLDIE: "bg-[#e8a317] text-ink",
   PUSKAS: "bg-gradient-to-r from-amber via-orange to-red text-ink animate-pulseGlow",
   MISS: "bg-[#3f1d1d] text-red",

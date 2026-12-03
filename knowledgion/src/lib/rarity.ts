@@ -1,13 +1,13 @@
 export const RARITY_TIERS = [
-  { id: "tap-in", label: "TAP-IN", points: 25 },
-  { id: "mid", label: "MID", points: 50 },
-  { id: "decent", label: "DECENT", points: 85 },
-  { id: "finesse", label: "FINESSE", points: 150 },
-  { id: "top-bins", label: "TOP-BINS", points: 250 },
-  { id: "banger", label: "BANGER", points: 375 },
-  { id: "screamer", label: "SCREAMER", points: 515 },
-  { id: "belter", label: "BELTER", points: 685 },
-  { id: "worldie", label: "WORLDIE", points: 850 },
+  { id: "tap-in", label: "TAP-IN", points: 50 },
+  { id: "header", label: "HEADER", points: 85 },
+  { id: "finesse-shot", label: "FINESSE SHOT", points: 150 },
+  { id: "top-bins", label: "TOP-BINS", points: 225 },
+  { id: "banger", label: "BANGER", points: 310 },
+  { id: "screamer", label: "SCREAMER", points: 400 },
+  { id: "belter", label: "BELTER", points: 500 },
+  { id: "rocket", label: "ROCKET", points: 625 },
+  { id: "worldie", label: "WORLDIE", points: 775 },
   { id: "puskas", label: "PUSKAS", points: 1000 },
 ] as const;
 
@@ -50,7 +50,6 @@ export function scoreAnswerAmongPool(
   if (index < 0) return null;
 
   const n = sorted.length;
-  // index 0 = rarest → bucket 0 → PUSKAS (tier 9)
   const rareBucket = Math.min(9, Math.floor((index / n) * 10));
   const tier = RARITY_TIERS[9 - rareBucket]!;
 
