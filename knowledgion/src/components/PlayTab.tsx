@@ -140,7 +140,8 @@ export function PlayTab() {
         />
         {nameError ? <p className="text-sm text-red">{nameError}</p> : null}
         <p className="text-xs text-cream/45">
-          Saving a new name updates the leaderboard for your scores.
+          Saving renames your leaderboard entries. If an old score is stuck under
+          a previous name, enter that name once, save, then change to the new one.
         </p>
       </section>
 

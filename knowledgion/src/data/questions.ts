@@ -3,9 +3,13 @@ import type { Question } from "./types";
 
 export type { Question, QuestionAnswer } from "./types";
 
+/** Drop thin / trap prompts so daily + party only use wide answer pools. */
+export const MIN_ANSWER_COUNT = 15;
+
 /**
- * Core factual prompts kept for variety. Prefer objective, multi-answer questions.
- * Subjective “famous X” prompts are limited.
+ * Small set of high-answer factual prompts. Prefer objective multi-answer
+ * questions (squads, club winners, milestone lists). Subjective / gotcha
+ * prompts (e.g. “sent off in a World Cup final”) are intentionally omitted.
  */
 const CORE_QUESTIONS: Question[] = [
   {
@@ -36,6 +40,7 @@ const CORE_QUESTIONS: Question[] = [
       { label: "Thiago Silva", aliases: ["thiago silva"], weight: 36 },
       { label: "Ederson", weight: 33 },
       { label: "Alisson", aliases: ["alisson becker"], weight: 29 },
+      { label: "Rodrygo", weight: 31 },
     ],
   },
   {
@@ -70,41 +75,6 @@ const CORE_QUESTIONS: Question[] = [
     ],
   },
   {
-    id: "world-cup-winning-nation-core",
-    prompt: "Name a nation that has won the FIFA World Cup.",
-    answers: [
-      { label: "Brazil", aliases: ["brasil"], weight: 8 },
-      { label: "Germany", aliases: ["west germany", "dfb"], weight: 10 },
-      { label: "Italy", aliases: ["italia"], weight: 12 },
-      { label: "Argentina", weight: 14 },
-      { label: "France", aliases: ["les bleus"], weight: 16 },
-      { label: "Uruguay", weight: 22 },
-      { label: "England", aliases: ["three lions"], weight: 18 },
-      { label: "Spain", aliases: ["la roja"], weight: 20 },
-    ],
-  },
-  {
-    id: "conference-league-winner-core",
-    prompt: "Name a club that has won the UEFA Conference League.",
-    answers: [
-      { label: "Roma", aliases: ["as roma", "a s roma"], weight: 12 },
-      { label: "West Ham United", aliases: ["west ham", "west ham united"], weight: 14 },
-      { label: "Olympiacos", aliases: ["olympiakos"], weight: 18 },
-      { label: "Chelsea", aliases: ["chelsea fc"], weight: 10 },
-    ],
-  },
-  {
-    id: "ballon-dor-since-2015-core",
-    prompt: "Name a Ballon d'Or winner since 2015.",
-    answers: [
-      { label: "Lionel Messi", aliases: ["messi"], weight: 8 },
-      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 10 },
-      { label: "Luka Modric", aliases: ["modric"], weight: 16 },
-      { label: "Karim Benzema", aliases: ["benzema"], weight: 14 },
-      { label: "Rodri", aliases: ["rodrigo hernandez"], weight: 18 },
-    ],
-  },
-  {
     id: "goalkeeper-ucl-core",
     prompt: "Name a goalkeeper who has won the Champions League.",
     answers: [
@@ -121,6 +91,10 @@ const CORE_QUESTIONS: Question[] = [
       { label: "Victor Valdes", aliases: ["valdes"], weight: 30 },
       { label: "Jerzy Dudek", aliases: ["dudek"], weight: 32 },
       { label: "Pepe Reina", aliases: ["reina"], weight: 34 },
+      { label: "Santiago Canizares", aliases: ["canizares"], weight: 45 },
+      { label: "Vitor Baia", aliases: ["baia"], weight: 36 },
+      { label: "Fabien Barthez", aliases: ["barthez"], weight: 38 },
+      { label: "Hans-Jorg Butt", aliases: ["butt"], weight: 40 },
     ],
   },
   {
@@ -139,152 +113,10 @@ const CORE_QUESTIONS: Question[] = [
       { label: "Johan Cruyff", aliases: ["cruyff"], weight: 34 },
       { label: "Jean-Pierre Papin", aliases: ["papin"], weight: 36 },
       { label: "Denilson", weight: 38 },
-    ],
-  },
-  // A few light subjective prompts kept intentionally scarce
-  {
-    id: "free-kick-specialist",
-    prompt: "Name a player with 20 or more career free-kick goals at senior level.",
-    answers: [
-      { label: "Juninho Pernambucano", aliases: ["juninho"], weight: 12 },
-      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 10 },
-      { label: "Lionel Messi", aliases: ["messi"], weight: 14 },
-      { label: "David Beckham", aliases: ["beckham"], weight: 16 },
-      { label: "Ronaldinho", aliases: ["ronaldinho gaucho"], weight: 18 },
-      { label: "Andrea Pirlo", aliases: ["pirlo"], weight: 20 },
-      { label: "Roberto Carlos", aliases: ["roberto carlos"], weight: 22 },
-      { label: "Zico", weight: 24 },
-      { label: "Pele", aliases: ["pelé"], weight: 26 },
-      { label: "Shunsuke Nakamura", aliases: ["nakamura"], weight: 34 },
-    ],
-  },
-  {
-    id: "shirt-number-7-icon",
-    prompt: "Name a legendary No. 7 for a top European club.",
-    answers: [
-      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 8 },
-      { label: "David Beckham", aliases: ["beckham"], weight: 14 },
-      { label: "Eric Cantona", aliases: ["cantona"], weight: 18 },
-      { label: "Luis Figo", aliases: ["figo"], weight: 22 },
-      { label: "Raul", aliases: ["raul gonzalez"], weight: 20 },
-      { label: "Kevin Keegan", aliases: ["keegan"], weight: 32 },
-      { label: "Kenny Dalglish", aliases: ["dalglish", "king kenny"], weight: 28 },
-      { label: "Heung-min Son", aliases: ["son", "son heung min"], weight: 16 },
-      { label: "Eden Hazard", aliases: ["hazard"], weight: 24 },
-      { label: "Paco Gento", aliases: ["gento", "francisco gento"], weight: 40 },
-    ],
-  },
-  {
-    id: "one-club-man",
-    prompt: "Name a famous one-club man.",
-    answers: [
-      { label: "Paolo Maldini", aliases: ["maldini"], weight: 10 },
-      { label: "Francesco Totti", aliases: ["totti"], weight: 12 },
-      { label: "Ryan Giggs", aliases: ["giggs"], weight: 14 },
-      { label: "Carles Puyol", aliases: ["puyol"], weight: 18 },
-      { label: "Paul Scholes", aliases: ["scholes"], weight: 16 },
-      { label: "Jamie Carragher", aliases: ["carragher"], weight: 22 },
-      { label: "Iker Casillas", aliases: ["casillas"], weight: 20 },
-      { label: "Matt Le Tissier", aliases: ["le tissier"], weight: 30 },
-      { label: "Franco Baresi", aliases: ["baresi"], weight: 24 },
-      { label: "Chiriches", aliases: ["vlad chiriches"], weight: 48 },
-      { label: "Sepp Maier", aliases: ["maier"], weight: 36 },
-    ],
-  },
-  {
-    id: "free-kick-specialist",
-    prompt: "Name a player famous for free kicks.",
-    answers: [
-      { label: "David Beckham", aliases: ["beckham"], weight: 10 },
-      { label: "Juninho Pernambucano", aliases: ["juninho"], weight: 16 },
-      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 12 },
-      { label: "Lionel Messi", aliases: ["messi"], weight: 14 },
-      { label: "Andrea Pirlo", aliases: ["pirlo"], weight: 18 },
-      { label: "Roberto Carlos", aliases: ["roberto carlos"], weight: 20 },
-      { label: "James Ward-Prowse", aliases: ["ward prowse", "jwp"], weight: 24 },
-      { label: "Hakan Calhanoglu", aliases: ["calhanoglu"], weight: 32 },
-      { label: "Shunsuke Nakamura", aliases: ["nakamura"], weight: 38 },
-      { label: "Siniša Mihajlović", aliases: ["mihajlovic", "sinisa"], weight: 34 },
-    ],
-  },
-  {
-    id: "derby-nickname",
-    prompt: "Name a famous football derby nickname.",
-    answers: [
-      { label: "El Clasico", aliases: ["el clásico", "clasico"], weight: 8 },
-      { label: "The Merseyside Derby", aliases: ["merseyside derby"], weight: 16 },
-      { label: "The North London Derby", aliases: ["north london derby"], weight: 14 },
-      { label: "The Manchester Derby", aliases: ["manchester derby"], weight: 12 },
-      { label: "Derby della Madonnina", aliases: ["madonnina", "milan derby"], weight: 24 },
-      { label: "The Old Firm", aliases: ["old firm"], weight: 18 },
-      { label: "Superclasico", aliases: ["superclásico", "boca river"], weight: 22 },
-      { label: "The Tyne-Wear Derby", aliases: ["tyne wear"], weight: 32 },
-      { label: "De Klassieker", aliases: ["klassieker"], weight: 36 },
-      { label: "The Istanbul Derby", aliases: ["intercontinental derby"], weight: 40 },
-    ],
-  },
-  {
-    id: "left-footed-legend",
-    prompt: "Name a left-footed attacker who became a club legend.",
-    answers: [
-      { label: "Lionel Messi", aliases: ["messi"], weight: 8 },
-      { label: "Ryan Giggs", aliases: ["giggs"], weight: 16 },
-      { label: "Gareth Bale", aliases: ["bale"], weight: 14 },
-      { label: "Arjen Robben", aliases: ["robben"], weight: 18 },
-      { label: "Eden Hazard", aliases: ["hazard"], weight: 20 },
-      { label: "Philipp Lahm", aliases: ["lahm"], weight: 28 },
-      { label: "Roberto Carlos", aliases: ["roberto carlos"], weight: 22 },
-      { label: "Diego Maradona", aliases: ["maradona"], weight: 12 },
-      { label: "Hristo Stoichkov", aliases: ["stoichkov"], weight: 32 },
-      { label: "Pavel Nedved", aliases: ["nedved"], weight: 30 },
-    ],
-  },
-  {
-    id: "manager-phrase",
-    prompt: "Name a manager linked with a famous catchphrase or philosophy.",
-    answers: [
-      { label: "Jose Mourinho", aliases: ["mourinho", "the special one"], weight: 10 },
-      { label: "Pep Guardiola", aliases: ["guardiola", "pep"], weight: 12 },
-      { label: "Jurgen Klopp", aliases: ["klopp", "heavy metal football"], weight: 14 },
-      { label: "Sir Alex Ferguson", aliases: ["ferguson", "saf", "fergie"], weight: 16 },
-      { label: "Johan Cruyff", aliases: ["cruyff"], weight: 20 },
-      { label: "Arrigo Sacchi", aliases: ["sacchi"], weight: 34 },
-      { label: "Marcelo Bielsa", aliases: ["bielsa", "el loco"], weight: 24 },
-      { label: "Louis van Gaal", aliases: ["van gaal"], weight: 28 },
-      { label: "Brian Clough", aliases: ["clough"], weight: 30 },
-      { label: "Helenio Herrera", aliases: ["herrera", "catenaccio"], weight: 40 },
-    ],
-  },
-  {
-    id: "cup-set-piece-hero",
-    prompt: "Name a player remembered for a famous cup final goal.",
-    answers: [
-      { label: "Steven Gerrard", aliases: ["gerrard"], weight: 12 },
-      { label: "Didier Drogba", aliases: ["drogba"], weight: 14 },
-      { label: "Sergio Ramos", aliases: ["ramos"], weight: 16 },
-      { label: "Ole Gunnar Solskjaer", aliases: ["solskjaer", "baby faced assassin"], weight: 18 },
-      { label: "Mario Gotze", aliases: ["gotze"], weight: 22 },
-      { label: "Andres Iniesta", aliases: ["iniesta"], weight: 20 },
-      { label: "Patrick Vieira", aliases: ["vieira"], weight: 28 },
-      { label: "Teddy Sheringham", aliases: ["sheringham"], weight: 30 },
-      { label: "Trevor Brooking", aliases: ["brooking"], weight: 42 },
-      { label: "Ricky Villa", aliases: ["villa"], weight: 36 },
-    ],
-  },
-  {
-    id: "goalkeeper-sweeper",
-    prompt: "Name a goalkeeper known for playing with their feet or sweeping high.",
-    answers: [
-      { label: "Manuel Neuer", aliases: ["neuer"], weight: 10 },
-      { label: "Ederson", aliases: ["ederson mora"], weight: 14 },
-      { label: "Alisson", aliases: ["alisson becker"], weight: 16 },
-      { label: "Rene Higuita", aliases: ["higuita"], weight: 24 },
-      { label: "Jorge Campos", aliases: ["campos"], weight: 30 },
-      { label: "Edwin van der Sar", aliases: ["van der sar"], weight: 22 },
-      { label: "Marc-Andre ter Stegen", aliases: ["ter stegen"], weight: 18 },
-      { label: "Fabien Barthez", aliases: ["barthez"], weight: 28 },
-      { label: "Hugo Lloris", aliases: ["lloris"], weight: 26 },
-      { label: "Jose Luis Chilavert", aliases: ["chilavert"], weight: 34 },
+      { label: "Hernan Crespo", aliases: ["crespo"], weight: 30 },
+      { label: "Gianluigi Buffon", aliases: ["buffon"], weight: 40 },
+      { label: "Pavel Nedved", aliases: ["nedved"], weight: 32 },
+      { label: "Rio Ferdinand", aliases: ["ferdinand"], weight: 29 },
     ],
   },
   {
@@ -298,41 +130,14 @@ const CORE_QUESTIONS: Question[] = [
       { label: "Sporting CP", aliases: ["sporting lisbon", "sporting"], weight: 24 },
       { label: "Stoke City", aliases: ["stoke"], weight: 30 },
       { label: "Sheffield United", aliases: ["sheffield utd", "blades"], weight: 28 },
-      { label: "Psv Eindhoven", aliases: ["psv"], weight: 26 },
+      { label: "PSV Eindhoven", aliases: ["psv"], weight: 26 },
       { label: "River Plate", aliases: ["river"], weight: 20 },
       { label: "Bologna", aliases: ["bologna fc"], weight: 36 },
-    ],
-  },
-  {
-    id: "transfer-record-breaker",
-    prompt: "Name a player who broke the world transfer record.",
-    answers: [
-      { label: "Neymar", aliases: ["neymar jr"], weight: 10 },
-      { label: "Kylian Mbappe", aliases: ["mbappe"], weight: 14 },
-      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 16 },
-      { label: "Gareth Bale", aliases: ["bale"], weight: 18 },
-      { label: "Luis Figo", aliases: ["figo"], weight: 24 },
-      { label: "Zinedine Zidane", aliases: ["zidane"], weight: 22 },
-      { label: "Alan Shearer", aliases: ["shearer"], weight: 28 },
-      { label: "Diego Maradona", aliases: ["maradona"], weight: 26 },
-      { label: "Ronaldo", aliases: ["ronaldo nazario", "r9"], weight: 20 },
-      { label: "Johan Cruyff", aliases: ["cruyff"], weight: 34 },
-    ],
-  },
-  {
-    id: "underdog-cup-winner",
-    prompt: "Name a club that won a major European trophy as a clear underdog.",
-    answers: [
-      { label: "Porto", aliases: ["fc porto"], weight: 12 },
-      { label: "Leicester City", aliases: ["leicester"], weight: 14 },
-      { label: "Greece", aliases: ["greek national team"], weight: 20 },
-      { label: "Denmark", aliases: ["denmark 1992"], weight: 22 },
-      { label: "Steaua Bucharest", aliases: ["steaua", "fcsb"], weight: 28 },
-      { label: "Nottingham Forest", aliases: ["forest"], weight: 18 },
-      { label: "Aston Villa", aliases: ["villa"], weight: 24 },
-      { label: "Red Star Belgrade", aliases: ["crvena zvezda", "red star"], weight: 30 },
-      { label: "Olympiacos", aliases: ["olympiakos"], weight: 26 },
-      { label: "Ipswich Town", aliases: ["ipswich"], weight: 36 },
+      { label: "Granada", weight: 34 },
+      { label: "Girona", weight: 32 },
+      { label: "Brentford", weight: 31 },
+      { label: "Lincoln City", aliases: ["lincoln"], weight: 38 },
+      { label: "Exeter City", aliases: ["exeter"], weight: 40 },
     ],
   },
 ];
@@ -341,7 +146,7 @@ function mergeQuestions(core: Question[], extra: Question[]): Question[] {
   const byId = new Map<string, Question>();
   for (const q of extra) byId.set(q.id, q);
   for (const q of core) byId.set(q.id, q); // core wins on id collision
-  return [...byId.values()].filter((q) => q.answers.length >= 1);
+  return [...byId.values()].filter((q) => q.answers.length >= MIN_ANSWER_COUNT);
 }
 
 export const QUESTIONS: Question[] = mergeQuestions(CORE_QUESTIONS, EXTRA_QUESTIONS);
