@@ -28,9 +28,31 @@ export async function isNameTaken(key: string, exceptPlayerId?: string) {
   return rows.length > 0;
 }
 
-async function rewritePlayerName(oldName: string, newName: string) {
-  // Merge daily scores when the new name already has a row that day.
-  const overlaps = await sql<{ day_key: string; old_id: number; new_id: number; old_score: number; new_score: number }>(
+async function rewritePlayerName(
+  oldName: string,
+  newName: string,
+  playerId?: string,
+) {
+  // Prefer player_id updates when scores are bound to a registered player.
+  if (playerId) {
+    await sql(
+      `update daily_scores set player_name = $2 where player_id = $1`,
+      [playerId, newName],
+    );
+    await sql(
+      `update game_sessions set player_name = $2 where player_id = $1`,
+      [playerId, newName],
+    );
+  }
+
+  // Also rewrite any legacy rows that only know the old display name.
+  const overlaps = await sql<{
+    day_key: string;
+    old_id: number;
+    new_id: number;
+    old_score: number;
+    new_score: number;
+  }>(
     `select o.day_key, o.id as old_id, n.id as new_id, o.score as old_score, n.score as new_score
      from daily_scores o
      join daily_scores n
@@ -63,7 +85,6 @@ async function rewritePlayerName(oldName: string, newName: string) {
     newName,
   ]);
 
-  // party_members PK includes player_name — skip parties where new name already sits
   const memberConflicts = await sql<{ party_code: string }>(
     `select o.party_code
      from party_members o
@@ -93,6 +114,31 @@ async function rewritePlayerName(oldName: string, newName: string) {
 }
 
 /**
+ * Claim orphan leaderboard rows that still use a prior display name and are
+ * not owned by another registered player.
+ */
+async function adoptOrphanScores(priorName: string, playerId: string, newName: string) {
+  const prior = priorName.trim().slice(0, 18);
+  if (!prior || nameKey(prior) === nameKey(newName)) return;
+  if (await isNameTaken(nameKey(prior), playerId)) return;
+
+  await sql(
+    `update daily_scores
+     set player_name = $2, player_id = $3
+     where player_name = $1
+       and (player_id is null or player_id = $3)`,
+    [prior, newName, playerId],
+  );
+  await sql(
+    `update game_sessions
+     set player_name = $2, player_id = coalesce(player_id, $3)
+     where player_name = $1
+       and (player_id is null or player_id = $3)`,
+    [prior, newName, playerId],
+  );
+}
+
+/**
  * Claim a new name or rename an existing player.
  * Renames cascade to leaderboards and party rows.
  */
@@ -100,6 +146,7 @@ export async function claimOrRenameName(input: {
   name: string;
   playerId?: string;
   token?: string;
+  priorName?: string;
 }): Promise<
   | { ok: true; playerId: string; token: string; name: string }
   | { ok: false; error: "name_required" | "name_taken" | "invalid_player" }
@@ -119,7 +166,7 @@ export async function claimOrRenameName(input: {
           `update players set name = $2, updated_at = now() where id = $1`,
           [player.id, name],
         );
-        await rewritePlayerName(player.name, name);
+        await rewritePlayerName(player.name, name, player.id);
       }
       return { ok: true, playerId: player.id, token: input.token, name };
     }
@@ -133,7 +180,7 @@ export async function claimOrRenameName(input: {
       `update players set name = $2, name_key = $3, updated_at = now() where id = $1`,
       [player.id, name, key],
     );
-    await rewritePlayerName(oldName, name);
+    await rewritePlayerName(oldName, name, player.id);
     return { ok: true, playerId: player.id, token: input.token, name };
   }
 
@@ -148,5 +195,11 @@ export async function claimOrRenameName(input: {
      values ($1, $2, $3, $4)`,
     [playerId, hashToken(token), name, key],
   );
+
+  // First-time claim after typing a new local name: pull orphan LB rows along.
+  if (input.priorName) {
+    await adoptOrphanScores(input.priorName, playerId, name);
+  }
+
   return { ok: true, playerId, token, name };
 }

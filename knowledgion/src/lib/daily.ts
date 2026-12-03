@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { QUESTIONS, type Question } from "../data/questions";
 
 /** UTC calendar day key YYYY-MM-DD — shared by every player (Wordle-style). */
@@ -23,16 +24,23 @@ function mulberry32(seed: number) {
   };
 }
 
-function shufflePick(seedKey: string, count: number): Question[] {
+function shufflePick(
+  seedKey: string,
+  count: number,
+  excludeIds: Set<string> = new Set(),
+): Question[] {
   const rand = mulberry32(hashString(seedKey));
-  const pool = [...QUESTIONS];
+  const preferred = QUESTIONS.filter((q) => !excludeIds.has(q.id));
+  const fallback = QUESTIONS.filter((q) => excludeIds.has(q.id));
+  const pool = preferred.length >= count ? [...preferred] : [...preferred, ...fallback];
+
   for (let i = pool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(rand() * (i + 1));
     [pool[i], pool[j]] = [pool[j]!, pool[i]!];
   }
   const picked = pool.slice(0, Math.min(count, pool.length));
-  while (picked.length < count) {
-    picked.push(pool[picked.length % pool.length]!);
+  while (picked.length < count && QUESTIONS.length > 0) {
+    picked.push(QUESTIONS[picked.length % QUESTIONS.length]!);
   }
   return picked;
 }
@@ -42,10 +50,20 @@ export function pickDailyQuestions(count = 10): Question[] {
   return shufflePick(`ballknowledgion:daily:${dayKey()}`, count);
 }
 
-/** Fresh random set for each party lobby / rematch. */
-export function pickPartyQuestions(count = 10): Question[] {
-  const entropy = `${Date.now()}:${Math.random()}:${Math.random()}`;
-  return shufflePick(`ballknowledgion:party:${entropy}`, count);
+/**
+ * Fresh random set for each party lobby / rematch.
+ * Pass recent question ids to avoid immediate repeats across games.
+ */
+export function pickPartyQuestions(
+  count = 10,
+  excludeIds: string[] = [],
+): Question[] {
+  const entropy = `${Date.now()}:${randomBytes(16).toString("hex")}`;
+  return shufflePick(
+    `ballknowledgion:party:${entropy}`,
+    count,
+    new Set(excludeIds),
+  );
 }
 
 /** @deprecated use pickDailyQuestions() or pickPartyQuestions() */
@@ -55,9 +73,10 @@ export function pickQuestionsBySeed(seedKey: string, count = 10): Question[] {
 
 export function partyCode(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = randomBytes(6);
   let out = "";
   for (let i = 0; i < 6; i += 1) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    out += alphabet[bytes[i]! % alphabet.length];
   }
   return out;
 }

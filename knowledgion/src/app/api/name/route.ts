@@ -17,12 +17,14 @@ export async function POST(request: Request) {
     name?: string;
     playerId?: string;
     token?: string;
+    priorName?: string;
   };
 
   const result = await claimOrRenameName({
     name: body.name || "",
     playerId: body.playerId,
     token: body.token,
+    priorName: body.priorName,
   });
 
   if (!result.ok) {
@@ -33,7 +35,10 @@ export async function POST(request: Request) {
       );
     }
     if (result.error === "invalid_player") {
-      return NextResponse.json({ error: "Session expired. Re-enter your name." }, { status: 401 });
+      return NextResponse.json(
+        { error: "Session expired. Re-enter your name." },
+        { status: 401 },
+      );
     }
     return NextResponse.json({ error: "Enter a valid name." }, { status: 400 });
   }
