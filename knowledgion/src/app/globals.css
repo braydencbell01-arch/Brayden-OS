@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kg-ink: #1a1208;
+  --kg-cream: #f3e6c8;
+  --kg-paper: #e8d4a8;
+  --kg-amber: #e8a317;
+  --kg-orange: #d45a1a;
+  --kg-teal: #1f7a6c;
+  --kg-teal-lit: #2db89f;
+  --kg-red: #c43b2c;
+  --kg-line: #3a2a14;
+  --background: #1a1208;
+  --foreground: #f3e6c8;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background-color: #120c06;
+  background-image:
+    radial-gradient(ellipse at 18% -10%, rgba(232, 163, 23, 0.22), transparent 42%),
+    radial-gradient(ellipse at 92% 8%, rgba(45, 184, 159, 0.18), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(212, 90, 26, 0.12), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(243, 230, 200, 0.015) 0px,
+      rgba(243, 230, 200, 0.015) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    linear-gradient(180deg, #2a1c0e 0%, #120c06 55%, #0a0704 100%);
+  font-family: var(--font-mono), "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--kg-amber);
+  color: var(--kg-ink);
+}
+
+@layer components {
+  .kg-panel {
+    @apply border-2 border-[var(--kg-line)] bg-[rgba(243,230,200,0.06)] shadow-[4px_4px_0_#000];
+  }
+
+  .kg-btn {
+    @apply inline-flex items-center justify-center border-2 border-[var(--kg-ink)] px-4 py-3 font-bold uppercase tracking-wide transition;
+    background: linear-gradient(180deg, #f0c14b 0%, #d45a1a 100%);
+    color: var(--kg-ink);
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .kg-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+  }
+
+  .kg-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .kg-btn-ghost {
+    @apply inline-flex items-center justify-center border-2 px-4 py-2 font-bold uppercase tracking-wide transition;
+    border-color: rgba(243, 230, 200, 0.4);
+    color: var(--kg-cream);
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .kg-input {
+    @apply w-full border-2 border-[var(--kg-line)] bg-[rgba(0,0,0,0.35)] px-3 py-3 text-[var(--kg-cream)] outline-none;
+  }
+
+  .kg-input:focus {
+    border-color: var(--kg-amber);
+  }
+
+  .kg-title {
+    font-family: var(--font-display), fantasy, serif;
+    letter-spacing: 0.04em;
+    text-shadow: 3px 3px 0 #000;
+  }
+
+  .scanlines::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 3px
+    );
+    opacity: 0.35;
+  }
+}
