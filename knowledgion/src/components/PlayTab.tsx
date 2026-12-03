@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { RARITY_TIERS } from "@/lib/rarity";
 import {
   effectivePlayerName,
   hasPlayedDay,
@@ -91,20 +92,24 @@ export function PlayTab() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-5 px-4 pb-28 pt-6">
-      <header className="relative flex flex-col items-center text-center">
-        <div className="relative mb-3 h-28 w-28 overflow-hidden rounded-sm border-4 border-black shadow-[6px_6px_0_#000] animate-pop">
+    <div className="mx-auto flex w-full max-w-lg flex-col gap-5 px-4 pb-28 pt-4">
+      <header className="relative flex flex-col items-center text-center animate-slideUp">
+        <div className="relative mb-4 h-44 w-44 overflow-hidden border-4 border-black shadow-[8px_8px_0_#000] animate-pop sm:h-52 sm:w-52">
           <Image
             src="/logo.jpg"
-            alt="Knowledgion logo"
+            alt="Knowledgion — stacked retro sports logo"
             fill
             className="object-cover"
             priority
           />
+          <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_2px,rgba(0,0,0,0.12)_3px)] opacity-40" />
         </div>
-        <h1 className="kg-title text-4xl text-amber md:text-5xl">Knowledgion</h1>
-        <p className="mt-2 max-w-xs text-sm text-cream/65">
-          One featured soccer knowledge game. Ten rounds. Rarer answers score higher.
+        <h1 className="kg-title text-[1.65rem] leading-tight text-amber sm:text-4xl md:text-5xl">
+          Knowledgion
+        </h1>
+        <p className="mt-3 max-w-sm text-sm text-cream/70">
+          Today&apos;s featured soccer knowledge game. Ten rounds. Rarer answers score
+          higher.
         </p>
       </header>
 
@@ -123,13 +128,13 @@ export function PlayTab() {
           }}
         />
         <p className="text-xs text-cream/45">
-          Blank names become a random guest before kickoff.
+          Leave blank and we&apos;ll assign a guest-## name for the board.
         </p>
       </section>
 
       <button
         type="button"
-        className="kg-btn w-full py-5 text-lg animate-pulseGlow"
+        className="kg-btn w-full py-5 text-base sm:text-lg animate-pulseGlow"
         onClick={() => {
           const resolved = effectivePlayerName(name);
           setDisplayName(resolved);
@@ -145,9 +150,27 @@ export function PlayTab() {
 
       {played ? (
         <p className="text-center text-xs uppercase tracking-widest text-teal-lit">
-          You already logged a score today — play again anytime.
+          Score logged today — rematch anytime.
         </p>
       ) : null}
+
+      <section className="kg-panel overflow-hidden p-3">
+        <p className="mb-2 text-center text-[0.65rem] uppercase tracking-[0.2em] text-cream/50">
+          Rarity ladder
+        </p>
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {[...RARITY_TIERS].reverse().map((tier) => (
+            <span
+              key={tier.id}
+              className="border border-black bg-black/40 px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-cream/85"
+              title={`${tier.points} pts`}
+            >
+              {tier.label}{" "}
+              <span className="text-amber">{tier.points}</span>
+            </span>
+          ))}
+        </div>
+      </section>
 
       <section className="kg-panel overflow-hidden">
         <div className="border-b-2 border-[var(--kg-line)] bg-black/30 px-3 py-2">

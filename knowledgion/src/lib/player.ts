@@ -23,8 +23,8 @@ const EMPTY_STATS: PersonalStats = {
 };
 
 export function randomGuestName(): string {
-  const n = Math.floor(Math.random() * 90) + 10;
-  return `guest-${n}`;
+  const n = Math.floor(Math.random() * 99) + 1;
+  return `guest-${String(n).padStart(2, "0")}`;
 }
 
 export function loadPlayerName(): string {

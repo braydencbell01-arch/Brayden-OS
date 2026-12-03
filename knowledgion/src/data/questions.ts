@@ -3,7 +3,7 @@ export type QuestionAnswer = {
   label: string;
   /** Extra accepted aliases (normalized separately) */
   aliases?: string[];
-  /** Seed rarity weight — lower = rarer before live data exists */
+  /** Popularity seed — lower = more common guess before live data exists */
   weight: number;
 };
 
@@ -343,6 +343,108 @@ export const QUESTIONS: Question[] = [
       { label: "The Allianz Arena", aliases: ["allianz arena"], weight: 28 },
       { label: "Stamford Bridge", weight: 24 },
       { label: "The Etihad", aliases: ["etihad"], weight: 26 },
+    ],
+  },
+  {
+    id: "ucl-final-scorer",
+    prompt: "Name a player who has scored in a Champions League final since 2015.",
+    answers: [
+      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 10 },
+      { label: "Gareth Bale", aliases: ["bale"], weight: 16 },
+      { label: "Mario Gotze", aliases: ["gotze"], weight: 28 },
+      { label: "Sergio Ramos", aliases: ["ramos"], weight: 18 },
+      { label: "Vinicius Junior", aliases: ["vinicius", "vini jr"], weight: 14 },
+      { label: "Mohamed Salah", aliases: ["salah"], weight: 20 },
+      { label: "Sadio Mane", aliases: ["mane"], weight: 22 },
+      { label: "Olivier Giroud", aliases: ["giroud"], weight: 30 },
+      { label: "Kai Havertz", aliases: ["havertz"], weight: 24 },
+      { label: "Rodrygo", weight: 32 },
+      { label: "Federico Valverde", aliases: ["valverde"], weight: 35 },
+      { label: "Raheem Sterling", aliases: ["sterling"], weight: 38 },
+    ],
+  },
+  {
+    id: "world-cup-golden-boot",
+    prompt: "Name a player who has won the World Cup Golden Boot.",
+    answers: [
+      { label: "Just Fontaine", aliases: ["fontaine"], weight: 22 },
+      { label: "Gerd Muller", aliases: ["muller", "der bomber"], weight: 16 },
+      { label: "Ronaldo", aliases: ["ronaldo nazario", "r9"], weight: 12 },
+      { label: "Miroslav Klose", aliases: ["klose"], weight: 14 },
+      { label: "James Rodriguez", aliases: ["james"], weight: 20 },
+      { label: "Harry Kane", aliases: ["kane"], weight: 18 },
+      { label: "Thomas Muller", aliases: ["thomas mueller"], weight: 24 },
+      { label: "Paolo Rossi", aliases: ["rossi"], weight: 26 },
+      { label: "Gary Lineker", aliases: ["lineker"], weight: 28 },
+      { label: "Kylian Mbappe", aliases: ["mbappe"], weight: 10 },
+      { label: "Salvatore Schillaci", aliases: ["schillaci"], weight: 40 },
+    ],
+  },
+  {
+    id: "arsenal-invincibles",
+    prompt: "Name a player from Arsenal's Invincibles squad.",
+    answers: [
+      { label: "Thierry Henry", aliases: ["henry"], weight: 8 },
+      { label: "Patrick Vieira", aliases: ["vieira"], weight: 12 },
+      { label: "Robert Pires", aliases: ["pires"], weight: 16 },
+      { label: "Dennis Bergkamp", aliases: ["bergkamp"], weight: 14 },
+      { label: "Sol Campbell", aliases: ["campbell"], weight: 20 },
+      { label: "Ashley Cole", aliases: ["ash cole"], weight: 22 },
+      { label: "Freddie Ljungberg", aliases: ["ljungberg"], weight: 26 },
+      { label: "Jens Lehmann", aliases: ["lehmann"], weight: 24 },
+      { label: "Gilberto Silva", aliases: ["gilberto"], weight: 30 },
+      { label: "Kolo Toure", aliases: ["toure"], weight: 28 },
+      { label: "Lauren", weight: 40 },
+      { label: "Ray Parlour", aliases: ["parlour"], weight: 35 },
+    ],
+  },
+  {
+    id: "brazil-number-10",
+    prompt: "Name a Brazil legend who has worn the number 10 shirt.",
+    answers: [
+      { label: "Pele", aliases: ["pelé"], weight: 8 },
+      { label: "Zico", weight: 16 },
+      { label: "Rivaldo", weight: 18 },
+      { label: "Ronaldinho", aliases: ["ronaldinho gaucho"], weight: 12 },
+      { label: "Kaka", aliases: ["kaká"], weight: 14 },
+      { label: "Neymar", aliases: ["neymar jr"], weight: 10 },
+      { label: "Romario", aliases: ["romário"], weight: 20 },
+      { label: "Socrates", aliases: ["sócrates"], weight: 28 },
+      { label: "Diego", weight: 45 },
+      { label: "Lucas Paqueta", aliases: ["paqueta", "paquetá"], weight: 32 },
+    ],
+  },
+  {
+    id: "el-clasico-scorer",
+    prompt: "Name a player who has scored 10 or more El Clasico goals.",
+    answers: [
+      { label: "Lionel Messi", aliases: ["messi"], weight: 8 },
+      { label: "Cristiano Ronaldo", aliases: ["ronaldo", "cr7"], weight: 12 },
+      { label: "Alfredo Di Stefano", aliases: ["di stefano"], weight: 22 },
+      { label: "Raul", aliases: ["raul gonzalez"], weight: 20 },
+      { label: "Cesar Rodriguez", aliases: ["cesar"], weight: 40 },
+      { label: "Francisco Gento", aliases: ["gento"], weight: 35 },
+      { label: "Ferenc Puskas", aliases: ["puskas"], weight: 24 },
+      { label: "Karim Benzema", aliases: ["benzema"], weight: 16 },
+      { label: "Luis Suarez", aliases: ["suarez"], weight: 18 },
+      { label: "Santiago Bernabeu", aliases: ["bernabeu"], weight: 45 },
+      { label: "Hugo Sanchez", aliases: ["sanchez"], weight: 30 },
+    ],
+  },
+  {
+    id: "golden-ball-wc",
+    prompt: "Name a player who has won the World Cup Golden Ball.",
+    answers: [
+      { label: "Lionel Messi", aliases: ["messi"], weight: 10 },
+      { label: "Diego Maradona", aliases: ["maradona"], weight: 12 },
+      { label: "Zinedine Zidane", aliases: ["zidane", "zizou"], weight: 14 },
+      { label: "Ronaldo", aliases: ["ronaldo nazario", "r9"], weight: 16 },
+      { label: "Luka Modric", aliases: ["modric"], weight: 18 },
+      { label: "Oliver Kahn", aliases: ["kahn"], weight: 28 },
+      { label: "Romario", aliases: ["romário"], weight: 24 },
+      { label: "Paolo Rossi", aliases: ["rossi"], weight: 26 },
+      { label: "Mario Kempes", aliases: ["kempes"], weight: 30 },
+      { label: "Johan Cruyff", aliases: ["cruyff"], weight: 32 },
     ],
   },
 ];
