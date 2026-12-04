@@ -20,7 +20,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dean",
           "dixie dean"
         ],
-        "weight": 28
+        "weight": 26
       },
       {
         "label": "Duncan Ferguson",
@@ -28,7 +28,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ferguson",
           "duncan ferguson"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Tim Cahill",
@@ -36,7 +36,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cahill",
           "tim cahill"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Leighton Baines",
@@ -44,7 +44,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "baines",
           "leighton baines"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Seamus Coleman",
@@ -52,7 +52,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "coleman",
           "seamus coleman"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Romelu Lukaku",
@@ -68,7 +68,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "barkley",
           "ross barkley"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Phil Jagielka",
@@ -76,7 +76,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "jagielka",
           "phil jagielka"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Gareth Barry",
@@ -84,7 +84,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "barry",
           "gareth barry"
         ],
-        "weight": 24
+        "weight": 22
       },
       {
         "label": "Kevin Mirallas",
@@ -92,7 +92,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mirallas",
           "kevin mirallas"
         ],
-        "weight": 30
+        "weight": 24
       },
       {
         "label": "Steven Pienaar",
@@ -100,7 +100,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pienaar",
           "steven pienaar"
         ],
-        "weight": 26
+        "weight": 23
       },
       {
         "label": "James McFadden",
@@ -116,7 +116,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "arteta",
           "mikel arteta"
         ],
-        "weight": 19
+        "weight": 17
       },
       {
         "label": "Thomas Gravesen",
@@ -124,7 +124,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gravesen",
           "thomas gravesen"
         ],
-        "weight": 34
+        "weight": 28
       },
       {
         "label": "Dominic Calvert-Lewin",
@@ -132,7 +132,11 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "calvert lewin",
           "dcl",
           "dominic calvert-lewin",
-          "calvert-lewin"
+          "calvert-lewin",
+          "dominic calvert lewin",
+          "dominic calvertlewin",
+          "calvertlewin",
+          "lewin"
         ],
         "weight": 12
       },
@@ -142,14 +146,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pickford",
           "jordan pickford"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Richarlison",
         "aliases": [
           "richarlison"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Andre Gomes",
@@ -157,15 +161,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gomes",
           "andre gomes"
         ],
-        "weight": 33
+        "weight": 27
       },
       {
         "label": "Abdoulaye Doucoure",
         "aliases": [
           "doucoure",
-          "abdoulaye doucoure"
+          "abdoulaye doucoure",
+          "doucouré"
         ],
-        "weight": 25
+        "weight": 17
       },
       {
         "label": "James Tarkowski",
@@ -173,7 +178,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tarkowski",
           "james tarkowski"
         ],
-        "weight": 21
+        "weight": 15
       },
       {
         "label": "Idrissa Gueye",
@@ -181,7 +186,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gueye",
           "idrissa gueye"
         ],
-        "weight": 29
+        "weight": 22
       },
       {
         "label": "Leon Osman",
@@ -189,7 +194,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "osman",
           "leon osman"
         ],
-        "weight": 31
+        "weight": 26
       },
       {
         "label": "Tony Hibbert",
@@ -205,7 +210,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "southall",
           "neville southall"
         ],
-        "weight": 27
+        "weight": 21
       },
       {
         "label": "Gary Speed",
@@ -213,7 +218,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "speed",
           "gary speed"
         ],
-        "weight": 23
+        "weight": 20
       },
       {
         "label": "Andy Johnson",
@@ -229,7 +234,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yakubu ayegbeni",
           "yakubu"
         ],
-        "weight": 36
+        "weight": 25
       },
       {
         "label": "Marouane Fellaini",
@@ -238,6 +243,62 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "marouane fellaini"
         ],
         "weight": 11
+      },
+      {
+        "label": "Amadou Onana",
+        "aliases": [
+          "amadou onana",
+          "onana"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Iliman Ndiaye",
+        "aliases": [
+          "iliman ndiaye",
+          "ndiaye"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Jarrad Branthwaite",
+        "aliases": [
+          "jarrad branthwaite",
+          "branthwaite"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Dwight McNeil",
+        "aliases": [
+          "dwight mcneil",
+          "mcneil"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Vitalii Mykolenko",
+        "aliases": [
+          "vitalii mykolenko",
+          "mykolenko"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Michael Keane",
+        "aliases": [
+          "michael keane",
+          "keane"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Ashley Young",
+        "aliases": [
+          "ashley young",
+          "young"
+        ],
+        "weight": 19
       }
     ]
   },
@@ -267,7 +328,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vieira",
           "patrick vieira"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Robert Pires",
@@ -275,7 +336,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pires",
           "robert pires"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Tony Adams",
@@ -283,7 +344,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "adams",
           "tony adams"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Ian Wright",
@@ -291,7 +352,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "wright",
           "ian wright"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Cesc Fabregas",
@@ -317,7 +378,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ashley cole",
           "cole"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Sol Campbell",
@@ -325,7 +386,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "campbell",
           "sol campbell"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Mesut Ozil",
@@ -334,7 +395,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "özil",
           "mesut ozil"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Alexis Sanchez",
@@ -343,16 +404,18 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alexis sanchez",
           "sanchez"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Pierre-Emerick Aubameyang",
         "aliases": [
           "aubameyang",
           "auba",
-          "pierre-emerick aubameyang"
+          "pierre-emerick aubameyang",
+          "pierre emerick aubameyang",
+          "pierreemerick aubameyang"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Bukayo Saka",
@@ -360,15 +423,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "saka",
           "bukayo saka"
         ],
-        "weight": 9
+        "weight": 8
       },
       {
         "label": "Martin Odegaard",
         "aliases": [
           "odegaard",
-          "martin odegaard"
+          "martin odegaard",
+          "ødgaard",
+          "ødegaard"
         ],
-        "weight": 14
+        "weight": 10
       },
       {
         "label": "William Saliba",
@@ -376,7 +441,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "saliba",
           "william saliba"
         ],
-        "weight": 21
+        "weight": 11
       },
       {
         "label": "Gabriel Jesus",
@@ -384,7 +449,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "jesus",
           "gabriel jesus"
         ],
-        "weight": 23
+        "weight": 14
       },
       {
         "label": "Aaron Ramsey",
@@ -392,7 +457,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ramsey",
           "aaron ramsey"
         ],
-        "weight": 24
+        "weight": 22
       },
       {
         "label": "Theo Walcott",
@@ -400,7 +465,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "walcott",
           "theo walcott"
         ],
-        "weight": 25
+        "weight": 21
       },
       {
         "label": "Olivier Giroud",
@@ -408,7 +473,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "giroud",
           "olivier giroud"
         ],
-        "weight": 26
+        "weight": 18
       },
       {
         "label": "Santi Cazorla",
@@ -416,7 +481,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cazorla",
           "santi cazorla"
         ],
-        "weight": 27
+        "weight": 19
       },
       {
         "label": "Tomas Rosicky",
@@ -424,7 +489,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rosicky",
           "tomas rosicky"
         ],
-        "weight": 32
+        "weight": 28
       },
       {
         "label": "Andrey Arshavin",
@@ -432,7 +497,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "arshavin",
           "andrey arshavin"
         ],
-        "weight": 30
+        "weight": 26
       },
       {
         "label": "Emmanuel Adebayor",
@@ -440,7 +505,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "adebayor",
           "emmanuel adebayor"
         ],
-        "weight": 28
+        "weight": 24
       },
       {
         "label": "Kolo Toure",
@@ -449,7 +514,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kolo toure",
           "toure"
         ],
-        "weight": 29
+        "weight": 25
       },
       {
         "label": "Lauren",
@@ -465,7 +530,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "winterburn",
           "nigel winterburn"
         ],
-        "weight": 34
+        "weight": 29
       },
       {
         "label": "Lee Dixon",
@@ -473,7 +538,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dixon",
           "lee dixon"
         ],
-        "weight": 31
+        "weight": 27
       },
       {
         "label": "David Seaman",
@@ -481,7 +546,126 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "seaman",
           "david seaman"
         ],
+        "weight": 17
+      },
+      {
+        "label": "Gabriel Magalhaes",
+        "aliases": [
+          "gabriel magalhaes",
+          "gabriel",
+          "magalhaes",
+          "gabriel magalhães"
+        ],
+        "weight": 13
+      },
+      {
+        "label": "Declan Rice",
+        "aliases": [
+          "declan rice",
+          "rice"
+        ],
+        "weight": 12
+      },
+      {
+        "label": "Kai Havertz",
+        "aliases": [
+          "kai havertz",
+          "havertz"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Ben White",
+        "aliases": [
+          "ben white",
+          "white"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Jurrien Timber",
+        "aliases": [
+          "jurrien timber",
+          "timber"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Thomas Partey",
+        "aliases": [
+          "thomas partey",
+          "partey"
+        ],
         "weight": 18
+      },
+      {
+        "label": "Oleksandr Zinchenko",
+        "aliases": [
+          "oleksandr zinchenko",
+          "zinchenko"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Leandro Trossard",
+        "aliases": [
+          "leandro trossard",
+          "trossard"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Gabriel Martinelli",
+        "aliases": [
+          "gabriel martinelli",
+          "martinelli"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "David Raya",
+        "aliases": [
+          "david raya",
+          "raya"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Riccardo Calafiori",
+        "aliases": [
+          "riccardo calafiori",
+          "calafiori"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Mikel Merino",
+        "aliases": [
+          "mikel merino",
+          "merino"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Myles Lewis-Skelly",
+        "aliases": [
+          "myles lewis-skelly",
+          "lewis skelly",
+          "lewis-skelly",
+          "myles lewis skelly",
+          "myles lewisskelly",
+          "lewisskelly",
+          "skelly"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Ethan Nwaneri",
+        "aliases": [
+          "ethan nwaneri",
+          "nwaneri"
+        ],
+        "weight": 27
       }
     ]
   },
@@ -503,7 +687,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "terry",
           "john terry"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Didier Drogba",
@@ -519,15 +703,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "hazard",
           "eden hazard"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Petr Cech",
         "aliases": [
           "cech",
-          "petr cech"
+          "petr cech",
+          "čech"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Ashley Cole",
@@ -536,7 +721,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ashley cole",
           "cole"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "N'Golo Kante",
@@ -545,7 +730,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ngolo kante",
           "n'golo kante"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Michael Essien",
@@ -553,7 +738,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "essien",
           "michael essien"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Claude Makelele",
@@ -561,7 +746,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "makelele",
           "claude makelele"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Joe Cole",
@@ -569,7 +754,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "joe cole",
           "cole"
         ],
-        "weight": 24
+        "weight": 22
       },
       {
         "label": "Diego Costa",
@@ -577,7 +762,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "costa",
           "diego costa"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Fernando Torres",
@@ -585,7 +770,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "torres",
           "fernando torres"
         ],
-        "weight": 26
+        "weight": 24
       },
       {
         "label": "Nicolas Anelka",
@@ -593,7 +778,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "anelka",
           "nicolas anelka"
         ],
-        "weight": 28
+        "weight": 22
       },
       {
         "label": "Juan Mata",
@@ -601,7 +786,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mata",
           "juan mata"
         ],
-        "weight": 19
+        "weight": 18
       },
       {
         "label": "Cesar Azpilicueta",
@@ -609,7 +794,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "azpilicueta",
           "cesar azpilicueta"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Thiago Silva",
@@ -617,7 +802,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "thiago silva",
           "silva"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Mason Mount",
@@ -625,7 +810,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mount",
           "mason mount"
         ],
-        "weight": 21
+        "weight": 17
       },
       {
         "label": "Reece James",
@@ -633,7 +818,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "james",
           "reece james"
         ],
-        "weight": 23
+        "weight": 13
       },
       {
         "label": "Cole Palmer",
@@ -641,7 +826,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "palmer",
           "cole palmer"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Kai Havertz",
@@ -649,7 +834,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "havertz",
           "kai havertz"
         ],
-        "weight": 25
+        "weight": 16
       },
       {
         "label": "Timo Werner",
@@ -657,7 +842,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "werner",
           "timo werner"
         ],
-        "weight": 30
+        "weight": 23
       },
       {
         "label": "Christian Pulisic",
@@ -665,7 +850,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pulisic",
           "christian pulisic"
         ],
-        "weight": 27
+        "weight": 19
       },
       {
         "label": "Branislav Ivanovic",
@@ -673,7 +858,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ivanovic",
           "branislav ivanovic"
         ],
-        "weight": 29
+        "weight": 21
       },
       {
         "label": "Gary Cahill",
@@ -681,14 +866,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cahill",
           "gary cahill"
         ],
-        "weight": 31
+        "weight": 25
       },
       {
         "label": "Ramires",
         "aliases": [
           "ramires"
         ],
-        "weight": 32
+        "weight": 24
       },
       {
         "label": "Oscar",
@@ -696,14 +881,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "oscar dos santos",
           "oscar"
         ],
-        "weight": 33
+        "weight": 26
       },
       {
         "label": "Willian",
         "aliases": [
           "willian"
         ],
-        "weight": 28
+        "weight": 20
       },
       {
         "label": "Ricardo Carvalho",
@@ -711,7 +896,137 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "carvalho",
           "ricardo carvalho"
         ],
-        "weight": 34
+        "weight": 27
+      },
+      {
+        "label": "Enzo Fernandez",
+        "aliases": [
+          "enzo fernandez",
+          "enzo",
+          "enzo fernandes",
+          "fernandez"
+        ],
+        "weight": 12
+      },
+      {
+        "label": "Moises Caicedo",
+        "aliases": [
+          "moises caicedo",
+          "caicedo"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Nicolas Jackson",
+        "aliases": [
+          "nicolas jackson",
+          "jackson"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Noni Madueke",
+        "aliases": [
+          "noni madueke",
+          "madueke"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Levi Colwill",
+        "aliases": [
+          "levi colwill",
+          "colwill"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Malo Gusto",
+        "aliases": [
+          "malo gusto",
+          "gusto"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Romeo Lavia",
+        "aliases": [
+          "romeo lavia",
+          "lavia"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Christopher Nkunku",
+        "aliases": [
+          "christopher nkunku",
+          "nkunku"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Mykhailo Mudryk",
+        "aliases": [
+          "mykhailo mudryk",
+          "mudryk"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Pedro Neto",
+        "aliases": [
+          "pedro neto",
+          "neto"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Jadon Sancho",
+        "aliases": [
+          "jadon sancho",
+          "sancho"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Joao Felix",
+        "aliases": [
+          "joao felix",
+          "felix"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Wesley Fofana",
+        "aliases": [
+          "wesley fofana",
+          "fofana"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Benoit Badiashile",
+        "aliases": [
+          "benoit badiashile",
+          "badiashile"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Axel Disasi",
+        "aliases": [
+          "axel disasi",
+          "disasi"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Robert Sanchez",
+        "aliases": [
+          "robert sanchez",
+          "sanchez"
+        ],
+        "weight": 23
       }
     ]
   },
@@ -733,7 +1048,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "salah",
           "mohamed salah"
         ],
-        "weight": 9
+        "weight": 8
       },
       {
         "label": "Kenny Dalglish",
@@ -767,7 +1082,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "virgil van dijk",
           "dijk"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Luis Suarez",
@@ -775,7 +1090,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "suarez",
           "luis suarez"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Fernando Torres",
@@ -783,7 +1098,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "torres",
           "fernando torres"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Xabi Alonso",
@@ -791,15 +1106,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alonso",
           "xabi alonso"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Sadio Mane",
         "aliases": [
           "mane",
-          "sadio mane"
+          "sadio mane",
+          "mané"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Roberto Firmino",
@@ -807,7 +1123,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "firmino",
           "roberto firmino"
         ],
-        "weight": 19
+        "weight": 13
       },
       {
         "label": "Jordan Henderson",
@@ -815,7 +1131,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "henderson",
           "jordan henderson"
         ],
-        "weight": 20
+        "weight": 17
       },
       {
         "label": "Trent Alexander-Arnold",
@@ -823,17 +1139,22 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "trent",
           "taa",
           "trent alexander-arnold",
-          "alexander-arnold"
+          "alexander-arnold",
+          "alexander arnold",
+          "trent alexander arnold",
+          "trent alexanderarnold",
+          "arnold"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Andrew Robertson",
         "aliases": [
           "robertson",
-          "andrew robertson"
+          "andrew robertson",
+          "robbo"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Alisson",
@@ -841,7 +1162,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alisson becker",
           "alisson"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Philippe Coutinho",
@@ -849,7 +1170,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "coutinho",
           "philippe coutinho"
         ],
-        "weight": 22
+        "weight": 18
       },
       {
         "label": "Raheem Sterling",
@@ -857,7 +1178,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "sterling",
           "raheem sterling"
         ],
-        "weight": 21
+        "weight": 16
       },
       {
         "label": "Dirk Kuyt",
@@ -865,7 +1186,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kuyt",
           "dirk kuyt"
         ],
-        "weight": 26
+        "weight": 24
       },
       {
         "label": "Pepe Reina",
@@ -873,7 +1194,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "reina",
           "pepe reina"
         ],
-        "weight": 28
+        "weight": 25
       },
       {
         "label": "Daniel Agger",
@@ -881,7 +1202,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "agger",
           "daniel agger"
         ],
-        "weight": 30
+        "weight": 27
       },
       {
         "label": "Lucas Leiva",
@@ -890,7 +1211,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lucas leiva",
           "leiva"
         ],
-        "weight": 32
+        "weight": 26
       },
       {
         "label": "Martin Skrtel",
@@ -898,15 +1219,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "skrtel",
           "martin skrtel"
         ],
-        "weight": 31
+        "weight": 28
       },
       {
         "label": "Sami Hyypia",
         "aliases": [
           "hyypia",
-          "sami hyypia"
+          "sami hyypia",
+          "hyypiä"
         ],
-        "weight": 29
+        "weight": 25
       },
       {
         "label": "Robbie Fowler",
@@ -914,7 +1236,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "fowler",
           "robbie fowler"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Michael Owen",
@@ -922,7 +1244,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "owen",
           "michael owen"
         ],
-        "weight": 20
+        "weight": 15
       },
       {
         "label": "John Barnes",
@@ -930,7 +1252,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "barnes",
           "john barnes"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Steve McManaman",
@@ -938,7 +1260,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mcmanaman",
           "steve mcmanaman"
         ],
-        "weight": 33
+        "weight": 29
       },
       {
         "label": "Jamie Redknapp",
@@ -954,7 +1276,134 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "origi",
           "divock origi"
         ],
-        "weight": 27
+        "weight": 23
+      },
+      {
+        "label": "Luis Diaz",
+        "aliases": [
+          "luis diaz",
+          "diaz",
+          "luis díaz"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Darwin Nunez",
+        "aliases": [
+          "darwin nunez",
+          "nunez",
+          "núñez",
+          "darwin"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Cody Gakpo",
+        "aliases": [
+          "cody gakpo",
+          "gakpo"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Dominik Szoboszlai",
+        "aliases": [
+          "dominik szoboszlai",
+          "szoboszlai"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Alexis Mac Allister",
+        "aliases": [
+          "alexis mac allister",
+          "mac allister",
+          "macallister",
+          "allister"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Ryan Gravenberch",
+        "aliases": [
+          "ryan gravenberch",
+          "gravenberch"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Ibrahima Konate",
+        "aliases": [
+          "ibrahima konate",
+          "konate",
+          "konaté"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Diogo Jota",
+        "aliases": [
+          "diogo jota",
+          "jota"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Curtis Jones",
+        "aliases": [
+          "curtis jones",
+          "jones"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Harvey Elliott",
+        "aliases": [
+          "harvey elliott",
+          "elliott"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Wataru Endo",
+        "aliases": [
+          "wataru endo",
+          "endo"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Fabinho",
+        "aliases": [
+          "fabinho"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Thiago Alcantara",
+        "aliases": [
+          "thiago alcantara",
+          "thiago",
+          "alcantara"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Joël Matip",
+        "aliases": [
+          "joël matip",
+          "matip",
+          "joel matip"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Federico Chiesa",
+        "aliases": [
+          "federico chiesa",
+          "chiesa"
+        ],
+        "weight": 18
       }
     ]
   },
@@ -993,7 +1442,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "scholes",
           "paul scholes"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Roy Keane",
@@ -1001,7 +1450,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "keane",
           "roy keane"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Eric Cantona",
@@ -1009,7 +1458,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cantona",
           "eric cantona"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "David Beckham",
@@ -1023,9 +1472,10 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Ole Gunnar Solskjaer",
         "aliases": [
           "solskjaer",
-          "ole gunnar solskjaer"
+          "ole gunnar solskjaer",
+          "solskjær"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Ruud van Nistelrooy",
@@ -1034,7 +1484,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ruud van nistelrooy",
           "nistelrooy"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Rio Ferdinand",
@@ -1042,15 +1492,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ferdinand",
           "rio ferdinand"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Nemanja Vidic",
         "aliases": [
           "vidic",
-          "nemanja vidic"
+          "nemanja vidic",
+          "vidić"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Gary Neville",
@@ -1058,7 +1509,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "neville",
           "gary neville"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Peter Schmeichel",
@@ -1066,7 +1517,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "schmeichel",
           "peter schmeichel"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Bruno Fernandes",
@@ -1075,7 +1526,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bruno fernandes",
           "fernandes"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Marcus Rashford",
@@ -1083,7 +1534,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rashford",
           "marcus rashford"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Anthony Martial",
@@ -1091,7 +1542,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "martial",
           "anthony martial"
         ],
-        "weight": 26
+        "weight": 22
       },
       {
         "label": "Juan Mata",
@@ -1099,7 +1550,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mata",
           "juan mata"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Robin van Persie",
@@ -1108,7 +1559,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "robin van persie",
           "persie"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Dimitar Berbatov",
@@ -1116,7 +1567,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "berbatov",
           "dimitar berbatov"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Carlos Tevez",
@@ -1124,7 +1575,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tevez",
           "carlos tevez"
         ],
-        "weight": 21
+        "weight": 18
       },
       {
         "label": "Patrice Evra",
@@ -1132,7 +1583,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "evra",
           "patrice evra"
         ],
-        "weight": 23
+        "weight": 19
       },
       {
         "label": "Edwin van der Sar",
@@ -1141,14 +1592,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "edwin van der sar",
           "sar"
         ],
-        "weight": 20
+        "weight": 17
       },
       {
         "label": "Nani",
         "aliases": [
           "nani"
         ],
-        "weight": 28
+        "weight": 23
       },
       {
         "label": "Anderson",
@@ -1163,9 +1614,12 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "park",
           "ji sung",
           "park ji-sung",
-          "ji-sung"
+          "ji-sung",
+          "park ji sung",
+          "park jisung",
+          "sung"
         ],
-        "weight": 27
+        "weight": 24
       },
       {
         "label": "Michael Carrick",
@@ -1173,7 +1627,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "carrick",
           "michael carrick"
         ],
-        "weight": 25
+        "weight": 21
       },
       {
         "label": "Phil Neville",
@@ -1181,7 +1635,135 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "phil neville",
           "neville"
         ],
-        "weight": 30
+        "weight": 26
+      },
+      {
+        "label": "Kobbie Mainoo",
+        "aliases": [
+          "kobbie mainoo",
+          "mainoo"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Alejandro Garnacho",
+        "aliases": [
+          "alejandro garnacho",
+          "garnacho"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Rasmus Hojlund",
+        "aliases": [
+          "rasmus hojlund",
+          "hojlund",
+          "højlund"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Lisandro Martinez",
+        "aliases": [
+          "lisandro martinez",
+          "lisandro",
+          "martinez"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Casemiro",
+        "aliases": [
+          "casemiro"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Andre Onana",
+        "aliases": [
+          "andre onana",
+          "onana"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Diogo Dalot",
+        "aliases": [
+          "diogo dalot",
+          "dalot"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Luke Shaw",
+        "aliases": [
+          "luke shaw",
+          "shaw"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Harry Maguire",
+        "aliases": [
+          "harry maguire",
+          "maguire"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Scott McTominay",
+        "aliases": [
+          "scott mctominay",
+          "mctominay"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Antony",
+        "aliases": [
+          "antony"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Mason Mount",
+        "aliases": [
+          "mason mount",
+          "mount"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Joshua Zirkzee",
+        "aliases": [
+          "joshua zirkzee",
+          "zirkzee"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Manuel Ugarte",
+        "aliases": [
+          "manuel ugarte",
+          "ugarte"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Noussair Mazraoui",
+        "aliases": [
+          "noussair mazraoui",
+          "mazraoui"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Leny Yoro",
+        "aliases": [
+          "leny yoro",
+          "yoro"
+        ],
+        "weight": 22
       }
     ]
   },
@@ -1211,9 +1793,10 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Sergio Aguero",
         "aliases": [
           "aguero",
-          "sergio aguero"
+          "sergio aguero",
+          "kun"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "David Silva",
@@ -1221,7 +1804,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "silva",
           "david silva"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Yaya Toure",
@@ -1230,7 +1813,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yaya toure",
           "toure"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Vincent Kompany",
@@ -1238,7 +1821,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kompany",
           "vincent kompany"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Phil Foden",
@@ -1246,7 +1829,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "foden",
           "phil foden"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Rodri",
@@ -1254,7 +1837,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rodrigo hernandez",
           "rodri"
         ],
-        "weight": 13
+        "weight": 11
       },
       {
         "label": "Bernardo Silva",
@@ -1263,7 +1846,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bernardo silva",
           "silva"
         ],
-        "weight": 15
+        "weight": 12
       },
       {
         "label": "Raheem Sterling",
@@ -1271,21 +1854,21 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "sterling",
           "raheem sterling"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Fernandinho",
         "aliases": [
           "fernandinho"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Ederson",
         "aliases": [
           "ederson"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Kyle Walker",
@@ -1293,7 +1876,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "walker",
           "kyle walker"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "John Stones",
@@ -1301,15 +1884,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "stones",
           "john stones"
         ],
-        "weight": 22
+        "weight": 17
       },
       {
         "label": "Ilkay Gundogan",
         "aliases": [
           "gundogan",
-          "ilkay gundogan"
+          "ilkay gundogan",
+          "gündogan"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Jack Grealish",
@@ -1317,15 +1901,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "grealish",
           "jack grealish"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Ruben Dias",
         "aliases": [
           "dias",
-          "ruben dias"
+          "ruben dias",
+          "rúben dias"
         ],
-        "weight": 21
+        "weight": 13
       },
       {
         "label": "Carlos Tevez",
@@ -1333,7 +1918,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tevez",
           "carlos tevez"
         ],
-        "weight": 24
+        "weight": 18
       },
       {
         "label": "Mario Balotelli",
@@ -1341,7 +1926,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "balotelli",
           "mario balotelli"
         ],
-        "weight": 26
+        "weight": 22
       },
       {
         "label": "Samir Nasri",
@@ -1349,7 +1934,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "nasri",
           "samir nasri"
         ],
-        "weight": 28
+        "weight": 24
       },
       {
         "label": "Joe Hart",
@@ -1357,16 +1942,19 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "hart",
           "joe hart"
         ],
-        "weight": 25
+        "weight": 20
       },
       {
         "label": "Shaun Wright-Phillips",
         "aliases": [
           "wright phillips",
           "shaun wright-phillips",
-          "wright-phillips"
+          "wright-phillips",
+          "shaun wright phillips",
+          "shaun wrightphillips",
+          "phillips"
         ],
-        "weight": 32
+        "weight": 28
       },
       {
         "label": "Craig Bellamy",
@@ -1374,7 +1962,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bellamy",
           "craig bellamy"
         ],
-        "weight": 30
+        "weight": 27
       },
       {
         "label": "Nicolas Anelka",
@@ -1382,14 +1970,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "anelka",
           "nicolas anelka"
         ],
-        "weight": 27
+        "weight": 23
       },
       {
         "label": "Robinho",
         "aliases": [
           "robinho"
         ],
-        "weight": 29
+        "weight": 25
       },
       {
         "label": "Pablo Zabaleta",
@@ -1397,7 +1985,73 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "zabaleta",
           "pablo zabaleta"
         ],
-        "weight": 23
+        "weight": 19
+      },
+      {
+        "label": "Jeremy Doku",
+        "aliases": [
+          "jeremy doku",
+          "doku"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Savinho",
+        "aliases": [
+          "savinho",
+          "savio"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Josko Gvardiol",
+        "aliases": [
+          "josko gvardiol",
+          "gvardiol"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Mateo Kovacic",
+        "aliases": [
+          "mateo kovacic",
+          "kovacic",
+          "kovačić"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Rico Lewis",
+        "aliases": [
+          "rico lewis",
+          "lewis"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Nathan Ake",
+        "aliases": [
+          "nathan ake",
+          "ake",
+          "aké"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Manuel Akanji",
+        "aliases": [
+          "manuel akanji",
+          "akanji"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Omar Marmoush",
+        "aliases": [
+          "omar marmoush",
+          "marmoush"
+        ],
+        "weight": 19
       }
     ]
   },
@@ -1418,7 +2072,11 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "aliases": [
           "son",
           "son heung-min",
-          "heung-min"
+          "heung-min",
+          "heung min son",
+          "son heung min",
+          "son heungmin",
+          "min"
         ],
         "weight": 9
       },
@@ -1436,7 +2094,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "modric",
           "luka modric"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Christian Eriksen",
@@ -1444,7 +2102,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "eriksen",
           "christian eriksen"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Dele Alli",
@@ -1453,7 +2111,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dele alli",
           "alli"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Hugo Lloris",
@@ -1461,7 +2119,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lloris",
           "hugo lloris"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Ledley King",
@@ -1477,7 +2135,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "berbatov",
           "dimitar berbatov"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Robbie Keane",
@@ -1485,7 +2143,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "keane",
           "robbie keane"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Jermain Defoe",
@@ -1493,7 +2151,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "defoe",
           "jermain defoe"
         ],
-        "weight": 17
+        "weight": 16
       },
       {
         "label": "Glenn Hoddle",
@@ -1501,7 +2159,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "hoddle",
           "glenn hoddle"
         ],
-        "weight": 26
+        "weight": 24
       },
       {
         "label": "Teddy Sheringham",
@@ -1509,7 +2167,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "sheringham",
           "teddy sheringham"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Jurgen Klinsmann",
@@ -1517,7 +2175,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "klinsmann",
           "jurgen klinsmann"
         ],
-        "weight": 28
+        "weight": 23
       },
       {
         "label": "David Ginola",
@@ -1525,7 +2183,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ginola",
           "david ginola"
         ],
-        "weight": 30
+        "weight": 26
       },
       {
         "label": "Rafael van der Vaart",
@@ -1534,7 +2192,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rafael van der vaart",
           "vaart"
         ],
-        "weight": 27
+        "weight": 21
       },
       {
         "label": "Aaron Lennon",
@@ -1542,7 +2200,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lennon",
           "aaron lennon"
         ],
-        "weight": 29
+        "weight": 25
       },
       {
         "label": "Michael Dawson",
@@ -1558,7 +2216,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vertonghen",
           "jan vertonghen"
         ],
-        "weight": 21
+        "weight": 19
       },
       {
         "label": "Toby Alderweireld",
@@ -1566,7 +2224,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alderweireld",
           "toby alderweireld"
         ],
-        "weight": 23
+        "weight": 20
       },
       {
         "label": "Mousa Dembele",
@@ -1574,14 +2232,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dembele",
           "mousa dembele"
         ],
-        "weight": 25
+        "weight": 22
       },
       {
         "label": "Richarlison",
         "aliases": [
           "richarlison"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "James Maddison",
@@ -1589,7 +2247,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "maddison",
           "james maddison"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Yves Bissouma",
@@ -1597,15 +2255,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bissouma",
           "yves bissouma"
         ],
-        "weight": 32
+        "weight": 19
       },
       {
         "label": "Cristian Romero",
         "aliases": [
           "romero",
-          "cristian romero"
+          "cristian romero",
+          "cuti"
         ],
-        "weight": 18
+        "weight": 13
       },
       {
         "label": "Pedro Porro",
@@ -1613,7 +2272,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "porro",
           "pedro porro"
         ],
-        "weight": 33
+        "weight": 16
       },
       {
         "label": "Brennan Johnson",
@@ -1621,7 +2280,72 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "johnson",
           "brennan johnson"
         ],
-        "weight": 28
+        "weight": 17
+      },
+      {
+        "label": "Destiny Udogie",
+        "aliases": [
+          "destiny udogie",
+          "udogie"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Micky van de Ven",
+        "aliases": [
+          "micky van de ven",
+          "van de ven",
+          "ven"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Dejan Kulusevski",
+        "aliases": [
+          "dejan kulusevski",
+          "kulusevski"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Pape Matar Sarr",
+        "aliases": [
+          "pape matar sarr",
+          "sarr"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Guglielmo Vicario",
+        "aliases": [
+          "guglielmo vicario",
+          "vicario"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Dominic Solanke",
+        "aliases": [
+          "dominic solanke",
+          "solanke"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Archie Gray",
+        "aliases": [
+          "archie gray",
+          "gray"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Lucas Bergvall",
+        "aliases": [
+          "lucas bergvall",
+          "bergvall"
+        ],
+        "weight": 25
       }
     ]
   },
@@ -1659,7 +2383,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cole",
           "andy cole"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Shay Given",
@@ -1667,7 +2391,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "given",
           "shay given"
         ],
-        "weight": 22
+        "weight": 19
       },
       {
         "label": "Nolberto Solano",
@@ -1675,7 +2399,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "solano",
           "nolberto solano"
         ],
-        "weight": 24
+        "weight": 21
       },
       {
         "label": "Craig Bellamy",
@@ -1683,7 +2407,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bellamy",
           "craig bellamy"
         ],
-        "weight": 26
+        "weight": 22
       },
       {
         "label": "Michael Owen",
@@ -1699,7 +2423,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cisse",
           "papiss cisse"
         ],
-        "weight": 28
+        "weight": 24
       },
       {
         "label": "Yohan Cabaye",
@@ -1707,7 +2431,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cabaye",
           "yohan cabaye"
         ],
-        "weight": 27
+        "weight": 23
       },
       {
         "label": "Fabricio Coloccini",
@@ -1715,7 +2439,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "coloccini",
           "fabricio coloccini"
         ],
-        "weight": 30
+        "weight": 25
       },
       {
         "label": "Jonas Gutierrez",
@@ -1731,7 +2455,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "wilson",
           "callum wilson"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Allan Saint-Maximin",
@@ -1739,17 +2463,21 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "saint maximin",
           "asm",
           "allan saint-maximin",
-          "saint-maximin"
+          "saint-maximin",
+          "allan saint maximin",
+          "allan saintmaximin",
+          "maximin"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Bruno Guimaraes",
         "aliases": [
           "guimaraes",
-          "bruno guimaraes"
+          "bruno guimaraes",
+          "guimarães"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Kieran Trippier",
@@ -1765,22 +2493,23 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "isak",
           "alexander isak"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Miguel Almiron",
         "aliases": [
           "almiron",
-          "miguel almiron"
+          "miguel almiron",
+          "almirón"
         ],
-        "weight": 19
+        "weight": 15
       },
       {
         "label": "Joelinton",
         "aliases": [
           "joelinton"
         ],
-        "weight": 21
+        "weight": 15
       },
       {
         "label": "Sven Botman",
@@ -1788,7 +2517,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "botman",
           "sven botman"
         ],
-        "weight": 25
+        "weight": 16
       },
       {
         "label": "Nick Pope",
@@ -1796,7 +2525,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pope",
           "nick pope"
         ],
-        "weight": 23
+        "weight": 14
       },
       {
         "label": "Anthony Gordon",
@@ -1804,7 +2533,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gordon",
           "anthony gordon"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Hatem Ben Arfa",
@@ -1813,7 +2542,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "hatem ben arfa",
           "arfa"
         ],
-        "weight": 29
+        "weight": 26
       },
       {
         "label": "Obafemi Martins",
@@ -1821,7 +2550,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "martins",
           "obafemi martins"
         ],
-        "weight": 31
+        "weight": 27
       },
       {
         "label": "Demba Ba",
@@ -1829,15 +2558,81 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ba",
           "demba ba"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Cheick Tiote",
         "aliases": [
           "tiote",
-          "cheick tiote"
+          "cheick tiote",
+          "tioté"
         ],
-        "weight": 33
+        "weight": 28
+      },
+      {
+        "label": "Sean Longstaff",
+        "aliases": [
+          "sean longstaff",
+          "longstaff"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Jacob Murphy",
+        "aliases": [
+          "jacob murphy",
+          "murphy"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Fabian Schar",
+        "aliases": [
+          "fabian schar",
+          "schar",
+          "schär"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Dan Burn",
+        "aliases": [
+          "dan burn",
+          "burn"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Sandro Tonali",
+        "aliases": [
+          "sandro tonali",
+          "tonali"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Harvey Barnes",
+        "aliases": [
+          "harvey barnes",
+          "barnes"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Tino Livramento",
+        "aliases": [
+          "tino livramento",
+          "livramento"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Lewis Hall",
+        "aliases": [
+          "lewis hall",
+          "hall"
+        ],
+        "weight": 21
       }
     ]
   },
@@ -1851,7 +2646,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "moore",
           "bobby moore"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Paolo Di Canio",
@@ -1860,7 +2655,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "paolo di canio",
           "canio"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Frank Lampard",
@@ -1908,7 +2703,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rice",
           "declan rice"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Michail Antonio",
@@ -1924,15 +2719,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bowen",
           "jarrod bowen"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Lucas Paqueta",
         "aliases": [
           "paqueta",
-          "lucas paqueta"
+          "lucas paqueta",
+          "paquetá"
         ],
-        "weight": 17
+        "weight": 12
       },
       {
         "label": "Kurt Zouma",
@@ -1940,15 +2736,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "zouma",
           "kurt zouma"
         ],
-        "weight": 24
+        "weight": 16
       },
       {
         "label": "Tomas Soucek",
         "aliases": [
           "soucek",
-          "tomas soucek"
+          "tomas soucek",
+          "souček"
         ],
-        "weight": 19
+        "weight": 13
       },
       {
         "label": "Aaron Cresswell",
@@ -1956,7 +2753,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cresswell",
           "aaron cresswell"
         ],
-        "weight": 26
+        "weight": 20
       },
       {
         "label": "Winston Reid",
@@ -1980,7 +2777,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "payet",
           "dimitri payet"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Manuel Lanzini",
@@ -1996,7 +2793,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tevez",
           "carlos tevez"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Javier Hernandez",
@@ -2013,7 +2810,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "parker",
           "scott parker"
         ],
-        "weight": 27
+        "weight": 23
       },
       {
         "label": "Trevor Brooking",
@@ -2053,7 +2850,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "aguerd",
           "nayef aguerd"
         ],
-        "weight": 31
+        "weight": 21
       },
       {
         "label": "Emerson Palmieri",
@@ -2063,6 +2860,55 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "palmieri"
         ],
         "weight": 33
+      },
+      {
+        "label": "Mohammed Kudus",
+        "aliases": [
+          "mohammed kudus",
+          "kudus"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Alphonse Areola",
+        "aliases": [
+          "alphonse areola",
+          "areola"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Vladimir Coufal",
+        "aliases": [
+          "vladimir coufal",
+          "coufal"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Edson Alvarez",
+        "aliases": [
+          "edson alvarez",
+          "alvarez"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Crysencio Summerville",
+        "aliases": [
+          "crysencio summerville",
+          "summerville"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Niclas Fullkrug",
+        "aliases": [
+          "niclas fullkrug",
+          "fullkrug",
+          "füllkrug"
+        ],
+        "weight": 18
       }
     ]
   },
@@ -2100,7 +2946,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "milner",
           "james milner"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Gabriel Agbonlahor",
@@ -2124,7 +2970,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "young",
           "ashley young"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "John Carew",
@@ -2140,7 +2986,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "angel",
           "juan pablo angel"
         ],
-        "weight": 30
+        "weight": 25
       },
       {
         "label": "Jack Grealish",
@@ -2156,7 +3002,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "watkins",
           "ollie watkins"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Emiliano Martinez",
@@ -2165,7 +3011,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dibu",
           "emiliano martinez"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "John McGinn",
@@ -2173,7 +3019,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mcginn",
           "john mcginn"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Douglas Luiz",
@@ -2189,7 +3035,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mings",
           "tyrone mings"
         ],
-        "weight": 24
+        "weight": 21
       },
       {
         "label": "Ezri Konsa",
@@ -2197,7 +3043,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "konsa",
           "ezri konsa"
         ],
-        "weight": 25
+        "weight": 18
       },
       {
         "label": "Boubacar Kamara",
@@ -2205,7 +3051,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kamara",
           "boubacar kamara"
         ],
-        "weight": 23
+        "weight": 17
       },
       {
         "label": "Leon Bailey",
@@ -2213,7 +3059,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bailey",
           "leon bailey"
         ],
-        "weight": 21
+        "weight": 18
       },
       {
         "label": "Moussa Diaby",
@@ -2229,7 +3075,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tielemans",
           "youri tielemans"
         ],
-        "weight": 19
+        "weight": 14
       },
       {
         "label": "Pau Torres",
@@ -2238,7 +3084,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pau torres",
           "torres"
         ],
-        "weight": 26
+        "weight": 17
       },
       {
         "label": "Christian Dailly",
@@ -2287,6 +3133,38 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "dean smith"
         ],
         "weight": 40
+      },
+      {
+        "label": "Morgan Rogers",
+        "aliases": [
+          "morgan rogers",
+          "rogers"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Amadou Onana",
+        "aliases": [
+          "amadou onana",
+          "onana"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Lucas Digne",
+        "aliases": [
+          "lucas digne",
+          "digne"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Jacob Ramsey",
+        "aliases": [
+          "jacob ramsey",
+          "ramsey"
+        ],
+        "weight": 20
       }
     ]
   },
@@ -2308,7 +3186,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mahrez",
           "riyad mahrez"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "N'Golo Kante",
@@ -2324,7 +3202,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "morgan",
           "wes morgan"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Kasper Schmeichel",
@@ -2340,7 +3218,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "okazaki",
           "shinji okazaki"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Christian Fuchs",
@@ -2372,7 +3250,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "maguire",
           "harry maguire"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Wilfred Ndidi",
@@ -2380,7 +3258,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ndidi",
           "wilfred ndidi"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "James Maddison",
@@ -2396,7 +3274,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "barnes",
           "harvey barnes"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Youri Tielemans",
@@ -2404,7 +3282,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tielemans",
           "youri tielemans"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Andy King",
@@ -2452,7 +3330,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "chilwell",
           "ben chilwell"
         ],
-        "weight": 21
+        "weight": 17
       },
       {
         "label": "Ricardo Pereira",
@@ -2461,7 +3339,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ricardo pereira",
           "pereira"
         ],
-        "weight": 23
+        "weight": 18
       },
       {
         "label": "Kelechi Iheanacho",
@@ -2469,7 +3347,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "iheanacho",
           "kelechi iheanacho"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Patson Daka",
@@ -2477,7 +3355,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "daka",
           "patson daka"
         ],
-        "weight": 29
+        "weight": 22
       },
       {
         "label": "Timothy Castagne",
@@ -2502,6 +3380,22 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "jonny evans"
         ],
         "weight": 18
+      },
+      {
+        "label": "Stephy Mavididi",
+        "aliases": [
+          "stephy mavididi",
+          "mavididi"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Abdul Fatawu",
+        "aliases": [
+          "abdul fatawu",
+          "fatawu"
+        ],
+        "weight": 25
       }
     ]
   },
@@ -2516,7 +3410,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "matt le tissier",
           "tissier"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Alan Shearer",
@@ -2524,7 +3418,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "shearer",
           "alan shearer"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Theo Walcott",
@@ -2532,7 +3426,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "walcott",
           "theo walcott"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Gareth Bale",
@@ -2540,7 +3434,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bale",
           "gareth bale"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Virgil van Dijk",
@@ -2550,7 +3444,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "virgil van dijk",
           "dijk"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Sadio Mane",
@@ -2558,7 +3452,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mane",
           "sadio mane"
         ],
-        "weight": 13
+        "weight": 11
       },
       {
         "label": "Adam Lallana",
@@ -2566,7 +3460,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lallana",
           "adam lallana"
         ],
-        "weight": 15
+        "weight": 12
       },
       {
         "label": "Rickie Lambert",
@@ -2574,7 +3468,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lambert",
           "rickie lambert"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Jay Rodriguez",
@@ -2590,9 +3484,11 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ward prowse",
           "jwp",
           "james ward-prowse",
-          "ward-prowse"
+          "ward-prowse",
+          "james ward prowse",
+          "james wardprowse"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Nathan Redmond",
@@ -2606,9 +3502,12 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Pierre-Emile Hojbjerg",
         "aliases": [
           "hojbjerg",
-          "pierre-emile hojbjerg"
+          "pierre-emile hojbjerg",
+          "højbjerg",
+          "pierre emile hojbjerg",
+          "pierreemile hojbjerg"
         ],
-        "weight": 20
+        "weight": 17
       },
       {
         "label": "Dusan Tadic",
@@ -2616,7 +3515,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tadic",
           "dusan tadic"
         ],
-        "weight": 19
+        "weight": 15
       },
       {
         "label": "Maya Yoshida",
@@ -2624,7 +3523,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yoshida",
           "maya yoshida"
         ],
-        "weight": 28
+        "weight": 22
       },
       {
         "label": "Fraser Forster",
@@ -2632,7 +3531,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "forster",
           "fraser forster"
         ],
-        "weight": 26
+        "weight": 20
       },
       {
         "label": "Jose Fonte",
@@ -2640,7 +3539,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "fonte",
           "jose fonte"
         ],
-        "weight": 25
+        "weight": 18
       },
       {
         "label": "Oriol Romeu",
@@ -2656,7 +3555,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ings",
           "danny ings"
         ],
-        "weight": 17
+        "weight": 16
       },
       {
         "label": "Che Adams",
@@ -2664,7 +3563,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "adams",
           "che adams"
         ],
-        "weight": 21
+        "weight": 19
       },
       {
         "label": "Kyle Walker-Peters",
@@ -2705,9 +3604,11 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "oxlade chamberlain",
           "ox",
           "alex oxlade-chamberlain",
-          "oxlade-chamberlain"
+          "oxlade-chamberlain",
+          "alex oxlade chamberlain",
+          "alex oxladechamberlain"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Wayne Bridge",
@@ -2740,6 +3641,22 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "james beattie"
         ],
         "weight": 32
+      },
+      {
+        "label": "Tyler Dibling",
+        "aliases": [
+          "tyler dibling",
+          "dibling"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Flynn Downes",
+        "aliases": [
+          "flynn downes",
+          "downes"
+        ],
+        "weight": 23
       }
     ]
   },
@@ -2761,7 +3678,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "benteke",
           "christian benteke"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Yannick Bolasie",
@@ -2801,7 +3718,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "eze",
           "eberechi eze"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Michael Olise",
@@ -2809,15 +3726,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "olise",
           "michael olise"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Marc Guehi",
         "aliases": [
           "guehi",
-          "marc guehi"
+          "marc guehi",
+          "guéhi"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Joachim Andersen",
@@ -2825,7 +3743,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "andersen",
           "joachim andersen"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Jordan Ayew",
@@ -2833,7 +3751,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ayew",
           "jordan ayew"
         ],
-        "weight": 19
+        "weight": 15
       },
       {
         "label": "Jeffrey Schlupp",
@@ -2865,7 +3783,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vieira",
           "patrick vieira"
         ],
-        "weight": 28
+        "weight": 22
       },
       {
         "label": "Clinton Morrison",
@@ -2873,7 +3791,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "morrison",
           "clinton morrison"
         ],
-        "weight": 32
+        "weight": 26
       },
       {
         "label": "Andrew Johnson",
@@ -2937,7 +3855,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ward",
           "joel ward"
         ],
-        "weight": 26
+        "weight": 24
       },
       {
         "label": "Vicente Guaita",
@@ -2962,6 +3880,57 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cheick doucoure"
         ],
         "weight": 22
+      },
+      {
+        "label": "Jean-Philippe Mateta",
+        "aliases": [
+          "jean-philippe mateta",
+          "mateta",
+          "jean philippe mateta",
+          "jeanphilippe mateta"
+        ],
+        "weight": 13
+      },
+      {
+        "label": "Jefferson Lerma",
+        "aliases": [
+          "jefferson lerma",
+          "lerma"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Tyrick Mitchell",
+        "aliases": [
+          "tyrick mitchell",
+          "mitchell"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Daniel Munoz",
+        "aliases": [
+          "daniel munoz",
+          "munoz",
+          "muñoz"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Adam Wharton",
+        "aliases": [
+          "adam wharton",
+          "wharton"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Dean Henderson",
+        "aliases": [
+          "dean henderson",
+          "henderson"
+        ],
+        "weight": 16
       }
     ]
   },
@@ -2983,7 +3952,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "zamora",
           "bobby zamora"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Danny Murphy",
@@ -2991,7 +3960,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "murphy",
           "danny murphy"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Brede Hangeland",
@@ -3021,7 +3990,8 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Aleksandar Mitrovic",
         "aliases": [
           "mitrovic",
-          "aleksandar mitrovic"
+          "aleksandar mitrovic",
+          "mitrović"
         ],
         "weight": 10
       },
@@ -3031,7 +4001,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cairney",
           "tom cairney"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Harry Wilson",
@@ -3039,7 +4009,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "wilson",
           "harry wilson"
         ],
-        "weight": 21
+        "weight": 15
       },
       {
         "label": "Andreas Pereira",
@@ -3047,7 +4017,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pereira",
           "andreas pereira"
         ],
-        "weight": 23
+        "weight": 14
       },
       {
         "label": "Tim Ream",
@@ -3055,7 +4025,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ream",
           "tim ream"
         ],
-        "weight": 26
+        "weight": 20
       },
       {
         "label": "Antonee Robinson",
@@ -3063,7 +4033,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "robinson",
           "antonee robinson"
         ],
-        "weight": 17
+        "weight": 13
       },
       {
         "label": "Joao Palhinha",
@@ -3071,7 +4041,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "palhinha",
           "joao palhinha"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Bernd Leno",
@@ -3079,22 +4049,23 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "leno",
           "bernd leno"
         ],
-        "weight": 18
+        "weight": 12
       },
       {
         "label": "Raul Jimenez",
         "aliases": [
           "jimenez",
-          "raul jimenez"
+          "raul jimenez",
+          "jiménez"
         ],
-        "weight": 20
+        "weight": 14
       },
       {
         "label": "Willian",
         "aliases": [
           "willian"
         ],
-        "weight": 22
+        "weight": 17
       },
       {
         "label": "Steve Finnan",
@@ -3111,7 +4082,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "edwin van der sar",
           "sar"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Luis Boa Morte",
@@ -3185,6 +4156,40 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bryan ruiz"
         ],
         "weight": 32
+      },
+      {
+        "label": "Alex Iwobi",
+        "aliases": [
+          "alex iwobi",
+          "iwobi"
+        ],
+        "weight": 12
+      },
+      {
+        "label": "Calvin Bassey",
+        "aliases": [
+          "calvin bassey",
+          "bassey"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Kenny Tete",
+        "aliases": [
+          "kenny tete",
+          "tete"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Emile Smith Rowe",
+        "aliases": [
+          "emile smith rowe",
+          "smith rowe",
+          "esr",
+          "rowe"
+        ],
+        "weight": 15
       }
     ]
   },
@@ -3204,7 +4209,8 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Pascal Gross",
         "aliases": [
           "gross",
-          "pascal gross"
+          "pascal gross",
+          "groß"
         ],
         "weight": 12
       },
@@ -3222,7 +4228,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "maupay",
           "neal maupay"
         ],
-        "weight": 20
+        "weight": 19
       },
       {
         "label": "Leandro Trossard",
@@ -3230,7 +4236,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "trossard",
           "leandro trossard"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Yves Bissouma",
@@ -3238,7 +4244,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bissouma",
           "yves bissouma"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Moises Caicedo",
@@ -3246,7 +4252,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "caicedo",
           "moises caicedo"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Alexis Mac Allister",
@@ -3263,7 +4269,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mitoma",
           "kaoru mitoma"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Evan Ferguson",
@@ -3271,7 +4277,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ferguson",
           "evan ferguson"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Danny Welbeck",
@@ -3279,7 +4285,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "welbeck",
           "danny welbeck"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Adam Webster",
@@ -3287,7 +4293,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "webster",
           "adam webster"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Robert Sanchez",
@@ -3303,15 +4309,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "joao pedro",
           "pedro"
         ],
-        "weight": 16
+        "weight": 13
       },
       {
         "label": "Pervis Estupinan",
         "aliases": [
           "estupinan",
-          "pervis estupinan"
+          "pervis estupinan",
+          "estupiñán"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Adam Lallana",
@@ -3319,7 +4326,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lallana",
           "adam lallana"
         ],
-        "weight": 21
+        "weight": 18
       },
       {
         "label": "Glenn Murray",
@@ -3393,6 +4400,46 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mathew ryan"
         ],
         "weight": 25
+      },
+      {
+        "label": "Bart Verbruggen",
+        "aliases": [
+          "bart verbruggen",
+          "verbruggen"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Simon Adingra",
+        "aliases": [
+          "simon adingra",
+          "adingra"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Carlos Baleba",
+        "aliases": [
+          "carlos baleba",
+          "baleba"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Georginio Rutter",
+        "aliases": [
+          "georginio rutter",
+          "rutter"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Yankuba Minteh",
+        "aliases": [
+          "yankuba minteh",
+          "minteh"
+        ],
+        "weight": 22
       }
     ]
   },
@@ -3431,7 +4478,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "moutinho",
           "joao moutinho"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Rui Patricio",
@@ -3439,7 +4486,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "patricio",
           "rui patricio"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Diogo Jota",
@@ -3447,7 +4494,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "jota",
           "diogo jota"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Pedro Neto",
@@ -3455,7 +4502,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "neto",
           "pedro neto"
         ],
-        "weight": 15
+        "weight": 12
       },
       {
         "label": "Matheus Cunha",
@@ -3463,7 +4510,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cunha",
           "matheus cunha"
         ],
-        "weight": 17
+        "weight": 10
       },
       {
         "label": "Max Kilman",
@@ -3471,7 +4518,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kilman",
           "max kilman"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Conor Coady",
@@ -3479,7 +4526,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "coady",
           "conor coady"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Willy Boly",
@@ -3487,7 +4534,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "boly",
           "willy boly"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Romain Saiss",
@@ -3511,16 +4558,19 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "podence",
           "daniel podence"
         ],
-        "weight": 22
+        "weight": 18
       },
       {
         "label": "Hwang Hee-chan",
         "aliases": [
           "hwang",
           "hwang hee-chan",
-          "hee-chan"
+          "hee-chan",
+          "hee chan",
+          "hwang hee chan",
+          "hwang heechan"
         ],
-        "weight": 19
+        "weight": 13
       },
       {
         "label": "Nelson Semedo",
@@ -3528,15 +4578,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "semedo",
           "nelson semedo"
         ],
-        "weight": 21
+        "weight": 15
       },
       {
         "label": "Jose Sa",
         "aliases": [
           "sa",
-          "jose sa"
+          "jose sa",
+          "josé sá"
         ],
-        "weight": 23
+        "weight": 14
       },
       {
         "label": "Steve Bull",
@@ -3544,7 +4595,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bull",
           "steve bull"
         ],
-        "weight": 25
+        "weight": 22
       },
       {
         "label": "Robbie Keane",
@@ -3619,6 +4670,58 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "denis irwin"
         ],
         "weight": 28
+      },
+      {
+        "label": "Mario Lemina",
+        "aliases": [
+          "mario lemina",
+          "lemina"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Joao Gomes",
+        "aliases": [
+          "joao gomes",
+          "gomes"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Rayan Ait-Nouri",
+        "aliases": [
+          "rayan ait-nouri",
+          "ait nouri",
+          "rayan ait nouri",
+          "rayan aitnouri",
+          "ait-nouri"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Jorgen Strand Larsen",
+        "aliases": [
+          "jorgen strand larsen",
+          "strand larsen",
+          "larsen"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Pablo Sarabia",
+        "aliases": [
+          "pablo sarabia",
+          "sarabia"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Tommy Doyle",
+        "aliases": [
+          "tommy doyle",
+          "doyle"
+        ],
+        "weight": 23
       }
     ]
   },
@@ -3632,7 +4735,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bremner",
           "billy bremner"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Johnny Giles",
@@ -3656,7 +4759,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "radebe",
           "lucas radebe"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Harry Kewell",
@@ -3664,7 +4767,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kewell",
           "harry kewell"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Mark Viduka",
@@ -3672,7 +4775,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "viduka",
           "mark viduka"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Alan Smith",
@@ -3680,7 +4783,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "smith",
           "alan smith"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Rio Ferdinand",
@@ -3719,7 +4822,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "aliases": [
           "raphinha"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Jack Harrison",
@@ -3727,7 +4830,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "harrison",
           "jack harrison"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Luke Ayling",
@@ -3751,7 +4854,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "meslier",
           "illan meslier"
         ],
-        "weight": 23
+        "weight": 15
       },
       {
         "label": "Crysencio Summerville",
@@ -3759,7 +4862,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "summerville",
           "crysencio summerville"
         ],
-        "weight": 27
+        "weight": 13
       },
       {
         "label": "Georginio Rutter",
@@ -3767,7 +4870,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rutter",
           "georginio rutter"
         ],
-        "weight": 28
+        "weight": 16
       },
       {
         "label": "Wilfried Gnonto",
@@ -3775,7 +4878,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gnonto",
           "wilfried gnonto"
         ],
-        "weight": 29
+        "weight": 17
       },
       {
         "label": "Jermaine Beckford",
@@ -3783,7 +4886,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "beckford",
           "jermaine beckford"
         ],
-        "weight": 30
+        "weight": 24
       },
       {
         "label": "Luciano Becchio",
@@ -3831,7 +4934,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yeboah",
           "tony yeboah"
         ],
-        "weight": 27
+        "weight": 22
       },
       {
         "label": "Lee Bowyer",
@@ -3839,7 +4942,56 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bowyer",
           "lee bowyer"
         ],
-        "weight": 28
+        "weight": 23
+      },
+      {
+        "label": "Ethan Ampadu",
+        "aliases": [
+          "ethan ampadu",
+          "ampadu"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Junior Firpo",
+        "aliases": [
+          "junior firpo",
+          "firpo"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Pascal Struijk",
+        "aliases": [
+          "pascal struijk",
+          "struijk"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Brenden Aaronson",
+        "aliases": [
+          "brenden aaronson",
+          "aaronson"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Joel Piroe",
+        "aliases": [
+          "joel piroe",
+          "piroe",
+          "piroé"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Manor Solomon",
+        "aliases": [
+          "manor solomon",
+          "solomon"
+        ],
+        "weight": 19
       }
     ]
   },
@@ -3861,7 +5013,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "francis",
           "trevor francis"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "John Robertson",
@@ -3877,7 +5029,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "shilton",
           "peter shilton"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Des Walker",
@@ -3885,7 +5037,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "walker",
           "des walker"
         ],
-        "weight": 22
+        "weight": 19
       },
       {
         "label": "Stan Collymore",
@@ -3893,7 +5045,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "collymore",
           "stan collymore"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Steve Stone",
@@ -3933,7 +5085,10 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "aliases": [
           "gibbs white",
           "morgan gibbs-white",
-          "gibbs-white"
+          "gibbs-white",
+          "morgan gibbs white",
+          "morgan gibbswhite",
+          "gibbswhite"
         ],
         "weight": 10
       },
@@ -3943,7 +5098,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "awoniyi",
           "taiwo awoniyi"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Chris Wood",
@@ -3951,14 +5106,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "wood",
           "chris wood"
         ],
-        "weight": 18
+        "weight": 12
       },
       {
         "label": "Murillo",
         "aliases": [
           "murillo"
         ],
-        "weight": 22
+        "weight": 15
       },
       {
         "label": "Neco Williams",
@@ -3966,7 +5121,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "williams",
           "neco williams"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Orel Mangala",
@@ -3974,7 +5129,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mangala",
           "orel mangala"
         ],
-        "weight": 28
+        "weight": 20
       },
       {
         "label": "Renan Lodi",
@@ -3990,7 +5145,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "boly",
           "willy boly"
         ],
-        "weight": 25
+        "weight": 20
       },
       {
         "label": "Joe Worrall",
@@ -3998,7 +5153,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "worrall",
           "joe worrall"
         ],
-        "weight": 27
+        "weight": 22
       },
       {
         "label": "Ryan Yates",
@@ -4006,24 +5161,28 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yates",
           "ryan yates"
         ],
-        "weight": 24
+        "weight": 18
       },
       {
         "label": "Callum Hudson-Odoi",
         "aliases": [
           "hudson odoi",
           "callum hudson-odoi",
-          "hudson-odoi"
+          "hudson-odoi",
+          "callum hudson odoi",
+          "callum hudsonodoi",
+          "hudsonodoi"
         ],
-        "weight": 19
+        "weight": 14
       },
       {
         "label": "Ibrahim Sangare",
         "aliases": [
           "sangare",
-          "ibrahim sangare"
+          "ibrahim sangare",
+          "sangaré"
         ],
-        "weight": 26
+        "weight": 18
       },
       {
         "label": "Anthony Elanga",
@@ -4031,14 +5190,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "elanga",
           "anthony elanga"
         ],
-        "weight": 17
+        "weight": 13
       },
       {
         "label": "Danilo",
         "aliases": [
           "danilo"
         ],
-        "weight": 30
+        "weight": 19
       },
       {
         "label": "Nigel Clough",
@@ -4063,6 +5222,38 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lars bohinen"
         ],
         "weight": 36
+      },
+      {
+        "label": "Matz Sels",
+        "aliases": [
+          "matz sels",
+          "sels"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Nikola Milenkovic",
+        "aliases": [
+          "nikola milenkovic",
+          "milenkovic"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Elliot Anderson",
+        "aliases": [
+          "elliot anderson",
+          "anderson"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Jota Silva",
+        "aliases": [
+          "jota silva",
+          "silva"
+        ],
+        "weight": 23
       }
     ]
   },
@@ -4094,15 +5285,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "r9",
           "ronaldo"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Raul",
         "aliases": [
           "raul gonzalez",
-          "raul"
+          "raul",
+          "raúl"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Iker Casillas",
@@ -4110,7 +5302,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "casillas",
           "iker casillas"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Sergio Ramos",
@@ -4124,7 +5316,8 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Luka Modric",
         "aliases": [
           "modric",
-          "luka modric"
+          "luka modric",
+          "modrić"
         ],
         "weight": 11
       },
@@ -4142,7 +5335,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kroos",
           "toni kroos"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Gareth Bale",
@@ -4150,7 +5343,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bale",
           "gareth bale"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Kaká",
@@ -4158,7 +5351,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kaka",
           "kaká"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "David Beckham",
@@ -4166,7 +5359,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "beckham",
           "david beckham"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Luis Figo",
@@ -4174,7 +5367,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "figo",
           "luis figo"
         ],
-        "weight": 19
+        "weight": 17
       },
       {
         "label": "Roberto Carlos",
@@ -4182,7 +5375,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "roberto carlos",
           "carlos"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Fernando Hierro",
@@ -4198,9 +5391,11 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vinicius",
           "vini jr",
           "vinicius junior",
-          "junior"
+          "junior",
+          "vini",
+          "vinicius jr"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Jude Bellingham",
@@ -4208,7 +5403,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bellingham",
           "jude bellingham"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Thibaut Courtois",
@@ -4216,7 +5411,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "courtois",
           "thibaut courtois"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Federico Valverde",
@@ -4224,14 +5419,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "valverde",
           "federico valverde"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Rodrygo",
         "aliases": [
           "rodrygo"
         ],
-        "weight": 20
+        "weight": 14
       },
       {
         "label": "Xabi Alonso",
@@ -4239,7 +5434,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alonso",
           "xabi alonso"
         ],
-        "weight": 22
+        "weight": 18
       },
       {
         "label": "Angel Di Maria",
@@ -4248,15 +5443,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "angel di maria",
           "maria"
         ],
-        "weight": 21
+        "weight": 17
       },
       {
         "label": "Mesut Ozil",
         "aliases": [
           "ozil",
-          "mesut ozil"
+          "mesut ozil",
+          "özil"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Michael Owen",
@@ -4264,7 +5460,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "owen",
           "michael owen"
         ],
-        "weight": 26
+        "weight": 22
       },
       {
         "label": "Ruud van Nistelrooy",
@@ -4273,13 +5469,141 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "ruud van nistelrooy",
           "nistelrooy"
         ],
-        "weight": 25
+        "weight": 21
       },
       {
         "label": "Claude Makelele",
         "aliases": [
           "makelele",
           "claude makelele"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Kylian Mbappe",
+        "aliases": [
+          "kylian mbappe",
+          "mbappe",
+          "mbappé"
+        ],
+        "weight": 8
+      },
+      {
+        "label": "Antonio Rudiger",
+        "aliases": [
+          "antonio rudiger",
+          "rudiger",
+          "rüdiger"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Eduardo Camavinga",
+        "aliases": [
+          "eduardo camavinga",
+          "camavinga"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Aurelien Tchouameni",
+        "aliases": [
+          "aurelien tchouameni",
+          "tchouameni",
+          "aurélien tchouameni"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Dani Carvajal",
+        "aliases": [
+          "dani carvajal",
+          "carvajal"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Ferland Mendy",
+        "aliases": [
+          "ferland mendy",
+          "mendy"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Brahim Diaz",
+        "aliases": [
+          "brahim diaz",
+          "brahim",
+          "diaz"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Arda Guler",
+        "aliases": [
+          "arda guler",
+          "guler",
+          "arda güler"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Endrick",
+        "aliases": [
+          "endrick"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Fabio Cannavaro",
+        "aliases": [
+          "fabio cannavaro",
+          "cannavaro"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Pepe",
+        "aliases": [
+          "pepe"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Marcelo",
+        "aliases": [
+          "marcelo"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Casemiro",
+        "aliases": [
+          "casemiro"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Isco",
+        "aliases": [
+          "isco"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Asensio",
+        "aliases": [
+          "asensio",
+          "marco asensio"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Nacho",
+        "aliases": [
+          "nacho",
+          "nacho fernandez"
         ],
         "weight": 27
       }
@@ -4326,7 +5650,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cruyff",
           "johan cruyff"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Carles Puyol",
@@ -4334,15 +5658,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "puyol",
           "carles puyol"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Gerard Pique",
         "aliases": [
           "pique",
-          "gerard pique"
+          "gerard pique",
+          "piqué"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Sergio Busquets",
@@ -4350,7 +5675,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "busquets",
           "sergio busquets"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Neymar",
@@ -4358,13 +5683,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "neymar jr",
           "neymar"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Luis Suarez",
         "aliases": [
           "suarez",
-          "luis suarez"
+          "luis suarez",
+          "suárez"
         ],
         "weight": 12
       },
@@ -4375,14 +5701,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "samuel eto'o",
           "eto'o"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Rivaldo",
         "aliases": [
           "rivaldo"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Thierry Henry",
@@ -4390,30 +5716,31 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "henry",
           "thierry henry"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Zlatan Ibrahimovic",
         "aliases": [
           "ibrahimovic",
           "zlatan",
-          "zlatan ibrahimovic"
+          "zlatan ibrahimovic",
+          "ibra"
         ],
-        "weight": 19
+        "weight": 17
       },
       {
         "label": "Pedri",
         "aliases": [
           "pedri"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Gavi",
         "aliases": [
           "gavi"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Robert Lewandowski",
@@ -4421,16 +5748,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lewandowski",
           "robert lewandowski"
         ],
-        "weight": 14
+        "weight": 11
       },
       {
         "label": "Frenkie de Jong",
         "aliases": [
           "de jong",
           "frenkie de jong",
-          "jong"
+          "jong",
+          "frenkie"
         ],
-        "weight": 20
+        "weight": 15
       },
       {
         "label": "Jordi Alba",
@@ -4438,7 +5766,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alba",
           "jordi alba"
         ],
-        "weight": 21
+        "weight": 18
       },
       {
         "label": "Dani Alves",
@@ -4446,24 +5774,28 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alves",
           "dani alves"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Victor Valdes",
         "aliases": [
           "valdes",
-          "victor valdes"
+          "victor valdes",
+          "valdés"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "Marc-Andre ter Stegen",
         "aliases": [
           "ter stegen",
           "marc-andre ter stegen",
-          "stegen"
+          "stegen",
+          "terstegen",
+          "marc andre ter stegen",
+          "marcandre ter stegen"
         ],
-        "weight": 17
+        "weight": 13
       },
       {
         "label": "Cesc Fabregas",
@@ -4471,7 +5803,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "fabregas",
           "cesc fabregas"
         ],
-        "weight": 23
+        "weight": 19
       },
       {
         "label": "Alexis Sanchez",
@@ -4480,7 +5812,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alexis sanchez",
           "sanchez"
         ],
-        "weight": 25
+        "weight": 21
       },
       {
         "label": "Yaya Toure",
@@ -4488,6 +5820,126 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "yaya",
           "yaya toure",
           "toure"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Lamine Yamal",
+        "aliases": [
+          "lamine yamal",
+          "yamal"
+        ],
+        "weight": 10
+      },
+      {
+        "label": "Raphinha",
+        "aliases": [
+          "raphinha"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Ronald Araujo",
+        "aliases": [
+          "ronald araujo",
+          "araujo",
+          "araújo"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Jules Kounde",
+        "aliases": [
+          "jules kounde",
+          "kounde",
+          "koundé"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Pau Cubarsi",
+        "aliases": [
+          "pau cubarsi",
+          "cubarsi",
+          "cubarsí"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Fermin Lopez",
+        "aliases": [
+          "fermin lopez",
+          "fermin",
+          "fermín",
+          "lopez"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Dani Olmo",
+        "aliases": [
+          "dani olmo",
+          "olmo"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Ferran Torres",
+        "aliases": [
+          "ferran torres",
+          "ferran",
+          "torres"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Ivan Rakitic",
+        "aliases": [
+          "ivan rakitic",
+          "rakitic",
+          "rakitić"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Arturo Vidal",
+        "aliases": [
+          "arturo vidal",
+          "vidal"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Philippe Coutinho",
+        "aliases": [
+          "philippe coutinho",
+          "coutinho"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Ousmane Dembele",
+        "aliases": [
+          "ousmane dembele",
+          "dembele",
+          "dembélé"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Ansu Fati",
+        "aliases": [
+          "ansu fati",
+          "ansu",
+          "fati"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Sergi Roberto",
+        "aliases": [
+          "sergi roberto",
+          "roberto"
         ],
         "weight": 26
       }
@@ -4504,7 +5956,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "müller",
           "thomas muller"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Robert Lewandowski",
@@ -4544,7 +5996,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "schweinsteiger",
           "bastian schweinsteiger"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Philipp Lahm",
@@ -4560,23 +6012,25 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kahn",
           "oliver kahn"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Gerd Muller",
         "aliases": [
           "gerd muller",
-          "muller"
+          "muller",
+          "gerd müller"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Franz Beckenbauer",
         "aliases": [
           "beckenbauer",
-          "franz beckenbauer"
+          "franz beckenbauer",
+          "kaiser"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Lothar Matthaus",
@@ -4584,7 +6038,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "matthaus",
           "lothar matthaus"
         ],
-        "weight": 22
+        "weight": 17
       },
       {
         "label": "Harry Kane",
@@ -4600,7 +6054,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "kimmich",
           "joshua kimmich"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Jamal Musiala",
@@ -4608,7 +6062,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "musiala",
           "jamal musiala"
         ],
-        "weight": 14
+        "weight": 10
       },
       {
         "label": "Alphonso Davies",
@@ -4616,7 +6070,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "davies",
           "alphonso davies"
         ],
-        "weight": 16
+        "weight": 14
       },
       {
         "label": "Kingsley Coman",
@@ -4624,7 +6078,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "coman",
           "kingsley coman"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Serge Gnabry",
@@ -4632,15 +6086,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gnabry",
           "serge gnabry"
         ],
-        "weight": 17
+        "weight": 16
       },
       {
         "label": "Leroy Sane",
         "aliases": [
           "sane",
-          "leroy sane"
+          "leroy sane",
+          "sané"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "David Alaba",
@@ -4648,7 +6103,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alaba",
           "david alaba"
         ],
-        "weight": 19
+        "weight": 18
       },
       {
         "label": "Xabi Alonso",
@@ -4656,14 +6111,15 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "alonso",
           "xabi alonso"
         ],
-        "weight": 21
+        "weight": 20
       },
       {
         "label": "Lucio",
         "aliases": [
-          "lucio"
+          "lucio",
+          "lúcio"
         ],
-        "weight": 28
+        "weight": 26
       },
       {
         "label": "Claudio Pizarro",
@@ -4671,7 +6127,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pizarro",
           "claudio pizarro"
         ],
-        "weight": 26
+        "weight": 24
       },
       {
         "label": "Mario Gomez",
@@ -4679,7 +6135,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gomez",
           "mario gomez"
         ],
-        "weight": 24
+        "weight": 22
       },
       {
         "label": "Ivica Olic",
@@ -4687,7 +6143,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "olic",
           "ivica olic"
         ],
-        "weight": 32
+        "weight": 30
       },
       {
         "label": "Hasan Salihamidzic",
@@ -4695,7 +6151,113 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "salihamidzic",
           "hasan salihamidzic"
         ],
-        "weight": 34
+        "weight": 32
+      },
+      {
+        "label": "Kim Min-jae",
+        "aliases": [
+          "kim min-jae",
+          "kim min jae",
+          "kim",
+          "kim minjae",
+          "min-jae",
+          "jae"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Dayot Upamecano",
+        "aliases": [
+          "dayot upamecano",
+          "upamecano"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Matthijs de Ligt",
+        "aliases": [
+          "matthijs de ligt",
+          "de ligt",
+          "ligt"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Leon Goretzka",
+        "aliases": [
+          "leon goretzka",
+          "goretzka"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Eric Maxim Choupo-Moting",
+        "aliases": [
+          "eric maxim choupo-moting",
+          "choupo moting",
+          "choupo-moting",
+          "eric maxim choupo moting",
+          "eric maxim choupomoting",
+          "choupomoting",
+          "moting"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Noussair Mazraoui",
+        "aliases": [
+          "noussair mazraoui",
+          "mazraoui"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Konrad Laimer",
+        "aliases": [
+          "konrad laimer",
+          "laimer"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Aleksandar Pavlovic",
+        "aliases": [
+          "aleksandar pavlovic",
+          "pavlovic"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Michael Olise",
+        "aliases": [
+          "michael olise",
+          "olise"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Joao Palhinha",
+        "aliases": [
+          "joao palhinha",
+          "palhinha"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Sacha Boey",
+        "aliases": [
+          "sacha boey",
+          "boey"
+        ],
+        "weight": 27
+      },
+      {
+        "label": "Sven Ulreich",
+        "aliases": [
+          "sven ulreich",
+          "ulreich"
+        ],
+        "weight": 29
       }
     ]
   },
@@ -4708,7 +6270,8 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "aliases": [
           "del piero",
           "alessandro del piero",
-          "piero"
+          "piero",
+          "pinturicchio"
         ],
         "weight": 10
       },
@@ -4724,9 +6287,10 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Pavel Nedved",
         "aliases": [
           "nedved",
-          "pavel nedved"
+          "pavel nedved",
+          "nedvěd"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Zinedine Zidane",
@@ -4734,7 +6298,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "zidane",
           "zinedine zidane"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Michel Platini",
@@ -4742,7 +6306,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "platini",
           "michel platini"
         ],
-        "weight": 18
+        "weight": 17
       },
       {
         "label": "Andrea Pirlo",
@@ -4758,7 +6322,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "chiellini",
           "giorgio chiellini"
         ],
-        "weight": 13
+        "weight": 11
       },
       {
         "label": "Leonardo Bonucci",
@@ -4766,15 +6330,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bonucci",
           "leonardo bonucci"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Paulo Dybala",
         "aliases": [
           "dybala",
-          "paulo dybala"
+          "paulo dybala",
+          "joya"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Cristiano Ronaldo",
@@ -4791,7 +6356,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tevez",
           "carlos tevez"
         ],
-        "weight": 20
+        "weight": 16
       },
       {
         "label": "Paul Pogba",
@@ -4799,7 +6364,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pogba",
           "paul pogba"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Arturo Vidal",
@@ -4807,7 +6372,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vidal",
           "arturo vidal"
         ],
-        "weight": 22
+        "weight": 18
       },
       {
         "label": "Claudio Marchisio",
@@ -4815,7 +6380,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "marchisio",
           "claudio marchisio"
         ],
-        "weight": 24
+        "weight": 20
       },
       {
         "label": "David Trezeguet",
@@ -4823,7 +6388,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "trezeguet",
           "david trezeguet"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Alessandro Birindelli",
@@ -4831,7 +6396,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "birindelli",
           "alessandro birindelli"
         ],
-        "weight": 36
+        "weight": 32
       },
       {
         "label": "Federico Chiesa",
@@ -4839,15 +6404,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "chiesa",
           "federico chiesa"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Dusan Vlahovic",
         "aliases": [
           "vlahovic",
-          "dusan vlahovic"
+          "dusan vlahovic",
+          "dusan vlahović"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Weston McKennie",
@@ -4855,7 +6421,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "mckennie",
           "weston mckennie"
         ],
-        "weight": 28
+        "weight": 20
       },
       {
         "label": "Adrien Rabiot",
@@ -4863,7 +6429,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rabiot",
           "adrien rabiot"
         ],
-        "weight": 23
+        "weight": 19
       },
       {
         "label": "Juan Cuadrado",
@@ -4871,7 +6437,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cuadrado",
           "juan cuadrado"
         ],
-        "weight": 21
+        "weight": 18
       },
       {
         "label": "Sami Khedira",
@@ -4879,7 +6445,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "khedira",
           "sami khedira"
         ],
-        "weight": 25
+        "weight": 22
       },
       {
         "label": "Lilian Thuram",
@@ -4887,7 +6453,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "thuram",
           "lilian thuram"
         ],
-        "weight": 26
+        "weight": 21
       },
       {
         "label": "Edgar Davids",
@@ -4895,7 +6461,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "davids",
           "edgar davids"
         ],
-        "weight": 27
+        "weight": 23
       },
       {
         "label": "Fabio Cannavaro",
@@ -4903,7 +6469,97 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cannavaro",
           "fabio cannavaro"
         ],
+        "weight": 14
+      },
+      {
+        "label": "Manuel Locatelli",
+        "aliases": [
+          "manuel locatelli",
+          "locatelli"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Bremer",
+        "aliases": [
+          "bremer",
+          "gleison bremer"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Wojciech Szczesny",
+        "aliases": [
+          "wojciech szczesny",
+          "szczesny",
+          "szczęsny"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Arkadiusz Milik",
+        "aliases": [
+          "arkadiusz milik",
+          "milik"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Moise Kean",
+        "aliases": [
+          "moise kean",
+          "kean"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Douglas Luiz",
+        "aliases": [
+          "douglas luiz",
+          "luiz"
+        ],
         "weight": 20
+      },
+      {
+        "label": "Timothy Weah",
+        "aliases": [
+          "timothy weah",
+          "weah"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Kenan Yildiz",
+        "aliases": [
+          "kenan yildiz",
+          "yildiz",
+          "yıldız"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Andrea Cambiaso",
+        "aliases": [
+          "andrea cambiaso",
+          "cambiaso"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Federico Gatti",
+        "aliases": [
+          "federico gatti",
+          "gatti"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Nicolò Fagioli",
+        "aliases": [
+          "nicolò fagioli",
+          "fagioli"
+        ],
+        "weight": 24
       }
     ]
   },
@@ -4915,7 +6571,8 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Kylian Mbappe",
         "aliases": [
           "mbappe",
-          "kylian mbappe"
+          "kylian mbappe",
+          "mbappé"
         ],
         "weight": 8
       },
@@ -4933,16 +6590,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "messi",
           "lionel messi"
         ],
-        "weight": 10
+        "weight": 9
       },
       {
         "label": "Zlatan Ibrahimovic",
         "aliases": [
           "ibrahimovic",
           "zlatan",
-          "zlatan ibrahimovic"
+          "zlatan ibrahimovic",
+          "ibra"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Thiago Silva",
@@ -4958,7 +6616,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "verratti",
           "marco verratti"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Edinson Cavani",
@@ -4975,14 +6633,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "angel di maria",
           "maria"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Marquinhos",
         "aliases": [
           "marquinhos"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Gianluigi Donnarumma",
@@ -4990,7 +6648,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "donnarumma",
           "gianluigi donnarumma"
         ],
-        "weight": 18
+        "weight": 15
       },
       {
         "label": "Achraf Hakimi",
@@ -4998,38 +6656,43 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "hakimi",
           "achraf hakimi"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Ousmane Dembele",
         "aliases": [
           "dembele",
-          "ousmane dembele"
+          "ousmane dembele",
+          "dembélé"
         ],
-        "weight": 19
+        "weight": 12
       },
       {
         "label": "Vitinha",
         "aliases": [
           "vitinha"
         ],
-        "weight": 24
+        "weight": 18
       },
       {
         "label": "Warren Zaire-Emery",
         "aliases": [
           "zaire emery",
           "warren zaire-emery",
-          "zaire-emery"
+          "zaire-emery",
+          "warren zaire emery",
+          "warren zaireemery",
+          "zaireemery",
+          "emery"
         ],
-        "weight": 26
+        "weight": 20
       },
       {
         "label": "Ronaldinho",
         "aliases": [
           "ronaldinho"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "David Beckham",
@@ -5037,7 +6700,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "beckham",
           "david beckham"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "George Weah",
@@ -5045,22 +6708,24 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "weah",
           "george weah"
         ],
-        "weight": 25
+        "weight": 22
       },
       {
         "label": "Pauleta",
         "aliases": [
           "pauleta"
         ],
-        "weight": 28
+        "weight": 26
       },
       {
         "label": "Jay-Jay Okocha",
         "aliases": [
           "okocha",
-          "jay-jay okocha"
+          "jay-jay okocha",
+          "jay jay okocha",
+          "jayjay okocha"
         ],
-        "weight": 27
+        "weight": 24
       },
       {
         "label": "Rai",
@@ -5082,7 +6747,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "blanc",
           "laurent blanc"
         ],
-        "weight": 30
+        "weight": 28
       },
       {
         "label": "Claude Makelele",
@@ -5090,7 +6755,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "makelele",
           "claude makelele"
         ],
-        "weight": 29
+        "weight": 25
       },
       {
         "label": "Maxwell",
@@ -5115,6 +6780,107 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "moura"
         ],
         "weight": 21
+      },
+      {
+        "label": "Bradley Barcola",
+        "aliases": [
+          "bradley barcola",
+          "barcola"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Desire Doue",
+        "aliases": [
+          "desire doue",
+          "doue",
+          "désiré doué"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Joao Neves",
+        "aliases": [
+          "joao neves",
+          "neves"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Nuno Mendes",
+        "aliases": [
+          "nuno mendes",
+          "mendes"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Khvicha Kvaratskhelia",
+        "aliases": [
+          "khvicha kvaratskhelia",
+          "kvaratskhelia",
+          "kvara"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Presnel Kimpembe",
+        "aliases": [
+          "presnel kimpembe",
+          "kimpembe"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Layvin Kurzawa",
+        "aliases": [
+          "layvin kurzawa",
+          "kurzawa"
+        ],
+        "weight": 30
+      },
+      {
+        "label": "Keylor Navas",
+        "aliases": [
+          "keylor navas",
+          "navas"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Mauro Icardi",
+        "aliases": [
+          "mauro icardi",
+          "icardi"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Julian Draxler",
+        "aliases": [
+          "julian draxler",
+          "draxler"
+        ],
+        "weight": 27
+      },
+      {
+        "label": "Lee Kang-in",
+        "aliases": [
+          "lee kang-in",
+          "kang in",
+          "lee kang in",
+          "lee kangin",
+          "kang-in"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Fabian Ruiz",
+        "aliases": [
+          "fabian ruiz",
+          "ruiz"
+        ],
+        "weight": 25
       }
     ]
   },
@@ -5137,7 +6903,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "lukaku",
           "romelu lukaku"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Samuel Eto'o",
@@ -5146,7 +6912,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "samuel eto'o",
           "eto'o"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Wesley Sneijder",
@@ -5162,7 +6928,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "milito",
           "diego milito"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Javier Zanetti",
@@ -5170,7 +6936,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "zanetti",
           "javier zanetti"
         ],
-        "weight": 11
+        "weight": 10
       },
       {
         "label": "Giuseppe Meazza",
@@ -5178,7 +6944,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "meazza",
           "giuseppe meazza"
         ],
-        "weight": 28
+        "weight": 26
       },
       {
         "label": "Ronaldo",
@@ -5187,15 +6953,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "r9",
           "ronaldo"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Zlatan Ibrahimovic",
         "aliases": [
           "ibrahimovic",
-          "zlatan ibrahimovic"
+          "zlatan ibrahimovic",
+          "zlatan",
+          "ibra"
         ],
-        "weight": 15
+        "weight": 13
       },
       {
         "label": "Mauro Icardi",
@@ -5203,7 +6971,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "icardi",
           "mauro icardi"
         ],
-        "weight": 20
+        "weight": 18
       },
       {
         "label": "Ivan Perisic",
@@ -5211,7 +6979,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "perisic",
           "ivan perisic"
         ],
-        "weight": 22
+        "weight": 19
       },
       {
         "label": "Marcelo Brozovic",
@@ -5219,13 +6987,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "brozovic",
           "marcelo brozovic"
         ],
-        "weight": 19
+        "weight": 17
       },
       {
         "label": "Nicolo Barella",
         "aliases": [
           "barella",
-          "nicolo barella"
+          "nicolo barella",
+          "nicolò barella"
         ],
         "weight": 12
       },
@@ -5235,7 +7004,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "calhanoglu",
           "hakan calhanoglu"
         ],
-        "weight": 14
+        "weight": 13
       },
       {
         "label": "Marcus Thuram",
@@ -5243,7 +7012,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "thuram",
           "marcus thuram"
         ],
-        "weight": 17
+        "weight": 14
       },
       {
         "label": "Yann Sommer",
@@ -5251,7 +7020,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "sommer",
           "yann sommer"
         ],
-        "weight": 24
+        "weight": 17
       },
       {
         "label": "Francesco Acerbi",
@@ -5259,7 +7028,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "acerbi",
           "francesco acerbi"
         ],
-        "weight": 26
+        "weight": 19
       },
       {
         "label": "Alessandro Bastoni",
@@ -5267,7 +7036,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "bastoni",
           "alessandro bastoni"
         ],
-        "weight": 16
+        "weight": 15
       },
       {
         "label": "Esteban Cambiasso",
@@ -5275,7 +7044,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "cambiasso",
           "esteban cambiasso"
         ],
-        "weight": 25
+        "weight": 22
       },
       {
         "label": "Walter Samuel",
@@ -5283,7 +7052,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "samuel",
           "walter samuel"
         ],
-        "weight": 27
+        "weight": 24
       },
       {
         "label": "Marco Materazzi",
@@ -5298,7 +7067,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "aliases": [
           "adriano"
         ],
-        "weight": 21
+        "weight": 20
       },
       {
         "label": "Christian Vieri",
@@ -5306,7 +7075,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "vieri",
           "christian vieri"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Hernan Crespo",
@@ -5314,15 +7083,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "crespo",
           "hernan crespo"
         ],
-        "weight": 22
+        "weight": 18
       },
       {
         "label": "Lothar Matthaus",
         "aliases": [
           "matthaus",
-          "lothar matthaus"
+          "lothar matthaus",
+          "matthäus"
         ],
-        "weight": 20
+        "weight": 17
       },
       {
         "label": "Roberto Baggio",
@@ -5330,7 +7100,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "baggio",
           "roberto baggio"
         ],
-        "weight": 19
+        "weight": 15
       },
       {
         "label": "Giuseppe Baresi",
@@ -5339,6 +7109,121 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "giuseppe baresi"
         ],
         "weight": 34
+      },
+      {
+        "label": "Federico Dimarco",
+        "aliases": [
+          "federico dimarco",
+          "dimarco"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Benjamin Pavard",
+        "aliases": [
+          "benjamin pavard",
+          "pavard"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Henrikh Mkhitaryan",
+        "aliases": [
+          "henrikh mkhitaryan",
+          "mkhitaryan"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Davide Frattesi",
+        "aliases": [
+          "davide frattesi",
+          "frattesi"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Mehdi Taremi",
+        "aliases": [
+          "mehdi taremi",
+          "taremi"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Piotr Zielinski",
+        "aliases": [
+          "piotr zielinski",
+          "zielinski"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Julio Cesar",
+        "aliases": [
+          "julio cesar",
+          "cesar"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Handanovic",
+        "aliases": [
+          "handanovic",
+          "samir handanovic",
+          "handanović"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Ashley Young",
+        "aliases": [
+          "ashley young",
+          "young"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Alexis Sanchez",
+        "aliases": [
+          "alexis sanchez",
+          "alexis",
+          "sanchez"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Joao Cancelo",
+        "aliases": [
+          "joao cancelo",
+          "cancelo"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Carlos Augusto",
+        "aliases": [
+          "carlos augusto",
+          "augusto"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Denzel Dumfries",
+        "aliases": [
+          "denzel dumfries",
+          "dumfries"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Stefan de Vrij",
+        "aliases": [
+          "stefan de vrij",
+          "de vrij",
+          "vrij"
+        ],
+        "weight": 18
       }
     ]
   },
@@ -5360,21 +7245,23 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "baresi",
           "franco baresi"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Andriy Shevchenko",
         "aliases": [
           "shevchenko",
-          "andriy shevchenko"
+          "andriy shevchenko",
+          "sheva"
         ],
-        "weight": 12
+        "weight": 11
       },
       {
         "label": "Kaka",
         "aliases": [
           "kaká",
-          "kaka"
+          "kaka",
+          "ricardo kaka"
         ],
         "weight": 10
       },
@@ -5384,7 +7271,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "pirlo",
           "andrea pirlo"
         ],
-        "weight": 13
+        "weight": 12
       },
       {
         "label": "Clarence Seedorf",
@@ -5398,9 +7285,10 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
         "label": "Gennaro Gattuso",
         "aliases": [
           "gattuso",
-          "gennaro gattuso"
+          "gennaro gattuso",
+          "ringhio"
         ],
-        "weight": 18
+        "weight": 16
       },
       {
         "label": "Alessandro Nesta",
@@ -5408,15 +7296,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "nesta",
           "alessandro nesta"
         ],
-        "weight": 15
+        "weight": 14
       },
       {
         "label": "Filippo Inzaghi",
         "aliases": [
           "inzaghi",
-          "filippo inzaghi"
+          "filippo inzaghi",
+          "pippo"
         ],
-        "weight": 17
+        "weight": 15
       },
       {
         "label": "Marco van Basten",
@@ -5433,7 +7322,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gullit",
           "ruud gullit"
         ],
-        "weight": 19
+        "weight": 16
       },
       {
         "label": "Frank Rijkaard",
@@ -5441,15 +7330,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "rijkaard",
           "frank rijkaard"
         ],
-        "weight": 22
+        "weight": 20
       },
       {
         "label": "Zlatan Ibrahimovic",
         "aliases": [
           "ibrahimovic",
-          "zlatan ibrahimovic"
+          "zlatan ibrahimovic",
+          "zlatan",
+          "ibra"
         ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Ronaldinho",
@@ -5464,15 +7355,17 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "thiago silva",
           "silva"
         ],
-        "weight": 21
+        "weight": 13
       },
       {
         "label": "Rafael Leao",
         "aliases": [
           "leao",
-          "rafael leao"
+          "rafael leao",
+          "rafael leão",
+          "leão"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "Theo Hernandez",
@@ -5481,7 +7374,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "theo hernandez",
           "hernandez"
         ],
-        "weight": 16
+        "weight": 11
       },
       {
         "label": "Mike Maignan",
@@ -5489,7 +7382,7 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "maignan",
           "mike maignan"
         ],
-        "weight": 18
+        "weight": 13
       },
       {
         "label": "Olivier Giroud",
@@ -5497,15 +7390,16 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "giroud",
           "olivier giroud"
         ],
-        "weight": 17
+        "weight": 12
       },
       {
         "label": "Christian Pulisic",
         "aliases": [
           "pulisic",
-          "christian pulisic"
+          "christian pulisic",
+          "captain america"
         ],
-        "weight": 19
+        "weight": 14
       },
       {
         "label": "Sandro Tonali",
@@ -5513,14 +7407,14 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "tonali",
           "sandro tonali"
         ],
-        "weight": 24
+        "weight": 16
       },
       {
         "label": "Dida",
         "aliases": [
           "dida"
         ],
-        "weight": 28
+        "weight": 24
       },
       {
         "label": "Massimo Ambrosini",
@@ -5537,6 +7431,362 @@ export const DEEP_PULL_QUESTIONS: Question[] = [
           "gianluca pagliuca"
         ],
         "weight": 32
+      },
+      {
+        "label": "Ruben Loftus-Cheek",
+        "aliases": [
+          "ruben loftus-cheek",
+          "loftus cheek",
+          "loftus-cheek",
+          "loftuscheek",
+          "rlc",
+          "ruben loftus cheek",
+          "ruben loftuscheek",
+          "cheek"
+        ],
+        "weight": 12
+      },
+      {
+        "label": "Fikayo Tomori",
+        "aliases": [
+          "fikayo tomori",
+          "tomori"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Ismael Bennacer",
+        "aliases": [
+          "ismael bennacer",
+          "bennacer"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Brahim Diaz",
+        "aliases": [
+          "brahim diaz",
+          "brahim",
+          "diaz"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Tijjani Reijnders",
+        "aliases": [
+          "tijjani reijnders",
+          "reijnders"
+        ],
+        "weight": 16
+      },
+      {
+        "label": "Yunus Musah",
+        "aliases": [
+          "yunus musah",
+          "musah"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Samuel Chukwueze",
+        "aliases": [
+          "samuel chukwueze",
+          "chukwueze"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Tammy Abraham",
+        "aliases": [
+          "tammy abraham",
+          "abraham",
+          "tammy"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Divock Origi",
+        "aliases": [
+          "divock origi",
+          "origi"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Simon Kjaer",
+        "aliases": [
+          "simon kjaer",
+          "kjaer",
+          "kjær"
+        ],
+        "weight": 21
+      },
+      {
+        "label": "Alessio Romagnoli",
+        "aliases": [
+          "alessio romagnoli",
+          "romagnoli"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Gianluigi Donnarumma",
+        "aliases": [
+          "gianluigi donnarumma",
+          "donnarumma"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Riccardo Montolivo",
+        "aliases": [
+          "riccardo montolivo",
+          "montolivo"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Mario Balotelli",
+        "aliases": [
+          "mario balotelli",
+          "balotelli"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Kevin-Prince Boateng",
+        "aliases": [
+          "kevin-prince boateng",
+          "boateng",
+          "kevin prince boateng",
+          "kevinprince boateng"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Robinho",
+        "aliases": [
+          "robinho"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Alexandre Pato",
+        "aliases": [
+          "alexandre pato",
+          "pato"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Kakha Kaladze",
+        "aliases": [
+          "kakha kaladze",
+          "kaladze"
+        ],
+        "weight": 30
+      },
+      {
+        "label": "Cafu",
+        "aliases": [
+          "cafu"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Ronaldo",
+        "aliases": [
+          "ronaldo",
+          "ronaldo nazario",
+          "r9"
+        ],
+        "weight": 15
+      },
+      {
+        "label": "Rivaldo",
+        "aliases": [
+          "rivaldo"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Andre Silva",
+        "aliases": [
+          "andre silva",
+          "silva"
+        ],
+        "weight": 27
+      },
+      {
+        "label": "Hakan Calhanoglu",
+        "aliases": [
+          "hakan calhanoglu",
+          "calhanoglu"
+        ],
+        "weight": 20
+      },
+      {
+        "label": "Suso",
+        "aliases": [
+          "suso"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Giacomo Bonaventura",
+        "aliases": [
+          "giacomo bonaventura",
+          "bonaventura",
+          "jack"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Ignazio Abate",
+        "aliases": [
+          "ignazio abate",
+          "abate"
+        ],
+        "weight": 29
+      },
+      {
+        "label": "Daniele Bonera",
+        "aliases": [
+          "daniele bonera",
+          "bonera"
+        ],
+        "weight": 32
+      },
+      {
+        "label": "Luca Antonelli",
+        "aliases": [
+          "luca antonelli",
+          "antonelli"
+        ],
+        "weight": 34
+      },
+      {
+        "label": "Mattia De Sciglio",
+        "aliases": [
+          "mattia de sciglio",
+          "de sciglio",
+          "sciglio"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Davide Calabria",
+        "aliases": [
+          "davide calabria",
+          "calabria"
+        ],
+        "weight": 23
+      },
+      {
+        "label": "Pierre Kalulu",
+        "aliases": [
+          "pierre kalulu",
+          "kalulu"
+        ],
+        "weight": 24
+      },
+      {
+        "label": "Malick Thiaw",
+        "aliases": [
+          "malick thiaw",
+          "thiaw"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "Strahinja Pavlovic",
+        "aliases": [
+          "strahinja pavlovic",
+          "pavlovic"
+        ],
+        "weight": 26
+      },
+      {
+        "label": "Youssouf Fofana",
+        "aliases": [
+          "youssouf fofana",
+          "fofana"
+        ],
+        "weight": 22
+      },
+      {
+        "label": "Joao Felix",
+        "aliases": [
+          "joao felix",
+          "félix",
+          "felix"
+        ],
+        "weight": 19
+      },
+      {
+        "label": "Noah Okafor",
+        "aliases": [
+          "noah okafor",
+          "okafor"
+        ],
+        "weight": 27
+      },
+      {
+        "label": "Luka Jovic",
+        "aliases": [
+          "luka jovic",
+          "jovic"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Ante Rebic",
+        "aliases": [
+          "ante rebic",
+          "rebic",
+          "rebić"
+        ],
+        "weight": 25
+      },
+      {
+        "label": "George Weah",
+        "aliases": [
+          "george weah",
+          "weah"
+        ],
+        "weight": 18
+      },
+      {
+        "label": "Demetrio Albertini",
+        "aliases": [
+          "demetrio albertini",
+          "albertini"
+        ],
+        "weight": 27
+      },
+      {
+        "label": "Roberto Baggio",
+        "aliases": [
+          "roberto baggio",
+          "baggio"
+        ],
+        "weight": 17
+      },
+      {
+        "label": "Gianni Rivera",
+        "aliases": [
+          "gianni rivera",
+          "rivera"
+        ],
+        "weight": 28
+      },
+      {
+        "label": "Gunnar Nordahl",
+        "aliases": [
+          "gunnar nordahl",
+          "nordahl"
+        ],
+        "weight": 30
       }
     ]
   },
