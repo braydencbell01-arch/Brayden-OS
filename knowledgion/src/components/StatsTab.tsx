@@ -20,10 +20,10 @@ export function StatsTab() {
     setDay(today);
     void (async () => {
       const [d, a] = await Promise.all([
-        fetch(`/api/leaderboard?scope=daily&day=${today}&limit=25`).then((r) =>
+        fetch(`/api/leaderboard?scope=daily&day=${today}&limit=10`).then((r) =>
           r.json(),
         ),
-        fetch(`/api/leaderboard?scope=alltime&limit=25`).then((r) => r.json()),
+        fetch(`/api/leaderboard?scope=alltime&limit=10`).then((r) => r.json()),
       ]);
       setDaily((d as { entries: LeaderboardEntry[] }).entries ?? []);
       setAllTime((a as { entries: LeaderboardEntry[] }).entries ?? []);
