@@ -61,13 +61,24 @@ export function variantDistance(guess: string, variant: string): number {
     if (g.length >= 4) return 0.5;
   }
 
-  // Token overlap: surname-only guesses
+  // Token overlap: surname-only guesses.
+  // Keep this strict — loose edit distance made "barco" match "Marcos" (Acuna).
   const gTokens = g.split(" ");
   const vTokens = v.split(" ");
   if (gTokens.length === 1 && gTokens[0]!.length >= 4) {
-    const hits = vTokens.filter((t) => t === gTokens[0] || editDistance(t, gTokens[0]!) <= typoBudget(t.length));
+    const gTok = gTokens[0]!;
+    const hits = vTokens.filter((t) => {
+      if (t === gTok) return true;
+      // Typos must keep the same first letter and stay within 1 edit for
+      // short/medium tokens (2 only when both sides are long).
+      if (!t || t[0] !== gTok[0]) return false;
+      if (t.length < 4) return false;
+      const dist = editDistance(t, gTok);
+      const maxDist = Math.min(t.length, gTok.length) >= 8 ? 2 : 1;
+      return dist <= maxDist;
+    });
     if (hits.length === 1 && vTokens.some((t) => t === hits[0])) {
-      const exact = vTokens.includes(gTokens[0]!);
+      const exact = vTokens.includes(gTok);
       return exact ? 0.25 : 0.75;
     }
   }
