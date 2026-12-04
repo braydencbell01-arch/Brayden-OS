@@ -2,16 +2,22 @@ import { sql } from "./db";
 
 /**
  * Client IP from host-trusted proxy headers.
- * Prefer the left-most X-Forwarded-For hop (set by the platform edge).
+ * Prefer X-Real-IP (usually set by the edge). For X-Forwarded-For, use the
+ * right-most hop so a client cannot mint fresh budgets by spoofing the
+ * left-most value when the edge fails to strip inbound XFF.
  */
 export function trustedClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const hops = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const last = hops[hops.length - 1];
+    if (last) return last;
+  }
   return "unknown";
 }
 

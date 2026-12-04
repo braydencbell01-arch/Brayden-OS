@@ -4,6 +4,11 @@ import { sql } from "./db";
 import { findPlayerByCredentials } from "./names";
 import { hashToken, mintId, mintToken } from "./tokens";
 
+/** Intended client timer; also enforced server-side on guess/miss. */
+export const ROUND_DURATION_MS = 30_000;
+/** Caps scripted answer farming within a single round. */
+export const MAX_WRONG_GUESSES_PER_ROUND = 25;
+
 export type GameSession = {
   id: string;
   tokenHash: string;
@@ -13,6 +18,8 @@ export type GameSession = {
   ownerSub: string | null;
   questionIds: string[];
   status: string;
+  roundStartedAt: string | null;
+  roundWrongGuesses: number;
 };
 
 export async function hasPlayedToday(
@@ -47,6 +54,7 @@ export async function createDailySession(input: {
       session: GameSession;
       token: string;
       questions: Array<{ id: string; prompt: string }>;
+      roundEndsAt: string | null;
     }
   | {
       ok: false;
@@ -81,12 +89,17 @@ export async function createDailySession(input: {
       return { ok: false, error: "already_played" };
     }
     const resumeToken = mintToken();
-    await sql(`update game_sessions set token_hash = $2, player_name = $3 where id = $1`, [
-      existing[0].id,
-      hashToken(resumeToken),
-      name,
-    ]);
+    await sql(
+      `update game_sessions
+       set token_hash = $2,
+           player_name = $3,
+           round_started_at = now(),
+           round_wrong_guesses = 0
+       where id = $1`,
+      [existing[0].id, hashToken(resumeToken), name],
+    );
     const questionIds = JSON.parse(existing[0].question_ids) as string[];
+    const clock = await getRoundClock(existing[0].id);
     return {
       ok: true,
       session: {
@@ -98,12 +111,15 @@ export async function createDailySession(input: {
         ownerSub: null,
         questionIds,
         status: "active",
+        roundStartedAt: clock.roundStartedAt,
+        roundWrongGuesses: 0,
       },
       token: resumeToken,
       questions: questionIds.map((id) => ({
         id,
         prompt: getQuestion(id)?.prompt || id,
       })),
+      roundEndsAt: clock.roundEndsAt,
     };
   }
 
@@ -113,8 +129,9 @@ export async function createDailySession(input: {
 
   await sql(
     `insert into game_sessions
-       (id, token_hash, day_key, player_name, player_id, owner_sub, question_ids, status)
-     values ($1, $2, $3, $4, $5, $6, $7, 'active')`,
+       (id, token_hash, day_key, player_name, player_id, owner_sub, question_ids, status,
+        round_started_at, round_wrong_guesses)
+     values ($1, $2, $3, $4, $5, $6, $7, 'active', now(), 0)`,
     [
       id,
       hashToken(token),
@@ -126,6 +143,7 @@ export async function createDailySession(input: {
     ],
   );
 
+  const clock = await getRoundClock(id);
   return {
     ok: true,
     session: {
@@ -137,9 +155,12 @@ export async function createDailySession(input: {
       ownerSub: null,
       questionIds: picked.map((q) => q.id),
       status: "active",
+      roundStartedAt: clock.roundStartedAt,
+      roundWrongGuesses: 0,
     },
     token,
     questions: picked.map((q) => ({ id: q.id, prompt: q.prompt })),
+    roundEndsAt: clock.roundEndsAt,
   };
 }
 
@@ -156,6 +177,8 @@ export async function loadSession(
     owner_sub: string | null;
     question_ids: string;
     status: string;
+    round_started_at: string | null;
+    round_wrong_guesses: number | null;
   }>(`select * from game_sessions where id = $1`, [sessionId]);
   const row = rows[0];
   if (!row) return null;
@@ -171,7 +194,75 @@ export async function loadSession(
     ownerSub: row.owner_sub,
     questionIds: JSON.parse(row.question_ids) as string[],
     status: row.status,
+    roundStartedAt: row.round_started_at,
+    roundWrongGuesses: Number(row.round_wrong_guesses ?? 0),
   };
+}
+
+export async function getRoundClock(sessionId: string): Promise<{
+  roundStartedAt: string | null;
+  roundEndsAt: string | null;
+  wrongGuesses: number;
+  expired: boolean;
+}> {
+  const rows = await sql<{
+    round_started_at: string | null;
+    round_wrong_guesses: number | null;
+  }>(
+    `select round_started_at, round_wrong_guesses from game_sessions where id = $1`,
+    [sessionId],
+  );
+  const row = rows[0];
+  const started = row?.round_started_at ? new Date(row.round_started_at).getTime() : NaN;
+  const wrongGuesses = Number(row?.round_wrong_guesses ?? 0);
+  if (!Number.isFinite(started)) {
+    return {
+      roundStartedAt: null,
+      roundEndsAt: null,
+      wrongGuesses,
+      expired: true,
+    };
+  }
+  const ends = started + ROUND_DURATION_MS;
+  return {
+    roundStartedAt: row?.round_started_at ?? null,
+    roundEndsAt: new Date(ends).toISOString(),
+    wrongGuesses,
+    expired: Date.now() > ends,
+  };
+}
+
+/** Clear the clock between rounds; next guess/miss starts a fresh 30s window. */
+export async function clearRoundClock(sessionId: string) {
+  await sql(
+    `update game_sessions
+     set round_started_at = null, round_wrong_guesses = 0
+     where id = $1`,
+    [sessionId],
+  );
+}
+
+/** Begin the current round timer if it is not already running. */
+export async function ensureRoundClock(sessionId: string) {
+  await sql(
+    `update game_sessions
+     set round_started_at = coalesce(round_started_at, now()),
+         round_wrong_guesses = coalesce(round_wrong_guesses, 0)
+     where id = $1`,
+    [sessionId],
+  );
+  return getRoundClock(sessionId);
+}
+
+export async function bumpWrongGuess(sessionId: string): Promise<number> {
+  const rows = await sql<{ round_wrong_guesses: number }>(
+    `update game_sessions
+     set round_wrong_guesses = coalesce(round_wrong_guesses, 0) + 1
+     where id = $1
+     returning round_wrong_guesses`,
+    [sessionId],
+  );
+  return Number(rows[0]?.round_wrong_guesses ?? 0);
 }
 
 export async function sessionRoundCount(sessionId: string): Promise<number> {

@@ -1,13 +1,59 @@
 import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { limited } from "@/lib/rateLimit";
-import { loadSession, sessionRoundCount } from "@/lib/sessions";
+import {
+  bumpWrongGuess,
+  clearRoundClock,
+  ensureRoundClock,
+  loadSession,
+  MAX_WRONG_GUESSES_PER_ROUND,
+  sessionRoundCount,
+} from "@/lib/sessions";
 import { scoreGuess } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
 
+async function armNextRoundClock(
+  sessionId: string,
+  completedRoundIndex: number,
+  totalRounds: number,
+) {
+  await clearRoundClock(sessionId);
+  if (completedRoundIndex + 1 >= totalRounds) {
+    return null;
+  }
+  // Fresh 30s window for the next prompt (starts after this response).
+  const clock = await ensureRoundClock(sessionId);
+  return clock.roundEndsAt;
+}
+
+async function forceMiss(
+  sessionId: string,
+  roundIndex: number,
+  questionId: string,
+  totalRounds: number,
+  reason: "timeout" | "guess_limit",
+) {
+  await sql(
+    `insert into game_session_rounds
+       (session_id, round_index, question_id, answer_key, answer, rarity, points)
+     values ($1, $2, $3, null, '', 'MISS', 0)
+     on conflict do nothing`,
+    [sessionId, roundIndex, questionId],
+  );
+  const roundEndsAt = await armNextRoundClock(sessionId, roundIndex, totalRounds);
+  return NextResponse.json({
+    correct: false,
+    timedOut: reason === "timeout",
+    guessLimit: reason === "guess_limit",
+    miss: true,
+    roundIndex,
+    roundEndsAt,
+  });
+}
+
 export async function POST(request: Request) {
-  const gate = await limited(request, "guess", 120, 60_000);
+  const gate = await limited(request, "guess", 40, 60_000);
   if (!gate.ok) {
     return NextResponse.json(
       { error: "Too many guesses. Slow down." },
@@ -39,9 +85,46 @@ export async function POST(request: Request) {
   }
 
   const questionId = session.questionIds[roundIndex]!;
+  const clock = await ensureRoundClock(session.id);
+
+  if (clock.expired) {
+    return forceMiss(
+      session.id,
+      roundIndex,
+      questionId,
+      session.questionIds.length,
+      "timeout",
+    );
+  }
+  if (clock.wrongGuesses >= MAX_WRONG_GUESSES_PER_ROUND) {
+    return forceMiss(
+      session.id,
+      roundIndex,
+      questionId,
+      session.questionIds.length,
+      "guess_limit",
+    );
+  }
+
   const result = await scoreGuess(questionId, body.guess);
   if (!result.ok) {
-    return NextResponse.json({ correct: false, reason: result.reason });
+    const wrong = await bumpWrongGuess(session.id);
+    if (wrong >= MAX_WRONG_GUESSES_PER_ROUND) {
+      return forceMiss(
+        session.id,
+        roundIndex,
+        questionId,
+        session.questionIds.length,
+        "guess_limit",
+      );
+    }
+    return NextResponse.json({
+      correct: false,
+      reason: result.reason,
+      wrongGuesses: wrong,
+      wrongGuessesLeft: Math.max(0, MAX_WRONG_GUESSES_PER_ROUND - wrong),
+      roundEndsAt: clock.roundEndsAt,
+    });
   }
 
   await sql(
@@ -59,9 +142,15 @@ export async function POST(request: Request) {
     ],
   );
 
+  const roundEndsAt = await armNextRoundClock(
+    session.id,
+    roundIndex,
+    session.questionIds.length,
+  );
   return NextResponse.json({
     correct: true,
     scored: result.scored,
     roundIndex,
+    roundEndsAt,
   });
 }
