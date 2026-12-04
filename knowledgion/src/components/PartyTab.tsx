@@ -18,9 +18,8 @@ type PartyState = {
   phase: string;
   currentRound: number;
   phaseEndsAt: string | null;
-  questionIds: string[];
+  questionCount: number;
   prompt: string | null;
-  questionId: string | null;
   members: Array<{ name: string; score: number }>;
   roundAnswers: Array<{
     name: string;
@@ -29,6 +28,10 @@ type PartyState = {
     points: number;
   }>;
 };
+
+function partyStateUrl(code: string, token: string) {
+  return `/api/party?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`;
+}
 
 type View = "menu" | "room";
 
@@ -139,7 +142,7 @@ export function PartyTab() {
     if (!session || view !== "menu") return;
     let cancelled = false;
     void (async () => {
-      const res = await fetch(`/api/party?code=${session.code}`);
+      const res = await fetch(partyStateUrl(session.code, session.playerToken));
       if (!res.ok || cancelled) return;
       const state = (await res.json()) as PartyState;
       if (cancelled) return;
@@ -183,7 +186,7 @@ export function PartyTab() {
         autoJoinAttempted.current = false;
         return;
       }
-      const stateRes = await fetch(`/api/party?code=${code.toUpperCase()}`);
+      const stateRes = await fetch(partyStateUrl(code.toUpperCase(), data.playerToken));
       if (!stateRes.ok) return;
       const state = (await stateRes.json()) as PartyState;
       enterRoom({
@@ -217,7 +220,7 @@ export function PartyTab() {
             playerToken: token,
           }),
         });
-        const res = await fetch(`/api/party?code=${code}`);
+        const res = await fetch(partyStateUrl(code, token));
         if (!res.ok) return;
         const data = (await res.json()) as PartyState;
         if (alive) setParty(data);
@@ -259,7 +262,7 @@ export function PartyTab() {
       setError(data.error || "Could not create party");
       return;
     }
-    const stateRes = await fetch(`/api/party?code=${data.code}`);
+    const stateRes = await fetch(partyStateUrl(data.code, data.playerToken));
     if (!stateRes.ok) {
       setError("Party created but could not load lobby");
       return;
@@ -296,7 +299,7 @@ export function PartyTab() {
       );
       return;
     }
-    const stateRes = await fetch(`/api/party?code=${code}`);
+    const stateRes = await fetch(partyStateUrl(code, data.playerToken));
     if (!stateRes.ok) {
       setError("Joined but could not load lobby");
       return;
@@ -324,7 +327,7 @@ export function PartyTab() {
     setGuess("");
     setFeedback(null);
     setRecordedFinal(false);
-    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    const stateRes = await fetch(partyStateUrl(party.code, playerToken));
     if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
@@ -349,7 +352,7 @@ export function PartyTab() {
       setParty(data.party);
       return;
     }
-    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    const stateRes = await fetch(partyStateUrl(party.code, playerToken));
     if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
@@ -380,7 +383,7 @@ export function PartyTab() {
     }
     setFeedback(data.correct ? null : "Not in the answer list — try another.");
     if (data.correct) setGuess("");
-    const stateRes = await fetch(`/api/party?code=${party.code}`);
+    const stateRes = await fetch(partyStateUrl(party.code, playerToken));
     if (stateRes.ok) setParty((await stateRes.json()) as PartyState);
   }
 
@@ -496,7 +499,7 @@ export function PartyTab() {
             <div className="kg-panel relative overflow-hidden p-4 scanlines">
               <div className="mb-2 flex justify-between text-xs uppercase tracking-widest text-cream/55">
                 <span>
-                  Q {party.currentRound + 1} / {party.questionIds.length}
+                  Q {party.currentRound + 1} / {party.questionCount || 10}
                 </span>
                 <span className="font-mono text-lg text-amber">{secondsLeft}s</span>
               </div>

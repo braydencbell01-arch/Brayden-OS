@@ -77,6 +77,7 @@ function partyPayload(
   answers: Awaited<ReturnType<typeof getRoundAnswers>>,
 ) {
   const questionIds = JSON.parse(party.question_ids) as string[];
+  // Never expose the full question id list — that spoils upcoming rounds.
   return {
     code: party.code,
     hostName: party.host_name,
@@ -84,12 +85,11 @@ function partyPayload(
     phase: party.phase,
     currentRound: party.current_round,
     phaseEndsAt: party.phase_ends_at,
-    questionIds,
+    questionCount: questionIds.length,
     prompt:
       party.status === "playing" && questionIds[party.current_round]
         ? getQuestion(questionIds[party.current_round]!)?.prompt ?? null
         : null,
-    questionId: questionIds[party.current_round] ?? null,
     members: members.map((m) => ({ name: m.player_name, score: m.score })),
     roundAnswers: answers.map((a) => ({
       name: a.player_name,
@@ -101,10 +101,26 @@ function partyPayload(
 }
 
 export async function GET(request: Request) {
-  const code = new URL(request.url).searchParams.get("code");
+  const gate = await limited(request, "party-get", 90, 60_000);
+  if (!gate.ok) {
+    return NextResponse.json(
+      { error: "Too many party lookups. Slow down." },
+      { status: 429, headers: { "Retry-After": String(gate.retryAfterSec) } },
+    );
+  }
+
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const token = url.searchParams.get("token") || undefined;
   if (!code) return NextResponse.json({ error: "Missing code" }, { status: 400 });
+
   const party = await getParty(code);
   if (!party) return NextResponse.json({ error: "Party not found" }, { status: 404 });
+
+  const member = await memberFromToken(party.code, token);
+  if (!member) {
+    return NextResponse.json({ error: "Join this party to view it" }, { status: 401 });
+  }
 
   const members = await getMembers(party.code);
   const answers =

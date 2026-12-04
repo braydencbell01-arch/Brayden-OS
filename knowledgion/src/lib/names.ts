@@ -28,32 +28,16 @@ export async function isNameTaken(key: string, exceptPlayerId?: string) {
   return rows.length > 0;
 }
 
-/** Attach legacy leaderboard rows that already use this display name (case-insensitive). */
-async function bindOrphanScoresForName(displayName: string, playerId: string) {
-  await sql(
-    `update daily_scores
-     set player_id = $2,
-         player_name = $3
-     where lower(player_name) = lower($1)
-       and player_id is null`,
-    [displayName, playerId, displayName],
-  );
-  await sql(
-    `update game_sessions
-     set player_id = coalesce(player_id, $2),
-         player_name = $3
-     where lower(player_name) = lower($1)
-       and player_id is null`,
-    [displayName, playerId, displayName],
-  );
-}
-
+/**
+ * Rename only rows already owned by this player (player_id match) plus party
+ * display strings that still use the old name. Never attach unbound
+ * leaderboard rows for a newly claimed name — that lets squatters steal scores.
+ */
 async function rewritePlayerName(
   oldName: string,
   newName: string,
   playerId: string,
 ) {
-  // Primary path: scores already bound to this player.
   await sql(`update daily_scores set player_name = $2 where player_id = $1`, [
     playerId,
     newName,
@@ -62,47 +46,6 @@ async function rewritePlayerName(
     playerId,
     newName,
   ]);
-
-  // Legacy name-only rows under the old display name (case-insensitive).
-  const overlaps = await sql<{
-    day_key: string;
-    old_id: number;
-    new_id: number;
-    old_score: number;
-    new_score: number;
-  }>(
-    `select o.day_key, o.id as old_id, n.id as new_id, o.score as old_score, n.score as new_score
-     from daily_scores o
-     join daily_scores n
-       on n.day_key = o.day_key and lower(n.player_name) = lower($2)
-     where lower(o.player_name) = lower($1)
-       and o.id <> n.id`,
-    [oldName, newName],
-  );
-  for (const row of overlaps) {
-    if (Number(row.old_score) > Number(row.new_score)) {
-      await sql(
-        `update daily_scores set score = $2, answers_json = (
-           select answers_json from daily_scores where id = $3
-         ), created_at = now() where id = $1`,
-        [row.new_id, row.old_score, row.old_id],
-      );
-    }
-    await sql(`delete from daily_scores where id = $1`, [row.old_id]);
-  }
-
-  await sql(
-    `update daily_scores
-     set player_name = $2, player_id = coalesce(player_id, $3)
-     where lower(player_name) = lower($1)`,
-    [oldName, newName, playerId],
-  );
-  await sql(
-    `update game_sessions
-     set player_name = $2, player_id = coalesce(player_id, $3)
-     where lower(player_name) = lower($1)`,
-    [oldName, newName, playerId],
-  );
   await sql(
     `update parties set host_name = $2 where lower(host_name) = lower($1)`,
     [oldName, newName],
@@ -134,9 +77,6 @@ async function rewritePlayerName(
       [m.party_code, oldName, newName],
     );
   }
-
-  // If the new name still has unbound legacy rows, claim them.
-  await bindOrphanScoresForName(newName, playerId);
 }
 
 /**
@@ -167,8 +107,6 @@ export async function claimOrRenameName(input: {
           [player.id, name],
         );
         await rewritePlayerName(player.name, name, player.id);
-      } else {
-        await bindOrphanScoresForName(name, player.id);
       }
       return { ok: true, playerId: player.id, token: input.token, name };
     }
@@ -197,8 +135,6 @@ export async function claimOrRenameName(input: {
      values ($1, $2, $3, $4)`,
     [playerId, hashToken(token), name, key],
   );
-  // Claiming "Brayden" attaches any unbound Brayden leaderboard rows.
-  await bindOrphanScoresForName(name, playerId);
 
   return { ok: true, playerId, token, name };
 }

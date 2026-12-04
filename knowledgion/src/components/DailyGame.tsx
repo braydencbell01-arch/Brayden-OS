@@ -39,6 +39,7 @@ export function DailyGame({
   const [index, setIndex] = useState(0);
   const [guess, setGuess] = useState("");
   const [seconds, setSeconds] = useState(30);
+  const [roundEndsAt, setRoundEndsAt] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [reveal, setReveal] = useState<Scored | null>(null);
   const [rounds, setRounds] = useState<RoundResult[]>([]);
@@ -47,6 +48,16 @@ export function DailyGame({
   const [busy, setBusy] = useState(false);
   const endedRef = useRef(false);
   const lockingMiss = useRef(false);
+
+  function syncRoundClock(endsAt: string | null | undefined) {
+    if (!endsAt) return;
+    setRoundEndsAt(endsAt);
+    const left = Math.max(
+      0,
+      Math.ceil((new Date(endsAt).getTime() - Date.now()) / 1000),
+    );
+    setSeconds(left);
+  }
 
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -67,6 +78,7 @@ export function DailyGame({
         dayKey?: string;
         playerName?: string;
         questions?: Question[];
+        roundEndsAt?: string;
         error?: string;
       };
       if (cancelled) return;
@@ -80,6 +92,14 @@ export function DailyGame({
       setDay(data.dayKey || "");
       setResolvedName(data.playerName || playerName);
       setQuestions(data.questions);
+      if (data.roundEndsAt) {
+        const left = Math.max(
+          0,
+          Math.ceil((new Date(data.roundEndsAt).getTime() - Date.now()) / 1000),
+        );
+        setRoundEndsAt(data.roundEndsAt);
+        setSeconds(left);
+      }
       setLoading(false);
     })();
     return () => {
@@ -129,11 +149,35 @@ export function DailyGame({
       setGuess("");
       setFeedback(null);
       setReveal(null);
-      setSeconds(30);
       setBusy(false);
       lockingMiss.current = false;
     },
     [finishGame, index, questions.length],
+  );
+
+  const showMissAndAdvance = useCallback(
+    (nextRoundEndsAt?: string | null) => {
+      const miss: RoundResult = {
+        questionId: questions[index]!.id,
+        answer: "",
+        rarity: "MISS",
+        points: 0,
+      };
+      const nextRounds = [...rounds, miss];
+      const nextTotal = total;
+      setRounds(nextRounds);
+      setReveal({
+        answer: "—",
+        key: "",
+        rarityLabel: "MISS",
+        points: 0,
+      });
+      setTimeout(() => {
+        if (nextRoundEndsAt) syncRoundClock(nextRoundEndsAt);
+        advance(nextRounds, nextTotal);
+      }, 1200);
+    },
+    [advance, index, questions, rounds, total],
   );
 
   const applyMiss = useCallback(async () => {
@@ -145,38 +189,43 @@ export function DailyGame({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId, token }),
     });
+    const data = (await res.json().catch(() => ({}))) as {
+      roundEndsAt?: string;
+      error?: string;
+    };
     if (!res.ok) {
+      // Server clock may still have a second left — wait it out.
+      if (data.roundEndsAt) syncRoundClock(data.roundEndsAt);
       lockingMiss.current = false;
       setBusy(false);
       return;
     }
-    const miss: RoundResult = {
-      questionId: questions[index]!.id,
-      answer: "",
-      rarity: "MISS",
-      points: 0,
-    };
-    const nextRounds = [...rounds, miss];
-    const nextTotal = total;
-    setRounds(nextRounds);
-    setReveal({
-      answer: "—",
-      key: "",
-      rarityLabel: "MISS",
-      points: 0,
-    });
-    setTimeout(() => advance(nextRounds, nextTotal), 1200);
-  }, [advance, busy, index, questions, reveal, rounds, sessionId, token, total]);
+    showMissAndAdvance(data.roundEndsAt);
+  }, [busy, reveal, sessionId, showMissAndAdvance, token]);
 
   useEffect(() => {
     if (loading || reveal || !questions.length || !sessionId) return;
-    if (seconds <= 0) {
-      void applyMiss();
-      return;
-    }
-    const t = setTimeout(() => setSeconds((s) => s - 1), 1000);
+    const tick = () => {
+      if (roundEndsAt) {
+        const left = Math.max(
+          0,
+          Math.ceil((new Date(roundEndsAt).getTime() - Date.now()) / 1000),
+        );
+        setSeconds(left);
+        if (left <= 0) void applyMiss();
+        return;
+      }
+      setSeconds((s) => {
+        if (s <= 1) {
+          void applyMiss();
+          return 0;
+        }
+        return s - 1;
+      });
+    };
+    const t = setTimeout(tick, 250);
     return () => clearTimeout(t);
-  }, [applyMiss, loading, questions.length, reveal, seconds, sessionId]);
+  }, [applyMiss, loading, questions.length, reveal, roundEndsAt, seconds, sessionId]);
 
   async function submitGuess(e: React.FormEvent) {
     e.preventDefault();
@@ -191,6 +240,10 @@ export function DailyGame({
     const data = (await res.json()) as {
       correct: boolean;
       scored?: Scored;
+      miss?: boolean;
+      timedOut?: boolean;
+      guessLimit?: boolean;
+      roundEndsAt?: string;
       error?: string;
     };
     if (!res.ok) {
@@ -198,7 +251,12 @@ export function DailyGame({
       setBusy(false);
       return;
     }
+    if (data.miss) {
+      showMissAndAdvance(data.roundEndsAt);
+      return;
+    }
     if (!data.correct || !data.scored) {
+      if (data.roundEndsAt) syncRoundClock(data.roundEndsAt);
       setFeedback("Incorrect answer — keep guessing!");
       setBusy(false);
       return;
@@ -216,7 +274,10 @@ export function DailyGame({
     setRounds(nextRounds);
     setTotal(nextTotal);
     setReveal(scored);
-    setTimeout(() => advance(nextRounds, nextTotal), 1400);
+    setTimeout(() => {
+      if (data.roundEndsAt) syncRoundClock(data.roundEndsAt);
+      advance(nextRounds, nextTotal);
+    }, 1400);
   }
 
   if (loading) {

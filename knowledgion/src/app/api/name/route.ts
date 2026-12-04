@@ -25,7 +25,8 @@ export async function POST(request: Request) {
   }
 
   if (!isNoopSync) {
-    const gate = await limited(request, "name-claim", 60, 60 * 60_000);
+    // New claims / renames are scarce so squatters cannot spray popular names.
+    const gate = await limited(request, "name-claim", 12, 60 * 60_000);
     if (!gate.ok) {
       return NextResponse.json(
         { error: "Too many name changes. Try again later." },

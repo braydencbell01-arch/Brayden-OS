@@ -47,6 +47,7 @@ export async function POST(request: Request) {
     dayKey: created.session.dayKey,
     playerName: created.session.playerName,
     questions: created.questions,
+    roundEndsAt: created.roundEndsAt,
   });
 }
 
