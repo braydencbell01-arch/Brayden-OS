@@ -27979,7 +27979,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "henry",
           "thierry henry"
         ],
-        "weight": 8
+        "weight": 7
       },
       {
         "label": "Patrick Vieira",
@@ -27997,7 +27997,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "ngolo kante",
           "n golo kante"
         ],
-        "weight": 10
+        "weight": 8
       },
       {
         "label": "Hugo Lloris",
@@ -28005,7 +28005,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "lloris",
           "hugo lloris"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Olivier Giroud",
@@ -28013,7 +28013,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "giroud",
           "olivier giroud"
         ],
-        "weight": 14
+        "weight": 10
       },
       {
         "label": "Bacary Sagna",
@@ -28101,7 +28101,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "martial",
           "anthony martial"
         ],
-        "weight": 19
+        "weight": 12
       },
       {
         "label": "Paul Pogba",
@@ -28109,7 +28109,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "pogba",
           "paul pogba"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Kurt Zouma",
@@ -28117,7 +28117,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "zouma",
           "kurt zouma"
         ],
-        "weight": 18
+        "weight": 12
       },
       {
         "label": "Enzo Le Fée",
@@ -28126,11 +28126,11 @@ export const EXTRA_QUESTIONS: Question[] = [
           "le fee",
           "enzo le fée",
           "le fée",
-          "enzo",
-          "fee",
-          "enzo lefee"
+          "enzo lefee",
+          "lefee",
+          "enzo fee"
         ],
-        "weight": 12
+        "weight": 10
       },
       {
         "label": "William Saliba",
@@ -28138,7 +28138,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "saliba",
           "william saliba"
         ],
-        "weight": 10
+        "weight": 8
       },
       {
         "label": "Raphael Varane",
@@ -28147,7 +28147,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "raphaël varane",
           "raphael varane"
         ],
-        "weight": 11
+        "weight": 9
       },
       {
         "label": "Christopher Nkunku",
@@ -28155,7 +28155,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "nkunku",
           "christopher nkunku"
         ],
-        "weight": 14
+        "weight": 11
       },
       {
         "label": "Malo Gusto",
@@ -28163,7 +28163,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "gusto",
           "malo gusto"
         ],
-        "weight": 18
+        "weight": 12
       },
       {
         "label": "Wesley Fofana",
@@ -28171,7 +28171,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "fofana",
           "wesley fofana"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Benjamin Mendy",
@@ -28179,7 +28179,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "mendy",
           "benjamin mendy"
         ],
-        "weight": 20
+        "weight": 14
       },
       {
         "label": "Lucas Digne",
@@ -28187,7 +28187,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "digne",
           "lucas digne"
         ],
-        "weight": 17
+        "weight": 12
       },
       {
         "label": "Tanguy Ndombele",
@@ -28195,7 +28195,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "ndombele",
           "tanguy ndombele"
         ],
-        "weight": 22
+        "weight": 14
       },
       {
         "label": "Allan Saint-Maximin",
@@ -28203,9 +28203,11 @@ export const EXTRA_QUESTIONS: Question[] = [
           "saint maximin",
           "asm",
           "saint-maximin",
-          "allan saint-maximin"
+          "allan saint-maximin",
+          "allan saint maximin",
+          "allan saintmaximin"
         ],
-        "weight": 15
+        "weight": 11
       },
       {
         "label": "Moussa Sissoko",
@@ -28292,9 +28294,11 @@ export const EXTRA_QUESTIONS: Question[] = [
         "aliases": [
           "ben arfa",
           "hatem ben arfa",
-          "arfa"
+          "arfa",
+          "benarfa",
+          "hatem arfa"
         ],
-        "weight": 25
+        "weight": 12
       },
       {
         "label": "Yohan Cabaye",
@@ -28334,7 +28338,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "lacazette",
           "alexandre lacazette"
         ],
-        "weight": 14
+        "weight": 11
       },
       {
         "label": "Michael Olise",
@@ -28342,7 +28346,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "olise",
           "michael olise"
         ],
-        "weight": 15
+        "weight": 11
       },
       {
         "label": "Boubacar Kamara",
@@ -28350,7 +28354,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "kamara",
           "boubacar kamara"
         ],
-        "weight": 17
+        "weight": 12
       },
       {
         "label": "Ibrahima Konate",
@@ -28359,7 +28363,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "ibrahima konaté",
           "ibrahima konate"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Axel Disasi",
@@ -28375,7 +28379,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "ugochukwu",
           "lesley ugochukwu"
         ],
-        "weight": 28
+        "weight": 16
       },
       {
         "label": "Wilson Isidor",
@@ -28391,16 +28395,19 @@ export const EXTRA_QUESTIONS: Question[] = [
           "odobert",
           "wilson odobert"
         ],
-        "weight": 27
+        "weight": 14
       },
       {
         "label": "Rayan Ait-Nouri",
         "aliases": [
           "ait nouri",
           "ait-nouri",
-          "rayan ait-nouri"
+          "rayan ait-nouri",
+          "rayan ait nouri",
+          "rayan aitnouri",
+          "aitnouri"
         ],
-        "weight": 17
+        "weight": 12
       },
       {
         "label": "Maxence Lacroix",
@@ -28414,9 +28421,11 @@ export const EXTRA_QUESTIONS: Question[] = [
         "label": "Jean-Philippe Mateta",
         "aliases": [
           "mateta",
-          "jean-philippe mateta"
+          "jean-philippe mateta",
+          "jean philippe mateta",
+          "jeanphilippe mateta"
         ],
-        "weight": 18
+        "weight": 12
       },
       {
         "label": "Odsonne Edouard",
@@ -28425,6 +28434,31 @@ export const EXTRA_QUESTIONS: Question[] = [
           "odsonne edouard"
         ],
         "weight": 24
+      },
+      {
+        "label": "Moussa Diaby",
+        "aliases": [
+          "moussa diaby",
+          "diaby"
+        ],
+        "weight": 14
+      },
+      {
+        "label": "Leny Yoro",
+        "aliases": [
+          "leny yoro",
+          "yoro"
+        ],
+        "weight": 12
+      },
+      {
+        "label": "Manu Kone",
+        "aliases": [
+          "manu kone",
+          "kone",
+          "koné"
+        ],
+        "weight": 16
       }
     ]
   },
@@ -29979,9 +30013,10 @@ export const EXTRA_QUESTIONS: Question[] = [
         "aliases": [
           "aguero",
           "sergio aguero",
-          "kun"
+          "kun",
+          "agüero"
         ],
-        "weight": 8
+        "weight": 7
       },
       {
         "label": "Carlos Tevez",
@@ -29989,13 +30024,13 @@ export const EXTRA_QUESTIONS: Question[] = [
           "tevez",
           "carlos tevez"
         ],
-        "weight": 10
+        "weight": 8
       },
       {
         "label": "Javier Mascherano",
         "aliases": [
-          "javier mascherano",
-          "mascherano"
+          "mascherano",
+          "javier mascherano"
         ],
         "weight": 14
       },
@@ -30005,7 +30040,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "zabaleta",
           "pablo zabaleta"
         ],
-        "weight": 15
+        "weight": 12
       },
       {
         "label": "Nicolas Otamendi",
@@ -30013,16 +30048,17 @@ export const EXTRA_QUESTIONS: Question[] = [
           "otamendi",
           "nicolas otamendi"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Angel Di Maria",
         "aliases": [
           "di maria",
           "angel di maria",
-          "maria"
+          "maria",
+          "angel maria"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Juan Sebastian Veron",
@@ -30062,16 +30098,17 @@ export const EXTRA_QUESTIONS: Question[] = [
           "lamela",
           "erik lamela"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Giovani Lo Celso",
         "aliases": [
           "lo celso",
           "giovani lo celso",
-          "celso"
+          "celso",
+          "giovani celso"
         ],
-        "weight": 18
+        "weight": 14
       },
       {
         "label": "Emiliano Martinez",
@@ -30079,9 +30116,10 @@ export const EXTRA_QUESTIONS: Question[] = [
           "martinez",
           "dibu",
           "emiliano martinez",
-          "dibu martinez"
+          "dibu martinez",
+          "emi martinez"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Cristian Romero",
@@ -30090,7 +30128,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "cristian romero",
           "cuti"
         ],
-        "weight": 14
+        "weight": 11
       },
       {
         "label": "Alexis Mac Allister",
@@ -30098,9 +30136,10 @@ export const EXTRA_QUESTIONS: Question[] = [
           "mac allister",
           "alexis mac allister",
           "allister",
-          "macallister"
+          "macallister",
+          "alexis allister"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Enzo Fernandez",
@@ -30111,16 +30150,17 @@ export const EXTRA_QUESTIONS: Question[] = [
           "enzo fernandez",
           "fernandez"
         ],
-        "weight": 11
+        "weight": 8
       },
       {
         "label": "Lisandro Martinez",
         "aliases": [
           "lisandro",
           "lisandro martinez",
-          "martinez"
+          "martinez",
+          "licha"
         ],
-        "weight": 13
+        "weight": 10
       },
       {
         "label": "Julian Alvarez",
@@ -30129,16 +30169,16 @@ export const EXTRA_QUESTIONS: Question[] = [
           "julian alvarez",
           "julián alvarez"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Valentin Barco",
         "aliases": [
           "barco",
-          "valentín barco",
-          "valentin barco"
+          "valentin barco",
+          "valentín barco"
         ],
-        "weight": 12
+        "weight": 9
       },
       {
         "label": "Alejandro Garnacho",
@@ -30146,7 +30186,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "garnacho",
           "alejandro garnacho"
         ],
-        "weight": 10
+        "weight": 8
       },
       {
         "label": "Facundo Buonanotte",
@@ -30154,7 +30194,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "buonanotte",
           "facundo buonanotte"
         ],
-        "weight": 16
+        "weight": 12
       },
       {
         "label": "Julio Arca",
@@ -30236,7 +30276,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "lanzini",
           "manuel lanzini"
         ],
-        "weight": 16
+        "weight": 13
       },
       {
         "label": "Marcos Rojo",
@@ -30244,7 +30284,7 @@ export const EXTRA_QUESTIONS: Question[] = [
           "rojo",
           "marcos rojo"
         ],
-        "weight": 15
+        "weight": 12
       },
       {
         "label": "Sergio Romero",
@@ -30276,17 +30316,10 @@ export const EXTRA_QUESTIONS: Question[] = [
         "aliases": [
           "buendia",
           "emi buendia",
-          "emiliano buendia"
+          "emiliano buendia",
+          "buendía"
         ],
-        "weight": 15
-      },
-      {
-        "label": "Javier Mascherano",
-        "aliases": [
-          "mascherano",
-          "javier mascherano"
-        ],
-        "weight": 14
+        "weight": 12
       },
       {
         "label": "Carlos Roa",
@@ -30321,6 +30354,14 @@ export const EXTRA_QUESTIONS: Question[] = [
           "nicolas dominguez"
         ],
         "weight": 20
+      },
+      {
+        "label": "Valentin Castellanos",
+        "aliases": [
+          "valentin castellanos",
+          "castellanos"
+        ],
+        "weight": 18
       }
     ]
   },

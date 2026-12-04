@@ -130,14 +130,15 @@ export function fuzzyResolve(
   }
 
   if (!scored.length) return null;
-  scored.sort((a, b) => a.score - b.score || a.label.localeCompare(b.label));
+  // Keep candidate input order on ties so callers can put famous names first.
+  scored.sort((a, b) => a.score - b.score);
   const top = scored[0]!;
   const runner = scored[1];
 
-  // Exact / near-exact always win
+  // Exact / near-exact always win (including unique surnames).
   if (top.score <= 0.5) return { key: top.key, label: top.label };
 
-  // Need clear separation from the next-best match
+  // Need clear separation from the next-best match for weaker fuzzy hits.
   if (runner && runner.score - top.score < 0.6 && top.score > 0) {
     return null;
   }
