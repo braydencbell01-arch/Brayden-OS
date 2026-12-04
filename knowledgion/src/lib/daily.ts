@@ -43,6 +43,72 @@ function uniqueQuestions(list: Question[]): Question[] {
   return out;
 }
 
+function shuffleInPlace<T>(list: T[], rand: () => number): void {
+  for (let i = list.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [list[i], list[j]] = [list[j]!, list[i]!];
+  }
+}
+
+/**
+ * Bias the bank toward Premier League + Europe's biggest leagues + majors.
+ * Deep-pull "played for / scored in" prompts sit in the PL/major buckets.
+ */
+export type QuestionFocus = "pl" | "major" | "other";
+
+const PL_DEEP =
+  /^deep-(everton|arsenal|chelsea|liverpool|man-utd|man-city|spurs|newcastle|west-ham|villa|leicester|southampton|crystal-palace|fulham|brighton|wolves|leeds|nottingham|pl-|england-cap|fa-cup)/;
+
+const PL_SIGNAL =
+  /premier league|\bpl-|invincibles?|\bpremier league golden boot\b|\bfa cup\b|\bleague cup\b|\befl\b|england men|england's 1966|england cap|played for (everton|arsenal|chelsea|liverpool|manchester|tottenham|newcastle|west ham|aston villa|leicester|southampton|crystal palace|fulham|brighton|wolverhampton|leeds|nottingham)|\b(everton|arsenal|chelsea|liverpool|manchester united|manchester city|tottenham|newcastle united|west ham|aston villa|brighton|wolves|crystal palace|fulham|leicester city|southampton|nottingham forest|leeds united)\b/;
+
+const MAJOR_SIGNAL =
+  /champions league|european cup|\bucl\b|europa league|uefa cup|la liga|serie a|bundesliga|ligue 1|world cup|european championship|ballon d|copa del rey|dfb-pokal|coppa italia|coupe de france|transfer record|played for (real madrid|barcelona|bayern|juventus|paris|inter|ac milan)/;
+
+export function questionFocus(q: Question): QuestionFocus {
+  const t = `${q.id} ${q.prompt}`.toLowerCase();
+
+  if (PL_DEEP.test(q.id) || PL_SIGNAL.test(t)) return "pl";
+  if (/^deep-/.test(q.id) || MAJOR_SIGNAL.test(t)) return "major";
+  return "other";
+}
+
+/**
+ * Target mix for a 10-question game: mostly PL, then big Europe / majors,
+ * with a small allowance for everything else.
+ */
+function takeMix(
+  pl: Question[],
+  major: Question[],
+  other: Question[],
+  count: number,
+): Question[] {
+  // ~6 PL, ~3 major Europe/international, ~1 everything else for a 10-q game.
+  const wantPl = Math.min(pl.length, Math.round(count * 0.6));
+  const wantMajor = Math.min(major.length, Math.round(count * 0.3));
+  let wantOther = Math.min(other.length, count - wantPl - wantMajor);
+  if (wantOther < 0) wantOther = 0;
+
+  const picked = [
+    ...pl.slice(0, wantPl),
+    ...major.slice(0, wantMajor),
+    ...other.slice(0, wantOther),
+  ];
+
+  // Top up from remaining PL → major → other if short.
+  const used = new Set(picked.map((q) => q.id));
+  for (const pool of [pl, major, other]) {
+    for (const q of pool) {
+      if (picked.length >= count) break;
+      if (used.has(q.id)) continue;
+      picked.push(q);
+      used.add(q.id);
+    }
+  }
+
+  return uniqueQuestions(picked).slice(0, Math.min(count, picked.length));
+}
+
 function shufflePick(
   seedKey: string,
   count: number,
@@ -60,13 +126,23 @@ function shufflePick(
   const pool =
     preferred.length >= count ? [...preferred] : [...preferred, ...fallback];
 
-  for (let i = pool.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(rand() * (i + 1));
-    [pool[i], pool[j]] = [pool[j]!, pool[i]!];
+  const pl: Question[] = [];
+  const major: Question[] = [];
+  const other: Question[] = [];
+  for (const q of pool) {
+    const focus = questionFocus(q);
+    if (focus === "pl") pl.push(q);
+    else if (focus === "major") major.push(q);
+    else other.push(q);
   }
 
-  // Never pad with repeats — a game gets distinct questions only.
-  return uniqueQuestions(pool).slice(0, Math.min(count, pool.length));
+  shuffleInPlace(pl, rand);
+  shuffleInPlace(major, rand);
+  shuffleInPlace(other, rand);
+
+  const mixed = takeMix(pl, major, other, count);
+  shuffleInPlace(mixed, rand);
+  return mixed;
 }
 
 /** Same 10 questions for every player on a given UTC day. */

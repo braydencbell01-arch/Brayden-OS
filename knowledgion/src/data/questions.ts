@@ -1,3 +1,4 @@
+import { DEEP_PULL_QUESTIONS } from "./deepPullQuestions";
 import { EXTRA_QUESTIONS } from "./extraQuestions";
 import type { Question } from "./types";
 
@@ -146,10 +147,12 @@ function promptKey(prompt: string): string {
   return prompt.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function mergeQuestions(core: Question[], extra: Question[]): Question[] {
+function mergeQuestions(...packs: Question[][]): Question[] {
   const byId = new Map<string, Question>();
-  for (const q of extra) byId.set(q.id, q);
-  for (const q of core) byId.set(q.id, q); // core wins on id collision
+  // Later packs win on id collision (core last).
+  for (const pack of packs) {
+    for (const q of pack) byId.set(q.id, q);
+  }
 
   // One entry per prompt wording so a game never reuses the same question text.
   const byPrompt = new Map<string, Question>();
@@ -164,7 +167,11 @@ function mergeQuestions(core: Question[], extra: Question[]): Question[] {
   return [...byPrompt.values()];
 }
 
-export const QUESTIONS: Question[] = mergeQuestions(CORE_QUESTIONS, EXTRA_QUESTIONS);
+export const QUESTIONS: Question[] = mergeQuestions(
+  EXTRA_QUESTIONS,
+  DEEP_PULL_QUESTIONS,
+  CORE_QUESTIONS,
+);
 
 export function getQuestion(id: string): Question | undefined {
   return QUESTIONS.find((q) => q.id === id);

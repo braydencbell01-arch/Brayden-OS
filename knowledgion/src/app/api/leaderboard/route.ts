@@ -8,7 +8,8 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const scope = searchParams.get("scope") === "alltime" ? "alltime" : "daily";
   const day = searchParams.get("day") || dayKey();
-  const limit = Math.min(50, Math.max(5, Number(searchParams.get("limit") || 20)));
+  // Daily + all-time boards are hard-capped at a top 10.
+  const limit = Math.min(10, Math.max(1, Number(searchParams.get("limit") || 10)));
 
   if (scope === "alltime") {
     const rows = await sql<{

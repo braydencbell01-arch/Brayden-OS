@@ -35,7 +35,7 @@ export function PlayTab() {
   const [displayName, setDisplayName] = useState("");
 
   async function refreshBoard(dayKey: string) {
-    const res = await fetch(`/api/leaderboard?scope=daily&day=${dayKey}&limit=15`);
+    const res = await fetch(`/api/leaderboard?scope=daily&day=${dayKey}&limit=10`);
     const data = (await res.json()) as { entries: LeaderboardEntry[] };
     setEntries(data.entries ?? []);
   }
