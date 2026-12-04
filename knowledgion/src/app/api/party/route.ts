@@ -227,7 +227,13 @@ export async function POST(request: Request) {
        where code = $1`,
       [code, ends],
     );
-    return NextResponse.json({ ok: true });
+    const started = await getParty(code);
+    if (!started) return NextResponse.json({ ok: true });
+    const members = await getMembers(code);
+    return NextResponse.json({
+      ok: true,
+      party: partyPayload(started, members, []),
+    });
   }
 
   if (action === "answer") {
