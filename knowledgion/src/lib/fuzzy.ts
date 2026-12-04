@@ -84,6 +84,15 @@ export function variantDistance(guess: string, variant: string): number {
   }
 
   const dist = editDistance(g, v);
+  // Single-token vs single-token: require same first letter and a tight
+  // budget so "barnett" cannot become "barnes".
+  if (!g.includes(" ") && !v.includes(" ")) {
+    if (g[0] !== v[0]) return Number.POSITIVE_INFINITY;
+    const maxDist = Math.min(g.length, v.length) >= 9 ? 2 : 1;
+    if (dist <= maxDist) return dist;
+    return Number.POSITIVE_INFINITY;
+  }
+
   const budget = typoBudget(Math.min(g.length, v.length));
   // Also allow slightly looser budget vs the longer string
   const loose = typoBudget(Math.max(g.length, v.length));
