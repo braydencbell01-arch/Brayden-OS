@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-04T21:39:16Z",
+  "syncedAt": "2026-12-04T21:48:21Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 90,
+  "count": 89,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -1150,19 +1150,6 @@
       "discountPaymentLinkId": "QM7LKFCT4IGTVFIK",
       "discountUrl": "https://square.link/u/0anOWh5y",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/YBWgoLXtS2OMhGbGc3OMkgwKIYYZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "ZA6NYERKB7I7UB77Q4UWSLGF",
-      "variationId": "OIQNH4ZDMTSG5IXVRCLN4QEX",
-      "title": "Navy Men’s adidas New England Revolution Pregame Logo T-Shirt XL Extra Large",
-      "sku": "ebay:800953397712",
-      "paymentLinkId": "ZYGVXGKDWN6BVBCX",
-      "url": "https://square.link/u/p939UP0F",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/KU3iIfV532JAyVzosbGBm1B76H6YY",
-      "discountPaymentLinkId": "WLROJ35TR2534BCG",
-      "discountUrl": "https://square.link/u/g51MBAeN",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/CYrItKvteqMsjQyzAmEyLsw76pJZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {

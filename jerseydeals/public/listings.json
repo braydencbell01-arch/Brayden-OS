@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-04T21:39:16Z",
+  "syncedAt": "2026-12-04T21:50:39Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 90,
+  "count": 89,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -1108,40 +1108,6 @@
       "condition": "Used",
       "conditionEbay": "Used",
       "conditionId": "3000"
-    },
-    {
-      "id": "OIQNH4ZDMTSG5IXVRCLN4QEX",
-      "itemId": "ZA6NYERKB7I7UB77Q4UWSLGF",
-      "sku": "ebay:800953397712",
-      "title": "Navy Men’s adidas New England Revolution Pregame Logo T-Shirt XL Extra Large",
-      "price": 29.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/navy-men-s-adidas-new-england-revolution-pregame-logo-t-shirt-xl-extra-large/ZA6NYERKB7I7UB77Q4UWSLGF",
-      "image": "https://i.ebayimg.com/images/g/ofEAAeSwvEhrA3Gr/s-l1600.jpg",
-      "images": [
-        "https://i.ebayimg.com/images/g/ofEAAeSwvEhrA3Gr/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/sdwAAeSw9CdrA3Gd/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/m~oAAeSwl3JrA3Gc/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/nJQAAeSw~VprA3Gc/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/spwAAeSwpKxrA3Gd/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/TysAAeSwlyBrA3Gd/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/b8oAAeSwBqVrA3Gf/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/08gAAeSw3g5rA3Ge/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/g-sAAeSwfrdrA3Ge/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Apparel",
-      "note": "Size XL",
-      "size": "XL",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tags and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/p939UP0F",
-      "checkoutUrlDiscounted": "https://square.link/u/g51MBAeN",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
     },
     {
       "id": "RZMXD4SNXECK4WJAB6MYRGJ6",
@@ -2921,5 +2887,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-04T13:55:30Z"
+  "ebayDetailsSyncedAt": "2026-12-04T21:50:39Z"
 }
