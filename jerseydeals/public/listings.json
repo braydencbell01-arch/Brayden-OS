@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-05T03:05:19Z",
+  "syncedAt": "2026-12-05T03:18:39Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
@@ -835,7 +835,8 @@
       "conditionEbay": "New",
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/3Ek0DqOB",
-      "checkoutUrlDiscounted": "https://square.link/u/jp9AkzJZ"
+      "checkoutUrlDiscounted": "https://square.link/u/jp9AkzJZ",
+      "conditionId": "1000"
     },
     {
       "id": "C2JYX5BPWR3ZYESUVFXRBJ2Y",
@@ -2887,5 +2888,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-04T21:50:39Z"
+  "ebayDetailsSyncedAt": "2026-12-05T03:18:39Z"
 }
