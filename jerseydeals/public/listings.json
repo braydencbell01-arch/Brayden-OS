@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-07T06:34:41Z",
+  "syncedAt": "2026-12-07T09:20:28Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 88,
+  "count": 87,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -486,41 +486,6 @@
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/m1w6mr7Q",
       "checkoutUrlDiscounted": "https://square.link/u/8uv5ltoS",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "C6ZPJX3DJKAKGM6WPHZNJQBF",
-      "itemId": "AESD4PMH6LFR42CUXTPXU7YZ",
-      "sku": "ebay:800890114856",
-      "title": "26/27 Men’s adidas Italy National Team Pre-Match Jersey M Medium",
-      "price": 44.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/26-27-men-s-adidas-italy-national-team-pre-match-jersey-m-medium/AESD4PMH6LFR42CUXTPXU7YZ",
-      "image": "https://i.ebayimg.com/images/g/CB4AAeSwJuNq75WH/s-l1600.jpg",
-      "images": [
-        "https://i.ebayimg.com/images/g/CB4AAeSwJuNq75WH/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/izkAAeSwydhq75V4/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/8UsAAeSwdpBq75V4/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/wCQAAeSwQqFq75V4/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/ULwAAeSwQPZq75V5/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/hdUAAeSwc19q75V5/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/ggoAAeSw-hpq75V5/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/QK8AAeSwYKZq75V5/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/rnUAAeSwbNlq75V5/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/w1MAAeSw5Ntq75V6/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Training",
-      "note": "Size M",
-      "size": "M",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/5VBcfm49",
-      "checkoutUrlDiscounted": "https://square.link/u/VTclo84B",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2854,5 +2819,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-07T00:54:17Z"
+  "ebayDetailsSyncedAt": "2026-12-07T09:20:28Z"
 }

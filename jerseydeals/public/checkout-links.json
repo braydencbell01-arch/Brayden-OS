@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-07T06:34:41Z",
+  "syncedAt": "2026-12-07T09:18:42Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 88,
+  "count": 87,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -942,19 +942,6 @@
       "discountPaymentLinkId": "KBXYCCKEL4QP2ITI",
       "discountUrl": "https://square.link/u/SHZifDbJ",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/KWw8r9HmAfBsJgdpOsnZaq8OrXHZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "AESD4PMH6LFR42CUXTPXU7YZ",
-      "variationId": "C6ZPJX3DJKAKGM6WPHZNJQBF",
-      "title": "26/27 Men’s adidas Italy National Team Pre-Match Jersey M Medium",
-      "sku": "ebay:800890114856",
-      "paymentLinkId": "5O7Z2DM256XN3M75",
-      "url": "https://square.link/u/5VBcfm49",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/CyaZFoulZ3AaJIACaZZVwy7TGRWZY",
-      "discountPaymentLinkId": "IMSIA3PIUS2GGN7G",
-      "discountUrl": "https://square.link/u/VTclo84B",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/CQpRpCDWEdrbwpHpIHR5ajA3w46YY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
