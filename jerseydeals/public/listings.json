@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-06T23:56:46Z",
+  "syncedAt": "2026-12-07T00:54:17Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 89,
+  "count": 88,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -1108,39 +1108,6 @@
       "condition": "Used",
       "conditionEbay": "Used",
       "conditionId": "3000"
-    },
-    {
-      "id": "RZMXD4SNXECK4WJAB6MYRGJ6",
-      "itemId": "JGZ74QUNI6IQFMZVRHZTAVWQ",
-      "sku": "ebay:800953401782",
-      "title": "Navy Men’s adidas Sporting Kansas City Pregame Logo T-Shirt L Large",
-      "price": 29.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/navy-men-s-adidas-sporting-kansas-city-pregame-logo-t-shirt-l-large/JGZ74QUNI6IQFMZVRHZTAVWQ",
-      "image": "https://i.ebayimg.com/images/g/emoAAeSw5HhrA3Kg/s-l1600.jpg",
-      "images": [
-        "https://i.ebayimg.com/images/g/emoAAeSw5HhrA3Kg/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/rCAAAeSw5cprA3KJ/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/ilwAAeSwKehrA3KK/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/dKQAAeSwyzhrA3KR/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/rf8AAeSw9MxrA3KX/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/sZYAAeSw081rA3KR/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/f3wAAeSwsOprA3KX/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/Qr0AAeSwubdrA3LI/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Apparel",
-      "note": "Size L",
-      "size": "L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tags and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/Vk4gzr0P",
-      "checkoutUrlDiscounted": "https://square.link/u/EEctmkTj",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
     },
     {
       "id": "K3VLAZAF3EUIO6MU25RNX7NX",
@@ -2887,5 +2854,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-06T18:39:09Z"
+  "ebayDetailsSyncedAt": "2026-12-07T00:54:17Z"
 }

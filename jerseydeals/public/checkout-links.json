@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-06T23:56:46Z",
+  "syncedAt": "2026-12-07T00:52:27Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 89,
+  "count": 88,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -1150,19 +1150,6 @@
       "discountPaymentLinkId": "QM7LKFCT4IGTVFIK",
       "discountUrl": "https://square.link/u/0anOWh5y",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/YBWgoLXtS2OMhGbGc3OMkgwKIYYZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "JGZ74QUNI6IQFMZVRHZTAVWQ",
-      "variationId": "RZMXD4SNXECK4WJAB6MYRGJ6",
-      "title": "Navy Men’s adidas Sporting Kansas City Pregame Logo T-Shirt L Large",
-      "sku": "ebay:800953401782",
-      "paymentLinkId": "GNONCWW5VGU7XDL2",
-      "url": "https://square.link/u/Vk4gzr0P",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/UvSWEgRzA5FqpESoFwGnSmnlQoXZY",
-      "discountPaymentLinkId": "AXG2J6YCRGUVR7C7",
-      "discountUrl": "https://square.link/u/EEctmkTj",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/AZoYgbsFRbaRZrrLz6CuPuRpHZVZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     }
   ]
