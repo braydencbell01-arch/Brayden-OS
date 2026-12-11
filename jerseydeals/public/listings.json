@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T15:39:04Z",
+  "syncedAt": "2026-12-11T17:29:56Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
@@ -738,8 +738,6 @@
       "brand": "Adidas",
       "source": "square",
       "category": "",
-      "condition": "New",
-      "conditionEbay": "New",
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/M0c2hCR8",
       "checkoutUrlDiscounted": "https://square.link/u/cJA5PKcS"
@@ -2786,5 +2784,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-11T01:51:55Z"
+  "ebayDetailsSyncedAt": "2026-12-11T17:29:56Z"
 }
