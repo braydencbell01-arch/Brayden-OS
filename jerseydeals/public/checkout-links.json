@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-11T00:29:49Z",
+  "syncedAt": "2026-12-11T01:50:01Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 87,
+  "count": 86,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -1033,19 +1033,6 @@
       "discountPaymentLinkId": "V6GUHZNN77IY6CCX",
       "discountUrl": "https://square.link/u/xK4AycDs",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/Colx79jxTnKrbuDOseoMja5RIDDZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "MDVTWPPWLELU6HXJXEQOTNCE",
-      "variationId": "I4OSDTR72MKB33QBTTDT3H7U",
-      "title": "26/27 Men’s Nike Brazil National Team Pre-Match Jersey M Medium",
-      "sku": "ebay:800890605445",
-      "paymentLinkId": "ZCRMGXUXEF2V4EX5",
-      "url": "https://square.link/u/6GqyxJE2",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/yGwt5mBeiNtI6IJ4oTJUitCQq8bZY",
-      "discountPaymentLinkId": "6F72GNSEERJIPUZ5",
-      "discountUrl": "https://square.link/u/DQwcYIID",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/mIK0ZNUzsJCNYq2GQX86OSUA5ARZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {

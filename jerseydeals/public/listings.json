@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-11T00:29:49Z",
+  "syncedAt": "2026-12-11T01:51:55Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 87,
+  "count": 86,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -486,39 +486,6 @@
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/m1w6mr7Q",
       "checkoutUrlDiscounted": "https://square.link/u/8uv5ltoS",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "I4OSDTR72MKB33QBTTDT3H7U",
-      "itemId": "MDVTWPPWLELU6HXJXEQOTNCE",
-      "sku": "ebay:800890605445",
-      "title": "26/27 Men’s Nike Brazil National Team Pre-Match Jersey M Medium",
-      "price": 44.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/26-27-men-s-nike-brazil-national-team-pre-match-jersey-m-medium/MDVTWPPWLELU6HXJXEQOTNCE",
-      "image": "https://i.ebayimg.com/images/g/3CMAAeSwvAdq78a8/s-l1600.jpg",
-      "images": [
-        "https://i.ebayimg.com/images/g/3CMAAeSwvAdq78a8/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/a1MAAeSwWfFq78aw/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/inEAAeSwEExq78aw/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/ZfIAAeSwSxVq78aw/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/6y8AAeSwAZlq78ax/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/RZIAAeSwHS5q78ax/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/5~kAAeSwUxFq78ax/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/cDoAAeSwvv5q78ax/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Training",
-      "note": "Size M",
-      "size": "M",
-      "brand": "Nike",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is new with tag and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/6GqyxJE2",
-      "checkoutUrlDiscounted": "https://square.link/u/DQwcYIID",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2819,5 +2786,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-10T08:30:21Z"
+  "ebayDetailsSyncedAt": "2026-12-11T01:51:55Z"
 }
