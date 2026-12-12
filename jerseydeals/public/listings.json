@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-12T07:51:43Z",
+  "syncedAt": "2026-12-12T08:59:37Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 86,
+  "count": 85,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -795,38 +795,6 @@
       "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/J4ijiU2R",
       "checkoutUrlDiscounted": "https://square.link/u/alhb7KV3",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "QWGFIXV52DS7EFPC5PGJAROP",
-      "itemId": "EKTJ2GNQJ26HRWBNFHM7VWSE",
-      "sku": "ebay:800890106193",
-      "title": "adidas Colombia Home Fan Jersey Youth Large Yellow World Cup 2026",
-      "price": 34.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/adidas-colombia-home-fan-jersey-youth-large-yellow-world-cup-2026/EKTJ2GNQJ26HRWBNFHM7VWSE",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/uJ0AAeSwJc9q75P9/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/uJ0AAeSwJc9q75P9/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/rOEAAeSwUxFq75P-/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/jOEAAeSw4UFq75P-/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/cVQAAeSwQAJq75P-/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/qAUAAeSw5WNq75QG/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/hVEAAeSwSBBq75QL/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/7LwAAeSwGNBq75QP/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Youth",
-      "note": "Youth L",
-      "size": "Youth L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is new with tags and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/Z3K5rj6j",
-      "checkoutUrlDiscounted": "https://square.link/u/SHZifDbJ",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2784,5 +2752,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-11T17:29:56Z"
+  "ebayDetailsSyncedAt": "2026-12-12T08:59:37Z"
 }

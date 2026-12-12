@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-12T07:51:43Z",
+  "syncedAt": "2026-12-12T08:57:48Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 86,
+  "count": 85,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -929,19 +929,6 @@
       "discountPaymentLinkId": "O3PAFAP4RF5YMMXB",
       "discountUrl": "https://square.link/u/mv3aOxSI",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/2avgBSSLahGkOm6LBiQP0vwLkOfZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "EKTJ2GNQJ26HRWBNFHM7VWSE",
-      "variationId": "QWGFIXV52DS7EFPC5PGJAROP",
-      "title": "adidas Colombia Home Fan Jersey Youth Large Yellow World Cup 2026",
-      "sku": "ebay:800890106193",
-      "paymentLinkId": "6ZFCUHA2IOIQS62M",
-      "url": "https://square.link/u/Z3K5rj6j",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/mM8CY3whyDOw6tdq6vWwVQOj68TZY",
-      "discountPaymentLinkId": "KBXYCCKEL4QP2ITI",
-      "discountUrl": "https://square.link/u/SHZifDbJ",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/KWw8r9HmAfBsJgdpOsnZaq8OrXHZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
