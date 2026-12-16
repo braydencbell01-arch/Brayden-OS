@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-16T06:43:19Z",
+  "syncedAt": "2026-12-16T07:37:02Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 85,
+  "count": 84,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -721,19 +721,6 @@
       "discountPaymentLinkId": "SB27GKVJK37M2VDR",
       "discountUrl": "https://square.link/u/YiD2wxS4",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/oxG89kCKzzzi24EAqFRZojAKVDeZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "IJGYVRZ6EMBQ7RIZIP35W65H",
-      "variationId": "XIVDZZLZMLYVKDKM5D6PP5GW",
-      "title": "Adidas Germany FIFA World Cup 2026 Tee Youth L White NWT",
-      "sku": "ebay:800622203814",
-      "paymentLinkId": "ALVUEQUDSXPWLZXY",
-      "url": "https://square.link/u/JorXJMsy",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/akF70SWvmEl7KDE1PzL9A3TxEYWZY",
-      "discountPaymentLinkId": "KYFXAO7ELU5MZ6XK",
-      "discountUrl": "https://square.link/u/77r8XlTV",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/KErMu5K1I70SpZLd8uqHVINwFGSZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {

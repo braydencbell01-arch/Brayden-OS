@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-16T06:43:19Z",
+  "syncedAt": "2026-12-16T07:38:35Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 85,
+  "count": 84,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -1310,40 +1310,6 @@
       "description": "T-Shirt is new with tags and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/4v9o6Hg2",
       "checkoutUrlDiscounted": "https://square.link/u/RJqu0TwU",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "XIVDZZLZMLYVKDKM5D6PP5GW",
-      "itemId": "IJGYVRZ6EMBQ7RIZIP35W65H",
-      "sku": "ebay:800622203814",
-      "title": "Adidas Germany FIFA World Cup 2026 Tee Youth L White NWT",
-      "price": 24.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/adidas-germany-fifa-world-cup-2026-tee-youth-l-white-nwt/IJGYVRZ6EMBQ7RIZIP35W65H",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/LAYAAeSw99ZqnaNo/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/LAYAAeSw99ZqnaNo/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/F5kAAeSwzkRqnaNp/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/5TkAAeSwiCJqnaNq/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/SXYAAeSwkBNqnaNo/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/250AAeSwHzlqnaNp/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/484AAeSwRUZqnaNq/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/vMIAAeSwC0ZqnaNq/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/O9oAAeSwaM5qnaNr/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/lgoAAeSw2YpqnaNr/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Youth",
-      "note": "Youth L",
-      "size": "Youth L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tag and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/JorXJMsy",
-      "checkoutUrlDiscounted": "https://square.link/u/77r8XlTV",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2752,5 +2718,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-15T15:56:19Z"
+  "ebayDetailsSyncedAt": "2026-12-16T07:38:35Z"
 }
