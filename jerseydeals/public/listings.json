@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-17T16:56:51Z",
+  "syncedAt": "2026-12-17T18:51:22Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 84,
+  "count": 83,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -35,43 +35,6 @@
       "description": "Jersey is new with tag and authentic. Please message us if you have any questions.",
       "checkoutUrl": "https://square.link/u/HXKYa0Dr",
       "checkoutUrlDiscounted": "https://square.link/u/vn8q2ZVK",
-      "condition": "New",
-      "conditionEbay": "New",
-      "conditionId": "1000"
-    },
-    {
-      "id": "NPGYT7TP5A4DA25PU5TQNYQI",
-      "itemId": "MESUKSIHUJYM6FHJIBSGKZ4Q",
-      "sku": "ebay:800482164787",
-      "title": "23/24 Men’s Nike Inter Milan Home Jersey S Small",
-      "price": 49.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/23-24-men-s-nike-inter-milan-home-jersey-s-small/MESUKSIHUJYM6FHJIBSGKZ4Q",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/bvkAAeSwMDlqZSjh/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/bvkAAeSwMDlqZSjh/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/WhYAAeSwkN9qZSjl/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/VuAAAeSwhEBqZSpR/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/2XkAAeSwQBhqZSpR/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/qjsAAeSwwnxqZSji/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/8lgAAeSwAQ9qZSji/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/TB8AAeSwErFqZSji/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/7rsAAeSw6JVqZSji/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/yWsAAeSw8vVqZSjk/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/0QUAAeSwQBhqZSjk/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/uqsAAeSwsehqZSjl/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/eykAAeSwZB9qZSjm/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Jerseys",
-      "note": "Size S",
-      "size": "S",
-      "brand": "Nike",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is new with tag and authentic. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/ttOwwmqC",
-      "checkoutUrlDiscounted": "https://square.link/u/ewyKlCET",
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
@@ -2718,5 +2681,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-17T13:59:48Z"
+  "ebayDetailsSyncedAt": "2026-12-17T18:51:22Z"
 }

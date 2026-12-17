@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-17T16:56:51Z",
+  "syncedAt": "2026-12-17T18:49:36Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 84,
+  "count": 83,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -227,19 +227,6 @@
       "discountPaymentLinkId": "S7ZAANVVJ5VQQCJZ",
       "discountUrl": "https://square.link/u/Srne1pBU",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/ScFUEi704n7bV1SdmYNzRjc9iqSZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "MESUKSIHUJYM6FHJIBSGKZ4Q",
-      "variationId": "NPGYT7TP5A4DA25PU5TQNYQI",
-      "title": "23/24 Men’s Nike Inter Milan Home Jersey S Small",
-      "sku": "ebay:800482164787",
-      "paymentLinkId": "3ZF4ROQ5ZQWZ2OH3",
-      "url": "https://square.link/u/ttOwwmqC",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/YhSqgoe7Kw6RPrwaF7LcJz1sZgFZY",
-      "discountPaymentLinkId": "5ZU5BSOEC7AZDH6N",
-      "discountUrl": "https://square.link/u/ewyKlCET",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/CC2VgbBfVXWUt67iXesEiCI3RxYZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
