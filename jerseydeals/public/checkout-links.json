@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-18T19:14:23Z",
+  "syncedAt": "2026-12-18T19:25:56Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 83,
+  "count": 82,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -370,19 +370,6 @@
       "discountPaymentLinkId": "IGMNCEUIEYMJ4P2P",
       "discountUrl": "https://square.link/u/IVl31SFW",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/4LD8WlXVAfdSD9XL5kGzEc8URVcZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "DH3ECCJONSTXEWEEZOUZZM6I",
-      "variationId": "XNHNL2WTQEIFBDPIAMDP4AVH",
-      "title": "Red Men’s Under Armour Red One Graphic T-Shirt S Small",
-      "sku": "ebay:800482084611",
-      "paymentLinkId": "V6QZQS6DKR54UMGX",
-      "url": "https://square.link/u/mJLNYG0b",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/GEUoaf9INTrjZw4HezwtpgCAYy7YY",
-      "discountPaymentLinkId": "WIUA4PQZWOD7J3I3",
-      "discountUrl": "https://square.link/u/XAkrQjhn",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/85JYWGsKnjIfJYobMwY33A8EB38YY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {

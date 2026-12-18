@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-18T19:14:23Z",
+  "syncedAt": "2026-12-18T19:27:41Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 83,
+  "count": 82,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -2555,39 +2555,6 @@
       "conditionId": "1000"
     },
     {
-      "id": "XNHNL2WTQEIFBDPIAMDP4AVH",
-      "itemId": "DH3ECCJONSTXEWEEZOUZZM6I",
-      "sku": "ebay:800482084611",
-      "title": "Red Men’s Under Armour Red One Graphic T-Shirt S Small",
-      "price": 14.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/red-men-s-under-armour-red-one-graphic-t-shirt-s-small/DH3ECCJONSTXEWEEZOUZZM6I",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ac4AAeSwOk1qczsg/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ac4AAeSwOk1qczsg/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ZkcAAeSwfRBqczsj/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/R-gAAeSwQ7dqczsj/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/N1oAAeSw0-xqczsh/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/wvoAAeSwNRxqczsi/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/afIAAeSwOk1qczsj/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/exgAAeSwS0Bqczsi/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/V~YAAeSwHjVqczsj/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Apparel",
-      "note": "Size S",
-      "size": "S",
-      "brand": "Under Armour",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tags. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/mJLNYG0b",
-      "checkoutUrlDiscounted": "https://square.link/u/XAkrQjhn",
-      "condition": "New",
-      "conditionEbay": "New with tags",
-      "conditionId": "1000"
-    },
-    {
       "id": "X4IFRN5JDBNFHCN7ZPXBTGA5",
       "itemId": "IKDFJA2RXTRWIT4WHRRNXPCN",
       "sku": "ebay:800482083411",
@@ -2681,5 +2648,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-18T14:35:38Z"
+  "ebayDetailsSyncedAt": "2026-12-18T19:27:41Z"
 }
