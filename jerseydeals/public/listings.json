@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-19T20:30:13Z",
+  "syncedAt": "2026-12-19T20:48:55Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 82,
+  "count": 81,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -935,40 +935,6 @@
       "condition": "New",
       "conditionEbay": "New",
       "conditionId": "1000"
-    },
-    {
-      "id": "F5DEPH7PNZQPAO4J5U7TTMOU",
-      "itemId": "3OQZ6ETJMRZRSOEVDJYL7QTW",
-      "sku": "ebay:800482162460",
-      "title": "16/17 Youth adidas Chelsea FC Home Jersey YthL Youth Large",
-      "price": 29.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/16-17-youth-adidas-chelsea-fc-home-jersey-ythl-youth-large/3OQZ6ETJMRZRSOEVDJYL7QTW",
-      "image": "https://i.ebayimg.com/00/s/MTMxMFgxMzA4/z/d9QAAeSwp~Bqnbw3/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTMxMFgxMzA4/z/d9QAAeSwp~Bqnbw3/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTM1NFgxMzQ1/z/2s4AAeSwi0VqnbxI/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/~-AAAeSw8fBqW9ma/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/OAkAAeSwBEtqW9mb/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/6p0AAeSwIoZqW9mc/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/RpoAAeSwRRNqW9mb/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/zUIAAeSw6QhqW9mc/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/acsAAeSw3QFqW9md/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/N-8AAeSwW0ZqW9me/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Youth",
-      "note": "Youth L",
-      "size": "Youth L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "Jersey is in great condition. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/a7FEvLYN",
-      "checkoutUrlDiscounted": "https://square.link/u/r2mgPDkx",
-      "condition": "Used",
-      "conditionEbay": "Used",
-      "conditionId": "3000"
     },
     {
       "id": "K3VLAZAF3EUIO6MU25RNX7NX",
@@ -2648,5 +2614,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-19T17:50:43Z"
+  "ebayDetailsSyncedAt": "2026-12-19T20:48:55Z"
 }

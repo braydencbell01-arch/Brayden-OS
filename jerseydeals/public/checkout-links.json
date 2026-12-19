@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-19T20:30:13Z",
+  "syncedAt": "2026-12-19T20:47:24Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 82,
+  "count": 81,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -149,19 +149,6 @@
       "discountPaymentLinkId": "IORAAVT753CUBITI",
       "discountUrl": "https://square.link/u/5Tx3vuP8",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/a4BuXtsgosnS2gmNLIU2DANZA07YY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "3OQZ6ETJMRZRSOEVDJYL7QTW",
-      "variationId": "F5DEPH7PNZQPAO4J5U7TTMOU",
-      "title": "16/17 Youth adidas Chelsea FC Home Jersey YthL Youth Large",
-      "sku": "ebay:800482162460",
-      "paymentLinkId": "PXYKEALE56EL5LRT",
-      "url": "https://square.link/u/a7FEvLYN",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/QF2ysOeWIdSRkpqNv0B5Wgvj0vOZY",
-      "discountPaymentLinkId": "3LFKI3VHHY4PE6FK",
-      "discountUrl": "https://square.link/u/r2mgPDkx",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/wb3lEFGxvrO193X9u7DJHsElS6KZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
