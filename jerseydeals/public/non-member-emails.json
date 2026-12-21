@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-04T07:09:31Z",
+  "syncedAt": "2026-12-21T17:14:18Z",
   "kind": "non_members",
   "scope": "jerseydeals-landing",
   "listGeneration": "2026-07-27-email-reset",
-  "count": 12,
+  "count": 13,
   "emails": [
     "alexandruapostu937@gmail.com",
     "aqsmith08@gmail.com",
@@ -16,7 +16,8 @@
     "marek.p.173@gmail.com",
     "msolanocotto@gmail.com",
     "nelson.jordan1305@gmail.com",
-    "no1squall@msn.com"
+    "no1squall@msn.com",
+    "sara.r.phillips@gmail.com"
   ],
   "entries": [
     {
@@ -116,6 +117,14 @@
       ],
       "firstSeen": "2026-10-24T22:58:15.000Z",
       "lastSeen": "2026-10-24T22:58:15.000Z"
+    },
+    {
+      "email": "sara.r.phillips@gmail.com",
+      "sources": [
+        "first_buyer_offer"
+      ],
+      "firstSeen": "2026-12-21T11:43:36.000Z",
+      "lastSeen": "2026-12-21T11:43:36.000Z"
     }
   ],
   "note": "Jersey Deals landing-page non-member emails only (not Square Online / BrayStats)."
