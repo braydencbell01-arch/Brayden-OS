@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-23T05:50:48Z",
+  "syncedAt": "2026-12-23T06:51:26Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
   "shopUrl": "https://jerseydealsofficial.square.site",
-  "count": 81,
+  "count": 79,
   "listings": [
     {
       "id": "RFRY3WZVRRU7FSQGTRQAM6KU",
@@ -1821,66 +1821,6 @@
       "conditionId": "1000"
     },
     {
-      "id": "OIA4I5P56QLWOI2QXTE34NOV",
-      "itemId": "S42HWCM5SFBZLAEB65LJV4UF",
-      "sku": "ebay:800482169401",
-      "title": "Black Men’s adidas Originals Logo Graphic T-Shirt L Large",
-      "price": 19.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/black-men-s-adidas-originals-logo-graphic-t-shirt-l-large/S42HWCM5SFBZLAEB65LJV4UF",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/fl4AAeSwJaRqcm3V/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/fl4AAeSwJaRqcm3V/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/UcYAAeSwRydqcm3X/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ld0AAeSw-1dqcm3W/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ockAAeSwHjNqcm3X/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/F5YAAeSw4Ndqcm3X/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Apparel",
-      "note": "Size L",
-      "size": "L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tags. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/6KP4cc3z",
-      "checkoutUrlDiscounted": "https://square.link/u/Z0PNhKuW",
-      "condition": "New",
-      "conditionEbay": "New with tags",
-      "conditionId": "1000"
-    },
-    {
-      "id": "GBNCKYZWXZBIUZMM37VNTGBY",
-      "itemId": "FJ5YN3P4QU2UWDVG2RVARQBE",
-      "sku": "ebay:800482173340",
-      "title": "Black Men’s adidas Originals T-Shirt L Large",
-      "price": 19.99,
-      "currency": "USD",
-      "url": "https://jerseydealsofficial.square.site/product/black-men-s-adidas-originals-t-shirt-l-large/FJ5YN3P4QU2UWDVG2RVARQBE",
-      "image": "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/0A0AAeSw6wpqcmrR/$_57.JPG?set_id=8800005007",
-      "images": [
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/0A0AAeSw6wpqcmrR/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/ddUAAeSwlcJqcmrU/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/4zMAAeSwogFqcmrU/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/av8AAeSwrBNqcmrU/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxNjAw/z/07cAAeSwe4RqcmrT/$_57.JPG?set_id=8800005007"
-      ],
-      "quantity": 1,
-      "tag": "Apparel",
-      "note": "Size L",
-      "size": "L",
-      "brand": "Adidas",
-      "source": "square",
-      "category": "",
-      "description": "T-Shirt is new with tag. Please message us if you have any questions.",
-      "checkoutUrl": "https://square.link/u/on2gLtJW",
-      "checkoutUrlDiscounted": "https://square.link/u/Fq0ZHQnU",
-      "condition": "New",
-      "conditionEbay": "New with tags",
-      "conditionId": "1000"
-    },
-    {
       "id": "IPSNJZLDR3OVPT45P2LXOX6X",
       "itemId": "JJ4HKLSBRK6QMNK6P7JNSUL4",
       "sku": "ebay:800508086628",
@@ -2614,5 +2554,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2026-12-23T01:00:37Z"
+  "ebayDetailsSyncedAt": "2026-12-23T06:51:26Z"
 }

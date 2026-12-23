@@ -1,12 +1,12 @@
 {
-  "syncedAt": "2026-12-23T05:50:48Z",
+  "syncedAt": "2026-12-23T06:49:46Z",
   "source": "square-payment-links",
   "locationId": "L6ZVPG4Q71605",
   "discountId": "OLPMVGCGLRBDCULSOPQOY2FI",
   "discountName": "First-time buyer 10% off",
   "shippingPercent": 10,
   "shippingCents": 0,
-  "count": 81,
+  "count": 79,
   "links": [
     {
       "itemId": "423SKBUUFE7GNCVVNZLLM4TL",
@@ -256,19 +256,6 @@
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
-      "itemId": "S42HWCM5SFBZLAEB65LJV4UF",
-      "variationId": "OIA4I5P56QLWOI2QXTE34NOV",
-      "title": "Black Men’s adidas Originals Logo Graphic T-Shirt L Large",
-      "sku": "ebay:800482169401",
-      "paymentLinkId": "CY3YLTPUPSZN27JP",
-      "url": "https://square.link/u/6KP4cc3z",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/mGbnyzo9tA2yc2TL10EOA9fU5xUZY",
-      "discountPaymentLinkId": "HUYYOJOUBZNP3KLQ",
-      "discountUrl": "https://square.link/u/Z0PNhKuW",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/87im7ON4fnZr3BzKFD8QZeg7868YY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
       "itemId": "XZALDSNOXXKZNQPY4ML5WI5M",
       "variationId": "HQTRPUGYSAZHSTPFYC4LJHWO",
       "title": "Blue Men’s adidas Logo Graphic T-Shirt S Small",
@@ -331,19 +318,6 @@
       "discountPaymentLinkId": "LHQDXTK7QY76TSLA",
       "discountUrl": "https://square.link/u/fmJkkC7B",
       "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/oxSQI0FCUuYHguYoIq0iqr0tAkNZY",
-      "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
-    },
-    {
-      "itemId": "FJ5YN3P4QU2UWDVG2RVARQBE",
-      "variationId": "GBNCKYZWXZBIUZMM37VNTGBY",
-      "title": "Black Men’s adidas Originals T-Shirt L Large",
-      "sku": "ebay:800482173340",
-      "paymentLinkId": "G7G7Y5NATUJ37BCL",
-      "url": "https://square.link/u/on2gLtJW",
-      "longUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/uIKruspLSEa1qvMc6eTmAvg8jy8YY",
-      "discountPaymentLinkId": "XF43HBMPJYHUCP3D",
-      "discountUrl": "https://square.link/u/Fq0ZHQnU",
-      "discountLongUrl": "https://checkout.square.site/merchant/MLH0EXEFQGBKH/order/mYEV9VUfZAea8mFQvYBi1co9z4BZY",
       "discountId": "OLPMVGCGLRBDCULSOPQOY2FI"
     },
     {
