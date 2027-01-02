@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T03:21:02Z",
+  "syncedAt": "2027-01-02T07:41:40Z",
   "source": "square",
   "seller": "Jersey Deals",
   "sellerUrl": "https://jerseydealsofficial.square.site",
@@ -690,15 +690,9 @@
       "price": 34.99,
       "currency": "USD",
       "url": "https://jerseydealsofficial.square.site/product/adidas-belgium-home-fan-jersey-men-s-large-red-world-cup-2026/4XFZ7SYQRJVC7SZRYCXY35Y4",
-      "image": "https://i.ebayimg.com/images/g/no0AAeSwD6Jq75lC/s-l1600.jpg",
+      "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/37898d3a125e8cb21b9b232b8c0c04771265bed7/original.jpeg",
       "images": [
-        "https://i.ebayimg.com/images/g/no0AAeSwD6Jq75lC/s-l1600.jpg",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/t3sAAeSwWSVq75kn/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/zAkAAeSwx89q75kn/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/-1EAAeSwthZq75kn/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/9X8AAeSwMcFq75ko/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/nHQAAeSw0KJq75ko/$_57.JPG?set_id=8800005007",
-        "https://i.ebayimg.com/00/s/MTYwMFgxMjAw/z/8S8AAeSwAGdq75ko/$_57.JPG?set_id=8800005007"
+        "https://items-images-production.s3.us-west-2.amazonaws.com/files/37898d3a125e8cb21b9b232b8c0c04771265bed7/original.jpeg"
       ],
       "quantity": 1,
       "tag": "Jerseys",
@@ -2560,5 +2554,5 @@
     }
   ],
   "checkoutMode": "square-online-cart+payment-links",
-  "ebayDetailsSyncedAt": "2027-01-02T01:04:21Z"
+  "ebayDetailsSyncedAt": "2027-01-02T07:41:40Z"
 }
